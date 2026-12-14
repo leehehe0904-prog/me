@@ -31,7 +31,7 @@ export default async function ReflectPage(props: PageProps<"/works/[slug]/reflec
   return (
     <article className={styles.page} style={{ "--tone": work.tone } as React.CSSProperties}>
       <header className={`container ${styles.head}`}>
-        <Link href={`/works/${work.slug}/#teaching`} className={styles.back}>
+        <Link href={`/works/${work.slug}/#reflect`} className={styles.back}>
           <span aria-hidden="true">←</span> 回到〈{work.title}〉
         </Link>
 
@@ -55,7 +55,7 @@ export default async function ReflectPage(props: PageProps<"/works/[slug]/reflec
                 <b>讀題目和提示</b>，先用說的回答老師。
               </li>
               <li>
-                <b>點「句子開頭」</b>，接著打字寫下去。
+                <b>排順序、連連看用選的</b>；要寫字的題目，卡住就點「句子開頭」再接著寫。
               </li>
               <li>
                 <b>不用按儲存</b>：打的字會自動存在這台電腦的瀏覽器裡。

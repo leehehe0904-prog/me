@@ -141,17 +141,6 @@
   line-height: 1.5;
   color: var(--cinnabar);
 }
-.q[data-teacher] .qNo {
-  color: var(--ink-3);
-}
-.qTop {
-  display: grid;
-  gap: 16px;
-}
-.qTop[data-shot] {
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 16px 28px;
-}
 .qText {
   display: block;
   font-family: var(--font-serif);
@@ -178,6 +167,15 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   vertical-align: 1px;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.shots[data-count="1"] {
+  grid-template-columns: minmax(0, 420px);
 }
 .shot {
   margin: 0;
@@ -343,7 +341,7 @@
   background: var(--pine);
   box-shadow: inset 0 0 0 4px var(--paper-3);
 }
-.level[data-on="true"][data-level="0"] .levelMark {
+.level[data-on="true"][data-warn] .levelMark {
   border-color: var(--amber);
   background: var(--amber);
 }
@@ -355,9 +353,368 @@
   font-size: 12px;
 }
 
+/* ───────── 排順序 ───────── */
+.order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.order li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-3);
+  font-size: 17px;
+}
+.order li[data-set] {
+  border-color: var(--pine);
+}
+.order li[data-dup] {
+  border-color: var(--amber);
+  background: #fbf1dc;
+}
+.orderPick,
+.matchPick {
+  flex: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.orderPick {
+  width: 64px;
+  height: 44px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.order li[data-set] .orderPick {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: var(--paper-3);
+}
+.orderPick:focus-visible,
+.matchPick:focus-visible {
+  outline: 3px solid rgba(34, 70, 58, 0.3);
+  outline-offset: 1px;
+}
+.orderText {
+  flex: 1;
+  line-height: 1.6;
+}
+.dupTag {
+  flex: none;
+  font-size: 12px;
+  color: #8a5a00;
+}
+.orderPrint,
+.matchPrint,
+.matchOptions {
+  display: none;
+}
+
+/* ───────── 連連看 ───────── */
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.match > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.match dt {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.match dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.arrow {
+  color: var(--ink-3);
+}
+.matchPick {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 15px;
+}
+.matchPick:not([data-empty]) {
+  border-color: var(--pine);
+  background: var(--pine-soft);
+  color: var(--pine);
+  font-weight: 500;
+}
+.matchPick[data-empty] {
+  color: var(--ink-3);
+}
+
+/* ───────── 老師的參考答案、範例卡（摺起來） ───────── */
+.key,
+.example {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.key summary,
+.example summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.key summary::-webkit-details-marker,
+.example summary::-webkit-details-marker {
+  display: none;
+}
+.key summary::before,
+.example summary::before {
+  content: "▸";
+  transition: transform 0.15s;
+}
+.key[open] summary::before,
+.example[open] summary::before {
+  transform: rotate(90deg);
+}
+.keyList {
+  margin-top: 12px;
+  padding-left: 1.6em;
+  list-style: decimal;
+  color: var(--ink-2);
+  line-height: 1.9;
+}
+.keyNote {
+  margin-top: 8px;
+  color: var(--ink-3);
+}
+.keyMatch,
+.example dl {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+.keyMatch > div,
+.example dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+}
+.keyMatch dt,
+.example dt {
+  color: var(--ink-3);
+}
+.keyMatch dd,
+.example dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ───────── 小卡（Spec Card、派任務） ───────── */
+.card {
+  margin-top: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+.cardTitle {
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.cardRow {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: start;
+  padding: 12px 16px;
+}
+.cardRow + .cardRow {
+  border-top: 1px solid var(--line);
+}
+.cardLabel {
+  padding-top: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--pine);
+}
+.cardField .answer,
+.cardField .printAnswer {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+/* ───────── 影片 ───────── */
+.video {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px 24px;
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--night);
+  color: var(--night-text);
+}
+.videoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+}
+.videoFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.videoTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.videoTitle span {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--night-muted);
+}
+.videoUrl {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--night-muted);
+}
+.marksLabel {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--night-muted);
+}
+.marks {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+.mark {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--night-text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.mark:hover,
+.mark[data-on="true"] {
+  background: var(--night-3);
+}
+.markT {
+  flex: none;
+  width: 3.2em;
+  font-family: var(--font-mono);
+  color: var(--amber);
+}
+
+/* ───────── 分支示意圖 ───────── */
+.branches {
+  margin: 24px 0 0;
+  padding: 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-3);
+}
+.branchesScroll {
+  overflow-x: auto;
+}
+.branches svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+.bMain {
+  stroke: var(--line-strong);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bBranch {
+  fill: none;
+  stroke: var(--cinnabar);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bDotMain {
+  fill: var(--paper-3);
+  stroke: var(--ink-3);
+  stroke-width: 4;
+}
+.bDot {
+  fill: var(--paper-3);
+  stroke: var(--cinnabar);
+  stroke-width: 4;
+}
+.bLabel,
+.bLabelRed {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  fill: var(--ink-2);
+}
+.bLabelRed {
+  fill: var(--cinnabar);
+}
+.bSmall {
+  font-size: 15px;
+  fill: var(--ink-2);
+}
+.bNote {
+  font-size: 14px;
+  fill: var(--pine);
+}
+
 @media (max-width: 760px) {
   .who {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 16px;
   }
   .whoLesson {
     grid-column: 1 / -1;
@@ -366,11 +723,8 @@
   .q {
     grid-template-columns: 40px minmax(0, 1fr);
   }
-  .qTop[data-shot] {
+  .shots {
     grid-template-columns: 1fr;
-  }
-  .shot {
-    max-width: 360px;
   }
   /* 手機上狀態列會有三行，黏在上面會擋住題目：改成跟著頁面捲走 */
   .status {
@@ -410,6 +764,9 @@
   .whoField input {
     border-bottom-color: var(--ink-3);
   }
+  .whoField input[data-empty] {
+    color: transparent;
+  }
   .whoField input::-webkit-calendar-picker-indicator {
     display: none;
   }
@@ -419,8 +776,8 @@
   .q {
     padding: 16px 0 12px;
   }
-  .qTop[data-shot] {
-    grid-template-columns: minmax(0, 1fr) 150px;
+  .shots {
+    grid-template-columns: repeat(2, 200px);
   }
   .qText {
     font-size: 13pt;
@@ -449,5 +806,106 @@
   .level[data-on="true"] .levelMark {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 760px) {
+  .video {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .match > div {
+    grid-template-columns: 1fr;
+  }
+  .cardRow {
+    grid-template-columns: 1fr;
+  }
+  .cardLabel {
+    padding-top: 0;
+  }
+  .order li {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .orderPick,
+  .matchPick {
+    display: none;
+  }
+  .orderPrint {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--ink-3);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .order li {
+    padding: 4px 8px;
+    font-size: 11pt;
+    border-color: var(--line-strong);
+    background: transparent;
+  }
+  .matchPrint {
+    display: block;
+    flex: 1;
+    min-height: 1.6em;
+    border-bottom: 1px solid var(--ink-3);
+    font-size: 10.5pt;
+  }
+  .matchOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+  .matchOptions li {
+    display: flex;
+    gap: 8px;
+  }
+  .matchOptions b {
+    font-family: var(--font-mono);
+    color: var(--cinnabar);
+  }
+  .match dt {
+    font-size: 11pt;
+  }
+  .video {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+  }
+  .videoTitle span,
+  .videoUrl {
+    color: var(--ink-3);
+  }
+  .card {
+    background: transparent;
+  }
+  .cardTitle {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .branches {
+    break-inside: avoid;
+  }
+  .branches svg {
+    min-width: 0;
+  }
+  .order,
+  .match,
+  .card {
+    break-inside: avoid;
   }
 }

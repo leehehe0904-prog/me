@@ -184,17 +184,25 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
                 </li>
               ))}
             </ol>
-
-            {work.teaching.reflect ? (
-              <Link href={work.teaching.reflect.href} className={styles.reflect} data-reveal>
-                <span className={styles.reflectKicker}>上課一起填</span>
-                <span className={styles.reflectTitle}>
-                  {work.teaching.reflect.label} <span aria-hidden="true">→</span>
-                </span>
-                <span className={styles.reflectNote}>{work.teaching.reflect.note}</span>
-              </Link>
-            ) : null}
           </div>
+        </section>
+      ) : null}
+
+      {work.reflect ? (
+        <section id="reflect" className={`container ${styles.block}`}>
+          <h2 className={styles.blockLabel}>心得單</h2>
+          <Link href={work.reflect.href} className={styles.reflect} data-reveal>
+            <span className={styles.reflectKicker}>上課一起填</span>
+            <span className={styles.reflectTitle}>
+              {work.reflect.title} <span aria-hidden="true">→</span>
+            </span>
+            <span className={styles.reflectTopics}>
+              {work.reflect.topics.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </span>
+            <span className={styles.reflectNote}>{work.reflect.note}</span>
+          </Link>
         </section>
       ) : null}
 

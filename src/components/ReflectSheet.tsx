@@ -1,20 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import type { Prompt, Reflect } from "@/content/reflect";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
 import styles from "./ReflectSheet.module.css";
 
 /**
- * 心得單的作答區：直接在網頁上打字，每打一個字就存進這台電腦的瀏覽器（localStorage），
- * 下次打開還在；列印時作答欄會換成印得出來的文字與橫線。
+ * 心得單的作答區：直接在網頁上作答，每改一個地方就存進這台電腦的瀏覽器（localStorage），
+ * 下次打開還在；列印時，作答欄與下拉選單會換成印得出來的文字。
  */
 
 type Saved = {
   name?: string;
   date?: string;
-  /** 每一題的作答，用題目的 id 對應 */
+  /** 寫字的答案：題目 id（小卡是「題目 id.欄位 id」） */
   a?: Record<string, string>;
+  /** 排順序、連連看、選一選：題目 id → 第幾列 → 選了什麼（-1＝沒選） */
+  m?: Record<string, Record<string, number>>;
   /** 自我檢核：第幾句 → 選了第幾個程度 */
   c?: Record<string, number>;
   /** 最後儲存的時間 */
@@ -55,6 +57,16 @@ function subscribe(cb: () => void) {
 
 const count = (s: string) => s.replace(/\s/g, "").length;
 const pad = (n: number) => String(n).padStart(2, "0");
+const has = (v: number | undefined) => v != null && v >= 0;
+const LETTERS = "ABCDEFGH";
+
+/** 一題有沒有作答：寫字的有字、小卡有一格有字、選的每一列都選了 */
+function isAnswered(it: Item, d: Saved) {
+  if (it.kind === "text") return !!(d.a?.[it.id] ?? "").trim();
+  if (it.kind === "card") return it.fields.some((f) => (d.a?.[`${it.id}.${f.id}`] ?? "").trim());
+  const rows = it.kind === "order" ? it.items : it.rows;
+  return rows.every((_, i) => has(d.m?.[it.id]?.[i]));
+}
 
 export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; defaultName: string }) {
   const key = sheet.storageKey;
@@ -74,18 +86,23 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
   }, [raw]);
 
   const save = (patch: Partial<Saved>) => saveSheet(key, { ...data, ...patch });
-  const setAnswer = (id: string, text: string) => save({ a: { ...data.a, [id]: text } });
+  const setText = (k: string, text: string) => save({ a: { ...data.a, [k]: text } });
+  const setPick = (id: string, row: number, v: number) => save({ m: { ...data.m, [id]: { ...data.m?.[id], [row]: v } } });
 
   const areas = useRef(new Map<string, HTMLTextAreaElement>());
-  const addStarter = (id: string, starter: string) => {
-    const cur = data.a?.[id] ?? "";
+  const bind = (k: string) => (el: HTMLTextAreaElement | null) => {
+    if (el) areas.current.set(k, el);
+    else areas.current.delete(k);
+  };
+  const addStarter = (k: string, starter: string) => {
+    const cur = data.a?.[k] ?? "";
     const next = cur.trim() ? `${cur.replace(/\s+$/, "")}\n${starter}` : starter;
-    setAnswer(id, next);
+    setText(k, next);
+    // 馬上把游標移到作答欄，接著打的字才不會掉；畫面更新後再把游標放到最後（這中間已經又打了字就不動）
+    const el = areas.current.get(k);
+    el?.focus();
     requestAnimationFrame(() => {
-      const el = areas.current.get(id);
-      if (!el) return;
-      el.focus();
-      el.setSelectionRange(next.length, next.length);
+      if (el && el.value === next) el.setSelectionRange(next.length, next.length);
     });
   };
 
@@ -93,12 +110,10 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
     if (window.confirm("確定要清除這張心得單的所有內容嗎？清除以後沒辦法復原。")) write(key, null);
   };
 
-  const all = sheet.parts.flatMap((p) => p.prompts ?? []);
-  // 進度只算學生要寫的題目，「老師的話」不算
-  const mine = sheet.parts.filter((p) => p.id !== "teacher").flatMap((p) => p.prompts ?? []);
-  const answered = mine.filter((q) => (data.a?.[q.id] ?? "").trim()).length;
-  const words = mine.reduce((n, q) => n + count(data.a?.[q.id] ?? ""), 0);
-  const numbers = new Map(all.map((q, i) => [q.id, i + 1]));
+  const all = sheet.parts.flatMap((p) => p.items ?? []);
+  const answered = all.filter((it) => isAnswered(it, data)).length;
+  const words = Object.values(data.a ?? {}).reduce((n, s) => n + count(s), 0);
+  const numbers = new Map(all.map((it, i) => [it.id, i + 1]));
 
   return (
     <div className={styles.sheet}>
@@ -114,7 +129,12 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
         </label>
         <label className={styles.whoField}>
           <span>日期</span>
-          <input type="date" value={data.date ?? ""} onChange={(e) => save({ date: e.target.value })} />
+          <input
+            type="date"
+            value={data.date ?? ""}
+            data-empty={!data.date || undefined}
+            onChange={(e) => save({ date: e.target.value })}
+          />
         </label>
         <p className={styles.whoLesson}>
           <span>範圍</span>
@@ -131,10 +151,10 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
             <span>
               {data.at
                 ? `已自動存在這台電腦的瀏覽器裡 · ${new Date(data.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
-                : "還沒開始寫。打字就會自動儲存在這台電腦的瀏覽器裡"}
+                : "還沒開始寫。一作答就會自動儲存在這台電腦的瀏覽器裡"}
             </span>
             <span className={styles.progress}>
-              已寫 {answered} / {mine.length} 題 · {words} 字
+              已完成 {answered} / {all.length} 題 · {words} 字
             </span>
             {data.at ? (
               <button type="button" className={styles.clear} onClick={clear}>
@@ -155,68 +175,54 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
             {part.lead ? <p className={styles.partLead}>{part.lead}</p> : null}
           </header>
 
-          {part.prompts?.map((q) => {
-            return (
-              <Question
-                key={q.id}
-                no={numbers.get(q.id) ?? 0}
-                q={q}
-                value={data.a?.[q.id] ?? ""}
-                onChange={(t) => setAnswer(q.id, t)}
-                onStarter={(s) => addStarter(q.id, s)}
-                bind={(el) => {
-                  if (el) areas.current.set(q.id, el);
-                  else areas.current.delete(q.id);
-                }}
-                teacher={part.id === "teacher"}
-              />
-            );
-          })}
+          {part.figure === "branches" ? <Branches /> : null}
+          {part.video ? <VideoBox video={part.video} /> : null}
+
+          {part.items?.map((it) => (
+            <div key={it.id} className={styles.q} data-kind={it.kind}>
+              <div className={styles.qNo} aria-hidden="true">
+                {pad(numbers.get(it.id) ?? 0)}
+              </div>
+              <div className={styles.qBody}>
+                {it.kind === "text" ? (
+                  <TextQ
+                    it={it}
+                    value={data.a?.[it.id] ?? ""}
+                    onChange={(t) => setText(it.id, t)}
+                    onStarter={(s) => addStarter(it.id, s)}
+                    bind={bind(it.id)}
+                  />
+                ) : it.kind === "order" ? (
+                  <OrderQ it={it} picked={data.m?.[it.id] ?? {}} onPick={(r, v) => setPick(it.id, r, v)} />
+                ) : it.kind === "match" ? (
+                  <MatchQ it={it} picked={data.m?.[it.id] ?? {}} onPick={(r, v) => setPick(it.id, r, v)} />
+                ) : it.kind === "pick" ? (
+                  <>
+                    <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
+                    <ChoiceTable
+                      rows={it.rows}
+                      options={it.options}
+                      picked={data.m?.[it.id] ?? {}}
+                      onPick={(r, v) => setPick(it.id, r, v)}
+                      numbered={false}
+                    />
+                  </>
+                ) : (
+                  <CardQ it={it} values={data.a ?? {}} onChange={setText} bind={bind} />
+                )}
+              </div>
+            </div>
+          ))}
 
           {part.checks ? (
-            <table className={styles.checks}>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="visually-hidden">句子</span>
-                  </th>
-                  {sheet.levels.map((l) => (
-                    <th key={l} scope="col">
-                      {l}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {part.checks.map((c, i) => (
-                  <tr key={c}>
-                    <th scope="row">
-                      <span className={styles.checkNo}>{pad(i + 1)}</span>
-                      {c}
-                    </th>
-                    {sheet.levels.map((l, j) => {
-                      const on = data.c?.[i] === j;
-                      return (
-                        <td key={l}>
-                          <button
-                            type="button"
-                            className={styles.level}
-                            data-on={on}
-                            data-level={j}
-                            aria-pressed={on}
-                            aria-label={`${c}：${l}`}
-                            onClick={() => save({ c: { ...data.c, [i]: on ? -1 : j } })}
-                          >
-                            <span className={styles.levelMark} aria-hidden="true" />
-                            <span className={styles.levelText}>{l}</span>
-                          </button>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <ChoiceTable
+              rows={part.checks}
+              options={sheet.levels}
+              picked={data.c ?? {}}
+              onPick={(r, v) => save({ c: { ...data.c, [r]: v } })}
+              numbered
+              warnFirst
+            />
           ) : null}
         </section>
       ))}
@@ -224,93 +230,453 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
   );
 }
 
-function Question({
-  no,
-  q,
+function QHead({ id, q, hint, label = false }: { id: string; q: string; hint?: string; label?: boolean }) {
+  return (
+    <div>
+      {label ? (
+        <label htmlFor={id} className={styles.qText}>
+          {q}
+        </label>
+      ) : (
+        <p id={id} className={styles.qText}>
+          {q}
+        </p>
+      )}
+      {hint ? (
+        <p className={styles.hint}>
+          <span className={styles.hintTag}>提示</span>
+          {hint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** 有橫線的作答欄：跟著字數長高；列印時改印旁邊那一份文字（textarea 印不出超過框的字） */
+function Answer({
+  id,
   value,
   onChange,
-  onStarter,
+  lines,
+  placeholder,
   bind,
-  teacher,
 }: {
-  no: number;
-  q: Prompt;
+  id: string;
   value: string;
   onChange: (text: string) => void;
-  onStarter: (starter: string) => void;
-  bind: (el: HTMLTextAreaElement | null) => void;
-  teacher: boolean;
+  lines: number;
+  placeholder: string;
+  bind?: (el: HTMLTextAreaElement | null) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement | null>(null);
-  const lines = q.lines ?? 3;
-  // 作答欄跟著字數長高，不用捲動
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight}px`;
   }, [value]);
-
-  const id = `q-${q.id}`;
+  const style = { "--lines": lines } as React.CSSProperties;
   return (
-    <div className={styles.q} data-teacher={teacher || undefined}>
-      <div className={styles.qNo} aria-hidden="true">
-        {pad(no)}
+    <>
+      <textarea
+        id={id}
+        ref={(el) => {
+          ref.current = el;
+          bind?.(el);
+        }}
+        className={styles.answer}
+        style={style}
+        rows={lines}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        spellCheck={false}
+      />
+      <div className={styles.printAnswer} style={style} aria-hidden="true">
+        {value}
       </div>
-      <div className={styles.qBody}>
-        <div className={styles.qTop} data-shot={!!q.shot || undefined}>
-          <div>
-            <label htmlFor={id} className={styles.qText}>
-              {q.q}
-            </label>
-            {q.hint ? (
-              <p className={styles.hint}>
-                <span className={styles.hintTag}>提示</span>
-                {q.hint}
-              </p>
-            ) : null}
-          </div>
-          {q.shot ? (
-            <figure className={styles.shot}>
-              <Image src={q.shot.src} alt={q.shot.alt} placeholder="blur" sizes="(max-width: 760px) 100vw, 260px" />
-              <figcaption>{q.shot.caption}</figcaption>
+    </>
+  );
+}
+
+function TextQ({
+  it,
+  value,
+  onChange,
+  onStarter,
+  bind,
+}: {
+  it: TextItem;
+  value: string;
+  onChange: (text: string) => void;
+  onStarter: (starter: string) => void;
+  bind: (el: HTMLTextAreaElement | null) => void;
+}) {
+  const id = `q-${it.id}`;
+  return (
+    <>
+      <QHead id={id} q={it.q} hint={it.hint} label />
+      {it.shots?.length ? (
+        <div className={styles.shots} data-count={it.shots.length}>
+          {it.shots.map((s) => (
+            <figure key={s.alt} className={styles.shot}>
+              <Image src={s.src} alt={s.alt} placeholder="blur" sizes="(max-width: 760px) 100vw, 420px" />
+              <figcaption>{s.caption}</figcaption>
             </figure>
-          ) : null}
+          ))}
         </div>
+      ) : null}
+      {it.starters?.length ? (
+        <div className={styles.starters} data-print="hide">
+          <span className={styles.startersLabel}>句子開頭</span>
+          {it.starters.map((s) => (
+            <button key={s} type="button" className={styles.starter} onClick={() => onStarter(s)}>
+              {s}…
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <Answer id={id} value={value} onChange={onChange} lines={it.lines ?? 3} placeholder="寫在這裡" bind={bind} />
+      <p className={styles.count} data-print="hide">
+        {count(value)} 字
+      </p>
+    </>
+  );
+}
 
-        {q.starters?.length ? (
-          <div className={styles.starters} data-print="hide">
-            <span className={styles.startersLabel}>句子開頭</span>
-            {q.starters.map((s) => (
-              <button key={s} type="button" className={styles.starter} onClick={() => onStarter(s)}>
-                {s}…
-              </button>
+/** 老師的參考答案：摺起來，列印時不印 */
+function Answers({ children }: { children: React.ReactNode }) {
+  return (
+    <details className={styles.key} data-print="hide">
+      <summary>老師的參考答案</summary>
+      {children}
+    </details>
+  );
+}
+
+function OrderQ({ it, picked, onPick }: { it: OrderItem; picked: Record<string, number>; onPick: (row: number, v: number) => void }) {
+  const n = it.items.length;
+  const used = new Map<number, number>();
+  it.items.forEach((_, i) => {
+    const v = picked[i];
+    if (has(v)) used.set(v, (used.get(v) ?? 0) + 1);
+  });
+  return (
+    <>
+      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
+      <ol className={styles.order}>
+        {it.items.map((text, i) => {
+          const v = picked[i];
+          const dup = has(v) && (used.get(v) ?? 0) > 1;
+          return (
+            <li key={text} data-dup={dup || undefined} data-set={has(v) || undefined}>
+              <select
+                className={styles.orderPick}
+                value={has(v) ? v : -1}
+                onChange={(e) => onPick(i, +e.target.value)}
+                aria-label={`「${text}」是第幾步`}
+              >
+                <option value={-1}>?</option>
+                {Array.from({ length: n }, (_, k) => (
+                  <option key={k} value={k + 1}>
+                    {k + 1}
+                  </option>
+                ))}
+              </select>
+              <span className={styles.orderPrint} aria-hidden="true">
+                {has(v) ? v : ""}
+              </span>
+              <span className={styles.orderText}>{text}</span>
+              {dup ? <span className={styles.dupTag}>號碼重複了</span> : null}
+            </li>
+          );
+        })}
+      </ol>
+      <Answers>
+        <ol className={styles.keyList}>
+          {it.items
+            .map((text, i) => ({ text, k: it.answer[i] }))
+            .sort((a, b) => a.k - b.k)
+            .map((x) => (
+              <li key={x.text}>{x.text}</li>
             ))}
-          </div>
-        ) : null}
+        </ol>
+        {it.note ? <p className={styles.keyNote}>{it.note}</p> : null}
+      </Answers>
+    </>
+  );
+}
 
-        <textarea
-          id={id}
-          ref={(el) => {
-            ref.current = el;
-            bind(el);
-          }}
-          className={styles.answer}
-          style={{ "--lines": lines } as React.CSSProperties}
-          rows={lines}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={teacher ? "老師寫在這裡" : "寫在這裡"}
-          spellCheck={false}
+function MatchQ({ it, picked, onPick }: { it: MatchItem; picked: Record<string, number>; onPick: (row: number, v: number) => void }) {
+  return (
+    <>
+      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
+      {/* 印出來空白作答時，在線上寫代號 */}
+      <ol className={styles.matchOptions} aria-hidden="true">
+        {it.options.map((o, k) => (
+          <li key={o}>
+            <b>{LETTERS[k]}</b>
+            {o}
+          </li>
+        ))}
+      </ol>
+      <dl className={styles.match}>
+        {it.rows.map((row, i) => {
+          const v = picked[i];
+          return (
+            <div key={row}>
+              <dt>{row}</dt>
+              <dd>
+                <span className={styles.arrow} aria-hidden="true">
+                  →
+                </span>
+                <select
+                  className={styles.matchPick}
+                  value={has(v) ? v : -1}
+                  data-empty={!has(v) || undefined}
+                  onChange={(e) => onPick(i, +e.target.value)}
+                  aria-label={row}
+                >
+                  <option value={-1}>選一個…</option>
+                  {it.options.map((o, k) => (
+                    <option key={o} value={k}>
+                      {LETTERS[k]}　{o}
+                    </option>
+                  ))}
+                </select>
+                <span className={styles.matchPrint} aria-hidden="true">
+                  {has(v) ? `${LETTERS[v]}　${it.options[v]}` : ""}
+                </span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <Answers>
+        <dl className={styles.keyMatch}>
+          {it.rows.map((row, i) => (
+            <div key={row}>
+              <dt>{row}</dt>
+              <dd>
+                {LETTERS[it.answer[i]]}　{it.options[it.answer[i]]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Answers>
+    </>
+  );
+}
+
+/** 每一列圈一個：選一選（我／AI／一起）和自我檢核共用 */
+function ChoiceTable({
+  rows,
+  options,
+  picked,
+  onPick,
+  numbered,
+  warnFirst = false,
+}: {
+  rows: string[];
+  options: string[];
+  picked: Record<string, number>;
+  onPick: (row: number, v: number) => void;
+  numbered: boolean;
+  /** 第一個選項（還不太會）用琥珀色 */
+  warnFirst?: boolean;
+}) {
+  return (
+    <table className={styles.checks}>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span className="visually-hidden">項目</span>
+          </th>
+          {options.map((l) => (
+            <th key={l} scope="col">
+              {l}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((c, i) => (
+          <tr key={c}>
+            <th scope="row">
+              {numbered ? <span className={styles.checkNo}>{pad(i + 1)}</span> : null}
+              {c}
+            </th>
+            {options.map((l, j) => {
+              const on = picked[i] === j;
+              return (
+                <td key={l}>
+                  <button
+                    type="button"
+                    className={styles.level}
+                    data-on={on}
+                    data-warn={(warnFirst && j === 0) || undefined}
+                    aria-pressed={on}
+                    aria-label={`${c}：${l}`}
+                    onClick={() => onPick(i, on ? -1 : j)}
+                  >
+                    <span className={styles.levelMark} aria-hidden="true" />
+                    <span className={styles.levelText}>{l}</span>
+                  </button>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function CardQ({
+  it,
+  values,
+  onChange,
+  bind,
+}: {
+  it: CardItem;
+  values: Record<string, string>;
+  onChange: (k: string, text: string) => void;
+  bind: (k: string) => (el: HTMLTextAreaElement | null) => void;
+}) {
+  return (
+    <>
+      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
+      <div className={styles.card}>
+        <p className={styles.cardTitle}>{it.title}</p>
+        {it.fields.map((f) => {
+          const k = `${it.id}.${f.id}`;
+          return (
+            <div key={f.id} className={styles.cardRow}>
+              <label htmlFor={`q-${k}`} className={styles.cardLabel}>
+                {f.label}
+              </label>
+              <div className={styles.cardField}>
+                <Answer
+                  id={`q-${k}`}
+                  value={values[k] ?? ""}
+                  onChange={(t) => onChange(k, t)}
+                  lines={f.lines ?? 1}
+                  placeholder={f.placeholder}
+                  bind={bind(k)}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {it.example ? (
+        <details className={styles.example} data-print="hide">
+          <summary>{it.example.title}</summary>
+          <dl>
+            {it.example.rows.map(([l, t]) => (
+              <div key={l}>
+                <dt>{l}</dt>
+                <dd>{t}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
+const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+
+/** 影片：點時間就從那裡開始播（換掉 iframe 的網址，不用另外載入 YouTube 的程式） */
+function VideoBox({ video }: { video: Video }) {
+  const [start, setStart] = useState<number | null>(null);
+  const src = `https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0${start != null ? `&start=${start}&autoplay=1` : ""}`;
+  return (
+    <div className={styles.video}>
+      <div className={styles.videoFrame} data-print="hide">
+        <iframe
+          key={start ?? "first"}
+          src={src}
+          title={video.title}
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
         />
-        {/* 列印用：textarea 印不出超過框的字，改印這一份 */}
-        <div className={styles.printAnswer} style={{ "--lines": lines } as React.CSSProperties} aria-hidden="true">
-          {value}
-        </div>
-        <p className={styles.count} data-print="hide">
-          {count(value)} 字
+      </div>
+      <div className={styles.videoInfo}>
+        <p className={styles.videoTitle}>
+          影片：{video.title}
+          <span>（{video.by}）</span>
         </p>
+        <p className={styles.videoUrl}>youtu.be/{video.youtube}</p>
+        <p className={styles.marksLabel} data-print="hide">
+          點時間，從那一段開始播：
+        </p>
+        <ul className={styles.marks} data-print="hide">
+          {video.marks.map((m) => (
+            <li key={m.t}>
+              <button type="button" className={styles.mark} data-on={start === m.t} onClick={() => setStart(m.t)}>
+                <span className={styles.markT}>{mmss(m.t)}</span>
+                {m.label}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
+  );
+}
+
+/** 分支示意圖：main（灰）、lesson5-sky（朱）、一個一個 commit（圓點） */
+function Branches() {
+  return (
+    <figure className={styles.branches}>
+      <div className={styles.branchesScroll}>
+        <svg viewBox="0 0 760 230" role="img" aria-labelledby="branches-desc">
+          <desc id="branches-desc">
+            灰色的 main 往右走；從第二個圓點開出紅色的 lesson5-sky 分支，上面有空島、射箭、風暴王三個 commit；最後合併回
+            main，檢查通過才更新到大家玩的網站。
+          </desc>
+          <line x1="24" y1="160" x2="740" y2="160" className={styles.bMain} />
+          <path d="M150 160 C 190 160, 190 80, 240 80 L 520 80 C 570 80, 570 160, 610 160" className={styles.bBranch} />
+          {[70, 150, 610, 690].map((x) => (
+            <circle key={x} cx={x} cy="160" r="9" className={styles.bDotMain} />
+          ))}
+          {(
+            [
+              [290, "空島"],
+              [380, "射箭"],
+              [470, "風暴王"],
+            ] as const
+          ).map(([x, t]) => (
+            <g key={t}>
+              <circle cx={x} cy="80" r="9" className={styles.bDot} />
+              <text x={x} y="112" className={styles.bSmall} textAnchor="middle">
+                {t}
+              </text>
+            </g>
+          ))}
+          <text x="240" y="50" className={styles.bLabelRed}>
+            lesson5-sky（分支）
+          </text>
+          <text x="24" y="200" className={styles.bLabel}>
+            main（大家在玩的版本）
+          </text>
+          <text x="140" y="128" className={styles.bNote} textAnchor="end">
+            ① 開分支
+          </text>
+          <text x="380" y="140" className={styles.bNote} textAnchor="middle">
+            ② 做好一小步，就存一個 commit
+          </text>
+          <text x="622" y="128" className={styles.bNote}>
+            ③ 合併回 main
+          </text>
+          <text x="740" y="200" className={styles.bNote} textAnchor="end">
+            檢查（CI）通過 → 更新網站
+          </text>
+        </svg>
+      </div>
+    </figure>
   );
 }

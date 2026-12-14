@@ -28,7 +28,10 @@ npm run build    # 輸出靜態網站到 out/
 - 作品介紹、亮點、操作方式、截圖：`src/content/works.ts`
 - 作品頁的「怎麼教的」（用遊戲裡的教學模式上課的過程）：`works.ts` 裡的 `teaching`
 - 心得單（例如 `/works/slime/reflect/`）：`src/content/reflect.ts`。上課時帶學生在網頁上直接填，
-  內容只存在那台電腦的瀏覽器裡（不會上傳），也能列印或存成 PDF。改題目時不要改 `id`，已經填好的內容是用 `id` 對回題目的
+  內容只存在那台電腦的瀏覽器裡（不會上傳），也能列印或存成 PDF。改題目時不要改 `id`，已經填好的內容是用 `id` 對回題目的。
+  題型有 `text`（寫字）、`order`（排順序）、`match`（連連看）、`pick`（每列圈一個）、`card`（Spec Card 這類小卡）；
+  整張換主題時，把 `storageKey` 換一個（例如 `.v3`），舊的答案就不會套到新題目上。
+  作品頁的心得單入口：`works.ts` 裡的 `reflect`
 - 截圖檔案：`src/assets/shots/`（建議 1600×1000 的 WebP）
 - 顏色與字型：`src/app/globals.css` 最上面的 `:root`
 

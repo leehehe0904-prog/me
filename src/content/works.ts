@@ -29,8 +29,6 @@ export type Teaching = {
   title: string;
   lead: string[];
   steps: { title: string; body: string; /** 老師這一步問的問題 */ ask?: string; shots?: Shot[] }[];
-  /** 上課時一起填的心得單 */
-  reflect?: { href: string; label: string; note: string };
 };
 
 export type Work = {
@@ -56,6 +54,8 @@ export type Work = {
   /** 卡片與詳細頁的代表色（取自遊戲本身） */
   tone: string;
   teaching?: Teaching;
+  /** 上課時一起填的心得單（內容在 reflect.ts） */
+  reflect?: { href: string; title: string; topics: string[]; note: string };
 };
 
 export const works: Work[] = [
@@ -247,16 +247,13 @@ export const works: Work[] = [
           body: "每個場景的「冷知識」都指到遊戲真正的程式碼：月光谷的地形用 fbm 疊了 4 層，海平面寫在 WATER_Y。最後回到月光谷，到海岸找沙灘，對照剛才的程式碼說說看：沙灘為什麼一定在海邊？",
           ask: "沙灘為什麼一定在海邊？",
         },
-        {
-          title: "用自己的話寫下來",
-          body: "下課前，老師和軒赫一起填心得單：跟著引導問題回想今天猜了什麼、改了什麼、看到了什麼，再寫一段心得。說得出來、寫得下來，才算真的懂。",
-        },
       ],
-      reflect: {
-        href: "/works/slime/reflect/",
-        label: "打開心得單",
-        note: "可以直接在網頁上打字，內容會存在這台電腦的瀏覽器裡，也能列印或存成 PDF。",
-      },
+    },
+    reflect: {
+      href: "/works/slime/reflect/",
+      title: "和 AI 一起做遊戲",
+      topics: ["和 AI 協作的流程", "GitHub 的 commit 與分支", "後照鏡為什麼照不出東西", "用 Spec Card 說清楚需求", "讓 browser agent 幫忙測試"],
+      note: "可以直接在網頁上作答，內容會存在這台電腦的瀏覽器裡，也能列印或存成 PDF。",
     },
   },
   {
