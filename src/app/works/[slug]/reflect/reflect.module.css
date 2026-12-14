@@ -1,0 +1,143 @@
+.page {
+  padding-bottom: clamp(72px, 9vw, 140px);
+}
+
+.head {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+.back:hover {
+  color: var(--cinnabar);
+}
+
+.headGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  margin-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+.accent {
+  color: var(--cinnabar);
+}
+.title {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+}
+.summary {
+  margin-top: 24px;
+  max-width: 32em;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+
+.metaBox {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+.how {
+  display: grid;
+  gap: 10px;
+  counter-reset: how;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.how li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: how;
+}
+.how li::before {
+  content: counter(how, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 2.1;
+  color: var(--cinnabar);
+}
+.how b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  margin-top: 22px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.print:hover {
+  background: var(--ink);
+  color: var(--paper-3);
+}
+
+.body {
+  max-width: 920px;
+}
+
+@media (max-width: 900px) {
+  .headGrid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media print {
+  .back {
+    display: none;
+  }
+  .headGrid {
+    display: block;
+    margin-top: 0;
+    padding-bottom: 16px;
+  }
+  .title {
+    font-size: 30pt;
+  }
+  .title br {
+    display: none;
+  }
+  .summary {
+    margin-top: 10px;
+    font-size: 11pt;
+  }
+  .body {
+    max-width: none;
+  }
+}

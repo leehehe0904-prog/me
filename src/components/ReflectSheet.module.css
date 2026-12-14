@@ -1,0 +1,453 @@
+/* 心得單：像一張作業紙。作答欄是有橫線的筆記本，題號用朱色，提示與句子開頭用松綠 */
+.sheet {
+  --lh: 40px; /* 作答欄一行的高度，也是橫線的間距 */
+}
+
+/* ───────── 姓名、日期、範圍 ───────── */
+.who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 28px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.whoField,
+.whoLesson {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  margin: 0;
+  font-size: 15px;
+}
+.whoField span,
+.whoLesson span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+.whoField input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+.whoField input:focus {
+  outline: none;
+  border-bottom-color: var(--pine);
+}
+.whoLesson {
+  color: var(--ink-2);
+}
+
+/* ───────── 自動儲存的狀態列 ───────── */
+.status {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--pine-soft);
+  color: var(--pine);
+  font-size: 14px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.dot[data-on="true"] {
+  background: var(--pine);
+}
+.progress {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.clear {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.clear:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--paper-3);
+}
+
+/* ───────── 大題 ───────── */
+.part {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+.partHead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.partNo {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--cinnabar);
+}
+.partTitle {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.partLead {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+
+/* ───────── 一題 ───────── */
+.q {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 28px 0 22px;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+.qNo {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cinnabar);
+}
+.q[data-teacher] .qNo {
+  color: var(--ink-3);
+}
+.qTop {
+  display: grid;
+  gap: 16px;
+}
+.qTop[data-shot] {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px 28px;
+}
+.qText {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.hint {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.hintTag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--pine-soft);
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  vertical-align: 1px;
+}
+.shot {
+  margin: 0;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+.shot figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.startersLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.starter {
+  padding: 4px 14px;
+  border: 1px dashed var(--pine);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pine);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.starter:hover {
+  background: var(--pine);
+  border-style: solid;
+  color: var(--paper-3);
+}
+
+/* 作答欄：有橫線的筆記本，字寫在線上 */
+.answer,
+.printAnswer {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--lh) * var(--lines, 3) + 2px);
+  margin-top: 14px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--paper-3);
+  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--line) calc(var(--lh) - 1px));
+  background-size: 100% var(--lh);
+  background-attachment: local;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  line-height: var(--lh);
+  letter-spacing: 0.04em;
+}
+.answer {
+  resize: none;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.answer::placeholder {
+  color: var(--line-strong);
+}
+.answer:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(34, 70, 58, 0.15);
+}
+.printAnswer {
+  display: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.count {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+/* ───────── 自我檢核 ───────── */
+.checks {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.checks thead th {
+  padding: 14px 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-align: center;
+  white-space: nowrap;
+}
+.checks tbody tr {
+  border-top: 1px solid var(--line);
+}
+.checks tbody th {
+  padding: 14px 12px 14px 0;
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.6;
+}
+.checkNo {
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cinnabar);
+}
+.checks td {
+  width: 96px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.level {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  cursor: pointer;
+}
+.levelMark {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.level:hover .levelMark {
+  border-color: var(--pine);
+}
+.level[data-on="true"] .levelMark {
+  border-color: var(--pine);
+  background: var(--pine);
+  box-shadow: inset 0 0 0 4px var(--paper-3);
+}
+.level[data-on="true"][data-level="0"] .levelMark {
+  border-color: var(--amber);
+  background: var(--amber);
+}
+.level[data-on="true"] {
+  color: var(--ink);
+}
+.levelText {
+  display: none;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .who {
+    grid-template-columns: 1fr 1fr;
+  }
+  .whoLesson {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+  .q {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .qTop[data-shot] {
+    grid-template-columns: 1fr;
+  }
+  .shot {
+    max-width: 360px;
+  }
+  /* 手機上狀態列會有三行，黏在上面會擋住題目：改成跟著頁面捲走 */
+  .status {
+    position: static;
+  }
+  .progress {
+    margin-left: 0;
+  }
+  /* 手機上表格太擠：每一句一列，三個選項排在下面 */
+  .checks thead {
+    display: none;
+  }
+  .checks tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: 8px;
+  }
+  .checks tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 4px;
+  }
+  .checks td {
+    width: auto;
+  }
+  .levelText {
+    display: block;
+  }
+}
+
+@media print {
+  .sheet {
+    --lh: 30px;
+  }
+  .who {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+  .whoField input {
+    border-bottom-color: var(--ink-3);
+  }
+  .whoField input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  .part {
+    margin-top: 28px;
+  }
+  .q {
+    padding: 16px 0 12px;
+  }
+  .qTop[data-shot] {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+  .qText {
+    font-size: 13pt;
+  }
+  .hint {
+    font-size: 10pt;
+  }
+  .answer {
+    display: none;
+  }
+  .printAnswer {
+    display: block;
+    font-size: 12pt;
+    background-color: transparent;
+    border-color: var(--line-strong);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .checks,
+  .partHead {
+    break-inside: avoid;
+  }
+  .checks thead {
+    display: table-header-group;
+  }
+  .level[data-on="true"] .levelMark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -10,12 +10,28 @@ import slime2 from "@/assets/shots/slime-2.webp";
 import slime3 from "@/assets/shots/slime-3.webp";
 import slime4 from "@/assets/shots/slime-4.webp";
 import slime5 from "@/assets/shots/slime-5.webp";
+import teachRandom from "@/assets/shots/slime-teach-random.webp";
+import teachNoise from "@/assets/shots/slime-teach-noise.webp";
+import teachFbm from "@/assets/shots/slime-teach-fbm.webp";
+import teachSeaLow from "@/assets/shots/slime-teach-sea-low.webp";
+import teachSeaHigh from "@/assets/shots/slime-teach-sea-high.webp";
 import arena1 from "@/assets/shots/arena-1.webp";
 import arena2 from "@/assets/shots/arena-2.webp";
 import stars1 from "@/assets/shots/stars-1.webp";
 import stars2 from "@/assets/shots/stars-2.webp";
 
 export type Shot = { src: StaticImageData; alt: string; caption?: string };
+
+/** 詳細頁的「怎麼教的」：用遊戲裡的教學模式上課的過程 */
+export type Teaching = {
+  /** 用的是哪一段教材 */
+  source: string;
+  title: string;
+  lead: string[];
+  steps: { title: string; body: string; /** 老師這一步問的問題 */ ask?: string; shots?: Shot[] }[];
+  /** 上課時一起填的心得單 */
+  reflect?: { href: string; label: string; note: string };
+};
 
 export type Work = {
   slug: string;
@@ -39,6 +55,7 @@ export type Work = {
   making?: string;
   /** 卡片與詳細頁的代表色（取自遊戲本身） */
   tone: string;
+  teaching?: Teaching;
 };
 
 export const works: Work[] = [
@@ -128,6 +145,10 @@ export const works: Work[] = [
       },
       { title: "八種史萊姆", body: "每一種都有自己的造型特徵：氣泡、內核、虹膜眼睛、腮紅和滴落效果。" },
       { title: "手機也能玩", body: "虛擬搖桿加滑動視角，點一下就能互動；遊戲會自動存檔。" },
+      {
+        title: "史萊姆製作課",
+        body: "按 F2 打開教學模式：8 章、50 個互動小場景。拖動程式碼裡的數字，畫面馬上跟著變。",
+      },
     ],
     controls: [
       { keys: "W A S D", action: "移動" },
@@ -137,6 +158,7 @@ export const works: Work[] = [
       { keys: "I / Tab", action: "背包" },
       { keys: "Esc", action: "選單、存檔" },
       { keys: "T", action: "聊天（多人連線時）" },
+      { keys: "F2", action: "史萊姆製作課（教學模式）" },
     ],
     tech: ["Three.js", "PeerJS", "Canvas", "自動存檔"],
     platform: "電腦與手機瀏覽器",
@@ -155,6 +177,87 @@ export const works: Work[] = [
     ],
     making: "和 AI 協作，老師從旁指導",
     tone: "#2f5d4a",
+    /**
+     * 草稿：上課過程是依照教學模式的設計整理的（先看到問題 → 先猜 → 動手改數字 → 用自己的話說），
+     * 截圖是第 3 章實際的畫面。請老師依照真正上課的情形確認或改寫。
+     */
+    teaching: {
+      source: "F2 史萊姆製作課 · 第 3 章",
+      title: "造一個世界：山和海是怎麼「算」出來的",
+      lead: [
+        "在遊戲裡按 F2，會打開「史萊姆製作課」：8 章、50 個互動小場景，一個場景只講一個概念。程式碼裡黃色的數字可以左右拖，畫面馬上跟著變；完成小任務就會打勾。",
+        "這一堂用第 3 章的三個場景，弄懂月光谷的山和海是怎麼用程式「算」出來的。每一步都照同一個順序：先看到問題、先猜，再動手改數字，最後用自己的話說出為什麼。",
+      ],
+      steps: [
+        {
+          title: "先看到問題，不急著講答案",
+          body: "第 13 課一開始，地面是用 Math.random() 做的：每一點都自己亂跳，像一把鋸子，史萊姆卡在起點說「太陡了，不敢下去！」。老師先不解釋，請軒赫看右邊圖表上的最陡角度（87°），自己說說看問題出在哪裡。",
+          ask: "牠為什麼走不過去？",
+          shots: [
+            {
+              src: teachRandom,
+              alt: "教學模式第 13 課：用 Math.random() 做的地面像鋸齒，史萊姆卡在起點",
+              caption: "第 13 課：Math.random() 做的地面像鋸子，最陡 87°",
+            },
+          ],
+        },
+        {
+          title: "先猜，再拖數字驗證",
+          body: "換成「雜訊」以後，地面變成平滑的山坡，可是最陡還有 64°。拖拉桿之前，先請他猜：起伏數 n 調大，路會變陡還是變平？猜完再拖拖看。n 從 10 調到 5，最陡降到 44°，史萊姆一路走到終點的旗子。",
+          ask: "n 調大，路會變陡還是變平？",
+          shots: [
+            {
+              src: teachNoise,
+              alt: "教學模式第 13 課：改用雜訊、起伏數 5，平滑的山坡上史萊姆快走到終點",
+              caption: "改成雜訊、n = 5：最陡 44°，史萊姆走得過去",
+            },
+          ],
+        },
+        {
+          title: "一次只改一個地方",
+          body: "第 14 課從 2 層雜訊開始，一次只加一層。每加一層，就請他指出畫面多了什麼：第一層是大山，接著是山丘、小土堆、石頭。疊到 6 層、每一層的高度只剩上一層的一半（0.5）時，山有了細節又不會太亂，小任務打勾。",
+          ask: "這一層多了什麼？",
+          shots: [
+            {
+              src: teachFbm,
+              alt: "教學模式第 14 課：疊了 6 層雜訊的地形，右邊的圖表列出每一層的起伏",
+              caption: "第 14 課：疊到 6 層，右邊的圖表看得到每一層的起伏",
+            },
+          ],
+        },
+        {
+          title: "用生活經驗打比方",
+          body: "第 15 課把整塊地形泡進海裡。老師用「浴缸放水」打比方，先請他猜：水淹上來，島會變多還是變少？海平面從 1.2 公尺拉到 2.1 公尺，低的地方先被淹掉，一整塊陸地被切成 3 座島。程式數島的方法，就像小畫家的油漆桶，一格一格塗過去。",
+          ask: "水淹上來，島會變多還是變少？",
+          shots: [
+            {
+              src: teachSeaLow,
+              alt: "教學模式第 15 課：海平面 1.2 公尺，地圖上只有一座大島",
+              caption: "海平面 1.2 公尺：只有 1 座大島",
+            },
+            {
+              src: teachSeaHigh,
+              alt: "教學模式第 15 課：海平面拉到 2.1 公尺，水淹上來後剩下三座島",
+              caption: "拉到 2.1 公尺：水淹上來，剩下 3 座島",
+            },
+          ],
+        },
+        {
+          title: "回到自己的遊戲",
+          body: "每個場景的「冷知識」都指到遊戲真正的程式碼：月光谷的地形用 fbm 疊了 4 層，海平面寫在 WATER_Y。最後回到月光谷，到海岸找沙灘，對照剛才的程式碼說說看：沙灘為什麼一定在海邊？",
+          ask: "沙灘為什麼一定在海邊？",
+        },
+        {
+          title: "用自己的話寫下來",
+          body: "下課前，老師和軒赫一起填心得單：跟著引導問題回想今天猜了什麼、改了什麼、看到了什麼，再寫一段心得。說得出來、寫得下來，才算真的懂。",
+        },
+      ],
+      reflect: {
+        href: "/works/slime/reflect/",
+        label: "打開心得單",
+        note: "可以直接在網頁上打字，內容會存在這台電腦的瀏覽器裡，也能列印或存成 PDF。",
+      },
+    },
   },
   {
     slug: "arena",

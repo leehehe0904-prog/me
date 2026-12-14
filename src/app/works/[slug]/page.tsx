@@ -139,6 +139,65 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
         </section>
       ) : null}
 
+      {work.teaching ? (
+        <section id="teaching" className={`container ${styles.block}`}>
+          <h2 className={styles.blockLabel}>怎麼教的</h2>
+          <div className={styles.teach}>
+            <header className={styles.teachHead} data-reveal>
+              <p className={styles.teachSource}>{work.teaching.source}</p>
+              <h3 className={styles.teachTitle}>{work.teaching.title}</h3>
+              {work.teaching.lead.map((p, n) => (
+                <p key={n} className={styles.teachLead}>
+                  {p}
+                </p>
+              ))}
+            </header>
+
+            <ol className={styles.steps}>
+              {work.teaching.steps.map((s, n) => (
+                <li key={s.title} className={styles.step} data-shots={s.shots?.length ?? 0} data-reveal>
+                  <div className={styles.stepText}>
+                    <p className={styles.stepNo}>步驟 {String(n + 1).padStart(2, "0")}</p>
+                    <h4 className={styles.stepTitle}>{s.title}</h4>
+                    <p className={styles.stepBody}>{s.body}</p>
+                    {s.ask ? (
+                      <p className={styles.ask}>
+                        <span className={styles.askTag}>老師問</span>「{s.ask}」
+                      </p>
+                    ) : null}
+                  </div>
+                  {s.shots?.length ? (
+                    <div className={styles.stepShots}>
+                      {s.shots.map((g) => (
+                        <figure key={g.alt}>
+                          <Image
+                            src={g.src}
+                            alt={g.alt}
+                            placeholder="blur"
+                            sizes={s.shots!.length > 1 ? "(max-width: 900px) 100vw, 440px" : "(max-width: 900px) 100vw, 560px"}
+                          />
+                          {g.caption ? <figcaption>{g.caption}</figcaption> : null}
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+
+            {work.teaching.reflect ? (
+              <Link href={work.teaching.reflect.href} className={styles.reflect} data-reveal>
+                <span className={styles.reflectKicker}>上課一起填</span>
+                <span className={styles.reflectTitle}>
+                  {work.teaching.reflect.label} <span aria-hidden="true">→</span>
+                </span>
+                <span className={styles.reflectNote}>{work.teaching.reflect.note}</span>
+              </Link>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
       <section className={`container ${styles.block}`}>
         <h2 className={styles.blockLabel}>操作方式</h2>
         <dl className={styles.controls} data-reveal>

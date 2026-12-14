@@ -26,6 +26,9 @@ npm run build    # 輸出靜態網站到 out/
   寫法原則：不誇大。作品大多是和 AI 一起做的，報告照實寫出這件事帶來的困境，
   以及「讓 AI 幫忙學，而不是代替思考」的做法。
 - 作品介紹、亮點、操作方式、截圖：`src/content/works.ts`
+- 作品頁的「怎麼教的」（用遊戲裡的教學模式上課的過程）：`works.ts` 裡的 `teaching`
+- 心得單（例如 `/works/slime/reflect/`）：`src/content/reflect.ts`。上課時帶學生在網頁上直接填，
+  內容只存在那台電腦的瀏覽器裡（不會上傳），也能列印或存成 PDF。改題目時不要改 `id`，已經填好的內容是用 `id` 對回題目的
 - 截圖檔案：`src/assets/shots/`（建議 1600×1000 的 WebP）
 - 顏色與字型：`src/app/globals.css` 最上面的 `:root`
 
