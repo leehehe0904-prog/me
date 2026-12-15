@@ -4,7 +4,7 @@
 
 | 作品 | 類型 | 玩法 |
 | --- | --- | --- |
-| 等天光 · 第七暝 | 3D 第一人稱生存射擊 | [zombie.iosoftware.ai](https://zombie.iosoftware.ai/) |
+| 等天光 · 第七暝 | 3D 第一人稱生存射擊 | 已下架，網站上只放截圖 |
 | 史萊姆捏捏工坊 | 3D 開放世界經營 | [slime.iosoftware.ai](https://slime.iosoftware.ai/) |
 | 方塊鬥技場 | 2D 等角對戰 | 網站內直接玩（`public/play/arena/`） |
 | 太空接星星 | 2D 街機小遊戲 | 網站內直接玩（`src/components/StarCatcher.tsx`） |

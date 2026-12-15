@@ -50,7 +50,7 @@ export default function WorkEntry({
           <Link href={detail} className={styles.primary}>
             看介紹 <span aria-hidden="true">→</span>
           </Link>
-          {work.play.external ? (
+          {!work.play ? null : work.play.external ? (
             <a href={work.play.href} className={styles.secondary} target="_blank" rel="noopener noreferrer">
               {work.play.label} <span aria-hidden="true">↗</span>
             </a>

@@ -72,7 +72,7 @@ function SmartLink({ href, children, className }: { href: string; children: Reac
 
 export default function LearningPage() {
   const ordered = [...works].sort((a, b) => workDates[a.slug].localeCompare(workDates[b.slug]));
-  const online = works.filter((w) => w.play.external).length;
+  const online = works.filter((w) => w.play?.external).length;
 
   return (
     <article className={styles.page}>
@@ -308,7 +308,11 @@ export default function LearningPage() {
                     </Link>
                     <span className={styles.recGenre}>{w.genre}</span>
                   </div>
-                  {w.play.external ? (
+                  {!w.play ? (
+                    <Link href={`/works/${w.slug}/`} className={styles.recPlay}>
+                      看截圖 <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : w.play.external ? (
                     <a href={w.play.href} target="_blank" rel="noopener noreferrer" className={styles.recPlay}>
                       {new URL(w.play.href).host} <span aria-hidden="true">↗</span>
                     </a>

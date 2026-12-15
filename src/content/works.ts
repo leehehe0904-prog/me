@@ -45,8 +45,8 @@ export type Work = {
   controls: { keys: string; action: string }[];
   tech: string[];
   platform: string;
-  /** 外部網址或站內遊玩頁 */
-  play: { href: string; label: string; external: boolean; note?: string };
+  /** 外部網址或站內遊玩頁；沒有就只放截圖（例如已下架的作品） */
+  play?: { href: string; label: string; external: boolean; note?: string };
   cover: Shot;
   gallery: Shot[];
   /** 製作方式（詳細頁的資訊欄）。不確定的就不要填 */
@@ -95,12 +95,6 @@ export const works: Work[] = [
     ],
     tech: ["Three.js", "Rapier 物理", "Web Audio", "WebSocket", "Vite"],
     platform: "電腦瀏覽器（鍵盤＋滑鼠）",
-    play: {
-      href: "https://zombie.iosoftware.ai/",
-      label: "前往遊玩",
-      external: true,
-      note: "需要用 Google 帳號登入",
-    },
     cover: { src: zombie1, alt: "醫院挑高大廳裡，一群活屍朝玩家走來" },
     gallery: [
       { src: zombie2, alt: "一隻眼睛發光的活屍撲到玩家面前", caption: "一樓大廳：活屍撲到眼前" },

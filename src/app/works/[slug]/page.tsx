@@ -73,7 +73,7 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
                 </div>
               ) : null}
             </dl>
-            {work.play.external ? (
+            {!work.play ? null : work.play.external ? (
               <>
                 <a href={work.play.href} className={styles.play} target="_blank" rel="noopener noreferrer">
                   {work.play.label} <span aria-hidden="true">↗</span>
