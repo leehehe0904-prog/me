@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
+import type { Answers, CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
 import styles from "./ReflectSheet.module.css";
 
 /**
  * 心得單的作答區：直接在網頁上作答，每改一個地方就存進這台電腦的瀏覽器（localStorage），
  * 下次打開還在；列印時，作答欄與下拉選單會換成印得出來的文字。
+ * 內容裡寫了學生填好的答案（answers）時，只顯示那一份答案，不能作答。
  */
 
 type Saved = {
@@ -60,6 +61,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const has = (v: number | undefined) => v != null && v >= 0;
 const LETTERS = "ABCDEFGH";
 
+/** 內容裡寫好的答案，換成和瀏覽器裡存的一樣的格式 */
+function fromAnswers(sheet: Reflect, ans: Answers): Saved {
+  const m: NonNullable<Saved["m"]> = {};
+  for (const it of sheet.parts.flatMap((p) => p.items ?? [])) {
+    const got = ans.picks[it.id];
+    if (!got || it.kind === "text" || it.kind === "card") continue;
+    const at = (v: number | string) =>
+      it.kind === "order" ? Number(v) : it.kind === "match" ? LETTERS.indexOf(String(v)) : it.options.indexOf(String(v));
+    m[it.id] = Object.fromEntries(got.map((v, i) => [i, at(v)]));
+  }
+  const c = Object.fromEntries(ans.checks.map((l, i) => [i, sheet.levels.indexOf(l)]));
+  return { name: ans.name, date: ans.date, a: ans.text, m, c };
+}
+
 /** 一題有沒有作答：寫字的有字、小卡有一格有字、選的每一列都選了 */
 function isAnswered(it: Item, d: Saved) {
   if (it.kind === "text") return !!(d.a?.[it.id] ?? "").trim();
@@ -76,7 +91,7 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
     () => read(key),
     () => null,
   );
-  const data = useMemo<Saved>(() => {
+  const stored = useMemo<Saved>(() => {
     if (!raw) return {};
     try {
       return JSON.parse(raw) as Saved;
@@ -84,6 +99,9 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
       return {};
     }
   }, [raw]);
+  // 已經填好的心得單：只顯示內容裡的答案
+  const done = useMemo(() => (sheet.answers ? fromAnswers(sheet, sheet.answers) : null), [sheet]);
+  const data = done ?? stored;
 
   const save = (patch: Partial<Saved>) => saveSheet(key, { ...data, ...patch });
   const setText = (k: string, text: string) => save({ a: { ...data.a, [k]: text } });
@@ -116,54 +134,71 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
   const numbers = new Map(all.map((it, i) => [it.id, i + 1]));
 
   return (
-    <div className={styles.sheet}>
+    <div className={styles.sheet} data-done={done ? "" : undefined}>
       <div className={styles.who}>
-        <label className={styles.whoField}>
-          <span>姓名</span>
-          <input
-            type="text"
-            value={data.name ?? defaultName}
-            onChange={(e) => save({ name: e.target.value })}
-            autoComplete="off"
-          />
-        </label>
-        <label className={styles.whoField}>
-          <span>日期</span>
-          <input
-            type="date"
-            value={data.date ?? ""}
-            data-empty={!data.date || undefined}
-            onChange={(e) => save({ date: e.target.value })}
-          />
-        </label>
+        {done ? (
+          <>
+            <p className={styles.whoField}>
+              <span>姓名</span>
+              <b className={styles.whoValue}>{done.name}</b>
+            </p>
+            <p className={styles.whoField}>
+              <span>日期</span>
+              <b className={styles.whoValue}>{done.date?.replaceAll("-", "/")}</b>
+            </p>
+          </>
+        ) : (
+          <>
+            <label className={styles.whoField}>
+              <span>姓名</span>
+              <input
+                type="text"
+                value={data.name ?? defaultName}
+                onChange={(e) => save({ name: e.target.value })}
+                autoComplete="off"
+              />
+            </label>
+            <label className={styles.whoField}>
+              <span>日期</span>
+              <input
+                type="date"
+                value={data.date ?? ""}
+                data-empty={!data.date || undefined}
+                onChange={(e) => save({ date: e.target.value })}
+              />
+            </label>
+          </>
+        )}
         <p className={styles.whoLesson}>
           <span>範圍</span>
           {sheet.lesson}
         </p>
       </div>
 
-      <div className={styles.status} data-print="hide" aria-live="polite">
-        {raw === null ? (
-          <span>讀取中…</span>
-        ) : (
-          <>
-            <span className={styles.dot} data-on={!!data.at} aria-hidden="true" />
-            <span>
-              {data.at
-                ? `已自動存在這台電腦的瀏覽器裡 · ${new Date(data.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
-                : "還沒開始寫。一作答就會自動儲存在這台電腦的瀏覽器裡"}
-            </span>
-            <span className={styles.progress}>
-              已完成 {answered} / {all.length} 題 · {words} 字
-            </span>
-            {data.at ? (
-              <button type="button" className={styles.clear} onClick={clear}>
-                清除重填
-              </button>
-            ) : null}
-          </>
-        )}
-      </div>
+      {done ? null : (
+        <div className={styles.status} data-print="hide" aria-live="polite">
+          {raw === null ? (
+            <span>讀取中…</span>
+          ) : (
+            <>
+              <span className={styles.dot} data-on={!!data.at} aria-hidden="true" />
+              <span>
+                {data.at
+                  ? `已自動存在這台電腦的瀏覽器裡 · ${new Date(data.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
+                  : "還沒開始寫。一作答就會自動儲存在這台電腦的瀏覽器裡"}
+              </span>
+              <span className={styles.progress}>
+                已完成 {answered} / {all.length} 題 · {words} 字
+              </span>
+              {data.at ? (
+                <button type="button" className={styles.clear} onClick={clear}>
+                  清除重填
+                </button>
+              ) : null}
+            </>
+          )}
+        </div>
+      )}
 
       {sheet.parts.map((part) => (
         <section key={part.id} className={styles.part} aria-labelledby={`part-${part.id}`}>
@@ -191,11 +226,20 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
                     onChange={(t) => setText(it.id, t)}
                     onStarter={(s) => addStarter(it.id, s)}
                     bind={bind(it.id)}
+                    readOnly={!!done}
                   />
                 ) : it.kind === "order" ? (
-                  <OrderQ it={it} picked={data.m?.[it.id] ?? {}} onPick={(r, v) => setPick(it.id, r, v)} />
+                  <OrderQ
+                    it={it}
+                    picked={data.m?.[it.id] ?? {}}
+                    onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
+                  />
                 ) : it.kind === "match" ? (
-                  <MatchQ it={it} picked={data.m?.[it.id] ?? {}} onPick={(r, v) => setPick(it.id, r, v)} />
+                  <MatchQ
+                    it={it}
+                    picked={data.m?.[it.id] ?? {}}
+                    onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
+                  />
                 ) : it.kind === "pick" ? (
                   <>
                     <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
@@ -203,12 +247,12 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
                       rows={it.rows}
                       options={it.options}
                       picked={data.m?.[it.id] ?? {}}
-                      onPick={(r, v) => setPick(it.id, r, v)}
+                      onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
                       numbered={false}
                     />
                   </>
                 ) : (
-                  <CardQ it={it} values={data.a ?? {}} onChange={setText} bind={bind} />
+                  <CardQ it={it} values={data.a ?? {}} onChange={setText} bind={bind} readOnly={!!done} />
                 )}
               </div>
             </div>
@@ -219,7 +263,7 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
               rows={part.checks}
               options={sheet.levels}
               picked={data.c ?? {}}
-              onPick={(r, v) => save({ c: { ...data.c, [r]: v } })}
+              onPick={done ? undefined : (r, v) => save({ c: { ...data.c, [r]: v } })}
               numbered
               warnFirst
             />
@@ -260,6 +304,7 @@ function Answer({
   lines,
   placeholder,
   bind,
+  readOnly = false,
 }: {
   id: string;
   value: string;
@@ -267,6 +312,8 @@ function Answer({
   lines: number;
   placeholder: string;
   bind?: (el: HTMLTextAreaElement | null) => void;
+  /** 只顯示寫好的答案 */
+  readOnly?: boolean;
 }) {
   const ref = useRef<HTMLTextAreaElement | null>(null);
   useLayoutEffect(() => {
@@ -276,6 +323,12 @@ function Answer({
     el.style.height = `${el.scrollHeight}px`;
   }, [value]);
   const style = { "--lines": lines } as React.CSSProperties;
+  if (readOnly)
+    return (
+      <div id={id} className={styles.printAnswer} style={style} data-show>
+        {value}
+      </div>
+    );
   return (
     <>
       <textarea
@@ -305,17 +358,19 @@ function TextQ({
   onChange,
   onStarter,
   bind,
+  readOnly,
 }: {
   it: TextItem;
   value: string;
   onChange: (text: string) => void;
   onStarter: (starter: string) => void;
   bind: (el: HTMLTextAreaElement | null) => void;
+  readOnly: boolean;
 }) {
   const id = `q-${it.id}`;
   return (
     <>
-      <QHead id={id} q={it.q} hint={it.hint} label />
+      <QHead id={id} q={it.q} hint={it.hint} label={!readOnly} />
       {it.shots?.length ? (
         <div className={styles.shots} data-count={it.shots.length}>
           {it.shots.map((s) => (
@@ -326,7 +381,7 @@ function TextQ({
           ))}
         </div>
       ) : null}
-      {it.starters?.length ? (
+      {it.starters?.length && !readOnly ? (
         <div className={styles.starters} data-print="hide">
           <span className={styles.startersLabel}>句子開頭</span>
           {it.starters.map((s) => (
@@ -336,10 +391,20 @@ function TextQ({
           ))}
         </div>
       ) : null}
-      <Answer id={id} value={value} onChange={onChange} lines={it.lines ?? 3} placeholder="寫在這裡" bind={bind} />
-      <p className={styles.count} data-print="hide">
-        {count(value)} 字
-      </p>
+      <Answer
+        id={id}
+        value={value}
+        onChange={onChange}
+        lines={it.lines ?? 3}
+        placeholder="寫在這裡"
+        bind={bind}
+        readOnly={readOnly}
+      />
+      {readOnly ? null : (
+        <p className={styles.count} data-print="hide">
+          {count(value)} 字
+        </p>
+      )}
     </>
   );
 }
@@ -354,7 +419,10 @@ function Answers({ children }: { children: React.ReactNode }) {
   );
 }
 
-function OrderQ({ it, picked, onPick }: { it: OrderItem; picked: Record<string, number>; onPick: (row: number, v: number) => void }) {
+/** onPick 沒給＝只顯示寫好的答案 */
+type PickProps = { picked: Record<string, number>; onPick?: (row: number, v: number) => void };
+
+function OrderQ({ it, picked, onPick }: PickProps & { it: OrderItem }) {
   const n = it.items.length;
   const used = new Map<number, number>();
   it.items.forEach((_, i) => {
@@ -370,20 +438,22 @@ function OrderQ({ it, picked, onPick }: { it: OrderItem; picked: Record<string, 
           const dup = has(v) && (used.get(v) ?? 0) > 1;
           return (
             <li key={text} data-dup={dup || undefined} data-set={has(v) || undefined}>
-              <select
-                className={styles.orderPick}
-                value={has(v) ? v : -1}
-                onChange={(e) => onPick(i, +e.target.value)}
-                aria-label={`「${text}」是第幾步`}
-              >
-                <option value={-1}>?</option>
-                {Array.from({ length: n }, (_, k) => (
-                  <option key={k} value={k + 1}>
-                    {k + 1}
-                  </option>
-                ))}
-              </select>
-              <span className={styles.orderPrint} aria-hidden="true">
+              {onPick ? (
+                <select
+                  className={styles.orderPick}
+                  value={has(v) ? v : -1}
+                  onChange={(e) => onPick(i, +e.target.value)}
+                  aria-label={`「${text}」是第幾步`}
+                >
+                  <option value={-1}>?</option>
+                  {Array.from({ length: n }, (_, k) => (
+                    <option key={k} value={k + 1}>
+                      {k + 1}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              <span className={styles.orderPrint} aria-hidden={onPick ? true : undefined}>
                 {has(v) ? v : ""}
               </span>
               <span className={styles.orderText}>{text}</span>
@@ -407,7 +477,7 @@ function OrderQ({ it, picked, onPick }: { it: OrderItem; picked: Record<string, 
   );
 }
 
-function MatchQ({ it, picked, onPick }: { it: MatchItem; picked: Record<string, number>; onPick: (row: number, v: number) => void }) {
+function MatchQ({ it, picked, onPick }: PickProps & { it: MatchItem }) {
   return (
     <>
       <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
@@ -430,21 +500,23 @@ function MatchQ({ it, picked, onPick }: { it: MatchItem; picked: Record<string, 
                 <span className={styles.arrow} aria-hidden="true">
                   →
                 </span>
-                <select
-                  className={styles.matchPick}
-                  value={has(v) ? v : -1}
-                  data-empty={!has(v) || undefined}
-                  onChange={(e) => onPick(i, +e.target.value)}
-                  aria-label={row}
-                >
-                  <option value={-1}>選一個…</option>
-                  {it.options.map((o, k) => (
-                    <option key={o} value={k}>
-                      {LETTERS[k]}　{o}
-                    </option>
-                  ))}
-                </select>
-                <span className={styles.matchPrint} aria-hidden="true">
+                {onPick ? (
+                  <select
+                    className={styles.matchPick}
+                    value={has(v) ? v : -1}
+                    data-empty={!has(v) || undefined}
+                    onChange={(e) => onPick(i, +e.target.value)}
+                    aria-label={row}
+                  >
+                    <option value={-1}>選一個…</option>
+                    {it.options.map((o, k) => (
+                      <option key={o} value={k}>
+                        {LETTERS[k]}　{o}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
+                <span className={styles.matchPrint} aria-hidden={onPick ? true : undefined}>
                   {has(v) ? `${LETTERS[v]}　${it.options[v]}` : ""}
                 </span>
               </dd>
@@ -480,7 +552,8 @@ function ChoiceTable({
   rows: string[];
   options: string[];
   picked: Record<string, number>;
-  onPick: (row: number, v: number) => void;
+  /** 沒給＝只顯示寫好的答案 */
+  onPick?: (row: number, v: number) => void;
   numbered: boolean;
   /** 第一個選項（還不太會）用琥珀色 */
   warnFirst?: boolean;
@@ -508,6 +581,16 @@ function ChoiceTable({
             </th>
             {options.map((l, j) => {
               const on = picked[i] === j;
+              if (!onPick)
+                return (
+                  <td key={l}>
+                    <span className={styles.level} data-on={on} data-warn={(warnFirst && j === 0) || undefined}>
+                      <span className={styles.levelMark} aria-hidden="true" />
+                      <span className={styles.levelText}>{l}</span>
+                      {on ? <span className="visually-hidden">（圈了這個）</span> : null}
+                    </span>
+                  </td>
+                );
               return (
                 <td key={l}>
                   <button
@@ -537,11 +620,13 @@ function CardQ({
   values,
   onChange,
   bind,
+  readOnly,
 }: {
   it: CardItem;
   values: Record<string, string>;
   onChange: (k: string, text: string) => void;
   bind: (k: string) => (el: HTMLTextAreaElement | null) => void;
+  readOnly: boolean;
 }) {
   return (
     <>
@@ -552,9 +637,13 @@ function CardQ({
           const k = `${it.id}.${f.id}`;
           return (
             <div key={f.id} className={styles.cardRow}>
-              <label htmlFor={`q-${k}`} className={styles.cardLabel}>
-                {f.label}
-              </label>
+              {readOnly ? (
+                <p className={styles.cardLabel}>{f.label}</p>
+              ) : (
+                <label htmlFor={`q-${k}`} className={styles.cardLabel}>
+                  {f.label}
+                </label>
+              )}
               <div className={styles.cardField}>
                 <Answer
                   id={`q-${k}`}
@@ -563,6 +652,7 @@ function CardQ({
                   lines={f.lines ?? 1}
                   placeholder={f.placeholder}
                   bind={bind(k)}
+                  readOnly={readOnly}
                 />
               </div>
             </div>

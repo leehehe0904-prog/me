@@ -247,7 +247,7 @@ export const works: Work[] = [
       href: "/works/slime/reflect/",
       title: "和 AI 一起做遊戲",
       topics: ["和 AI 協作的流程", "GitHub 的 commit 與分支", "後照鏡為什麼照不出東西", "用 Spec Card 說清楚需求", "讓 browser agent 幫忙測試"],
-      note: "可以直接在網頁上作答，內容會存在這台電腦的瀏覽器裡，也能列印或存成 PDF。",
+      note: "軒赫上課時填好的答案，直接在網頁上看，也能列印或存成 PDF。",
     },
   },
   {

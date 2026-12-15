@@ -46,6 +46,16 @@
 .whoLesson {
   color: var(--ink-2);
 }
+/* 已經填好的心得單：姓名、日期是文字，不是作答欄 */
+.whoValue {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0 4px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink);
+}
 
 /* ───────── 自動儲存的狀態列 ───────── */
 .status {
@@ -711,6 +721,52 @@
   fill: var(--pine);
 }
 
+/* ───────── 已經填好的心得單：只顯示答案（列印時沿用下面的列印樣式） ───────── */
+.printAnswer[data-show] {
+  display: block;
+}
+@media screen {
+  .sheet[data-done] .orderPrint {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--pine);
+    color: var(--paper-3);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .sheet[data-done] .matchPrint {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1.5px solid var(--pine);
+    border-radius: 6px;
+    background: var(--pine-soft);
+    color: var(--pine);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+}
+.sheet[data-done] .level {
+  cursor: default;
+}
+.sheet[data-done] .level:hover .levelMark {
+  border-color: var(--line-strong);
+}
+.sheet[data-done] .level[data-on="true"]:hover .levelMark {
+  border-color: var(--pine);
+}
+.sheet[data-done] .level[data-on="true"][data-warn]:hover .levelMark {
+  border-color: var(--amber);
+}
+
 @media (max-width: 760px) {
   .who {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -761,7 +817,8 @@
   .who {
     grid-template-columns: 1fr 1fr 2fr;
   }
-  .whoField input {
+  .whoField input,
+  .whoValue {
     border-bottom-color: var(--ink-3);
   }
   .whoField input[data-empty] {

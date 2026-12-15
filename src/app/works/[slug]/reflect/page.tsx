@@ -50,20 +50,23 @@ export default async function ReflectPage(props: PageProps<"/works/[slug]/reflec
           </div>
 
           <aside className={styles.metaBox} data-print="hide">
-            <ol className={styles.how}>
-              <li>
-                <b>讀題目和提示</b>，先用說的回答老師。
-              </li>
-              <li>
-                <b>排順序、連連看用選的</b>；要寫字的題目，卡住就點「句子開頭」再接著寫。
-              </li>
-              <li>
-                <b>不用按儲存</b>：打的字會自動存在這台電腦的瀏覽器裡。
-              </li>
-              <li>
-                <b>寫完印出來</b>，或存成 PDF 放進學習檔案。
-              </li>
-            </ol>
+            {/* 已經填好的心得單只顯示答案，不需要作答說明 */}
+            {sheet.answers ? null : (
+              <ol className={styles.how}>
+                <li>
+                  <b>讀題目和提示</b>，先用說的回答老師。
+                </li>
+                <li>
+                  <b>排順序、連連看用選的</b>；要寫字的題目，卡住就點「句子開頭」再接著寫。
+                </li>
+                <li>
+                  <b>不用按儲存</b>：打的字會自動存在這台電腦的瀏覽器裡。
+                </li>
+                <li>
+                  <b>寫完印出來</b>，或存成 PDF 放進學習檔案。
+                </li>
+              </ol>
+            )}
             <PrintButton className={styles.print} />
           </aside>
         </div>
