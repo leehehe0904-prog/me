@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { translator } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 import styles from "./ReportToc.module.css";
 
 type Part = { id: string; no: string; label: string };
 
 /** 報告頁的目錄：桌機在左側固定，手機變成頂端可橫向滑動的標籤列；目前讀到哪一章會標出來 */
 export default function ReportToc({ parts }: { parts: readonly Part[] }) {
+  const t = translator(useLang());
   const [active, setActive] = useState<string>(parts[0].id);
 
   useEffect(() => {
@@ -34,8 +37,8 @@ export default function ReportToc({ parts }: { parts: readonly Part[] }) {
   }, [active]);
 
   return (
-    <nav className={styles.toc} aria-label="報告目錄">
-      <p className={styles.title}>目錄</p>
+    <nav className={styles.toc} aria-label={t("報告目錄", "Report contents")}>
+      <p className={styles.title}>{t("目錄", "Contents")}</p>
       <ol ref={listRef}>
         {parts.map((p) => (
           <li key={p.id}>

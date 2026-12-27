@@ -1,56 +1,48 @@
+"use client";
+
 import Link from "next/link";
+import { getProfile } from "@/content/profile";
+import { ADMIN_URL } from "@/lib/cms";
+import { localize, translator } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 import Seal from "./Seal";
-import { profile } from "@/content/profile";
-import { works } from "@/content/works";
 import styles from "./SiteFooter.module.css";
 
 export default function SiteFooter() {
+  const lang = useLang();
+  const t = translator(lang);
+  const profile = getProfile(lang);
   return (
     <footer className={styles.footer} data-print="hide">
       <div className="container">
-        <div className={styles.top}>
-          <p className={styles.big} data-reveal>
-            下一款遊戲，
-            <br />
-            製作中
-            <span className={styles.cursor} aria-hidden="true" />
-          </p>
-
-          <div className={styles.grid}>
-            <div className={styles.col}>
-              <p className={styles.label}>作品</p>
-              <ul>
-                {works.map((w) => (
-                  <li key={w.slug}>
-                    <Link href={`/works/${w.slug}/`}>{w.title}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.col}>
-              <p className={styles.label}>網站</p>
-              <ul>
-                <li>
-                  <Link href="/#about">關於我</Link>
-                </li>
-                <li>
-                  <Link href="/learning/">學習報告</Link>
-                </li>
-                <li>
-                  <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <p className={styles.big} data-reveal>
+          {t("下一款遊戲，", "The next game")}
+          <br />
+          {t("製作中", "is in the making")}
+          <span className={styles.cursor} aria-hidden="true" />
+        </p>
 
         <div className={styles.base}>
           <span className={styles.sign}>
             <Seal size={22} />© 2026 {profile.name}
           </span>
-          <span>本站以 Next.js 建置</span>
+          <ul className={styles.links}>
+            <li>
+              <Link href={localize(lang, "/learning/")}>{t("學習報告", "Learning report")}</Link>
+            </li>
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </li>
+            {ADMIN_URL ? (
+              <li>
+                <a href={ADMIN_URL} target="_blank" rel="noopener noreferrer">
+                  {t("後台登入", "Admin sign-in")} ↗
+                </a>
+              </li>
+            ) : null}
+          </ul>
         </div>
       </div>
     </footer>

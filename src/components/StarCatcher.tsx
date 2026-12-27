@@ -6,6 +6,8 @@
  * 讓畫面和整個網站的配色一致。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { translator } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 import styles from "./StarCatcher.module.css";
 
 const W = 600;
@@ -34,6 +36,7 @@ const DOTS = Array.from({ length: 70 }, (_, i) => ({
 }));
 
 export default function StarCatcher() {
+  const t = translator(useLang());
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const state = useRef({
@@ -309,12 +312,12 @@ export default function StarCatcher() {
   }, [pause]);
 
   const overlay = {
-    idle: { title: "準備好了嗎？", text: "接住星星得分，碰到隕石扣一條命。", button: "開始遊戲" },
-    paused: { title: "暫停中", text: "滑鼠已放開，按下按鈕繼續。", button: "繼續遊戲" },
+    idle: { title: t("準備好了嗎？", "Ready?"), text: t("接住星星得分，碰到隕石扣一條命。", "Catch stars to score. Hit a meteor and you lose a life."), button: t("開始遊戲", "Start") },
+    paused: { title: t("暫停中", "Paused"), text: t("滑鼠已放開，按下按鈕繼續。", "The mouse is free. Press the button to continue."), button: t("繼續遊戲", "Continue") },
     over: {
-      title: newBest ? "新紀錄！" : "遊戲結束",
-      text: `這一局得到 ${score} 分`,
-      button: "再玩一次",
+      title: newBest ? t("新紀錄！", "New record!") : t("遊戲結束", "Game over"),
+      text: t(`這一局得到 ${score} 分`, `You scored ${score}`),
+      button: t("再玩一次", "Play again"),
     },
     running: null,
   }[phase];
@@ -323,25 +326,25 @@ export default function StarCatcher() {
     <div className={styles.wrap}>
       <div className={styles.hud} aria-live="polite">
         <span>
-          <em>分數</em>
+          <em>{t("分數", "Score")}</em>
           <b>{String(score).padStart(3, "0")}</b>
         </span>
         <span>
-          <em>生命</em>
-          <span className={styles.lives} aria-label={`剩下 ${lives} 條命`}>
+          <em>{t("生命", "Lives")}</em>
+          <span className={styles.lives} aria-label={t(`剩下 ${lives} 條命`, `${lives} lives left`)}>
             {[0, 1, 2].map((i) => (
               <i key={i} data-on={i < lives} />
             ))}
           </span>
         </span>
         <span>
-          <em>最高分</em>
+          <em>{t("最高分", "Best")}</em>
           <b>{String(best).padStart(3, "0")}</b>
         </span>
       </div>
 
       <div className={styles.box} ref={boxRef}>
-        <canvas ref={canvasRef} className={styles.canvas} width={W} height={H} aria-label="太空接星星遊戲畫面" />
+        <canvas ref={canvasRef} className={styles.canvas} width={W} height={H} aria-label={t("太空接星星遊戲畫面", "Star Catcher game")} />
         {overlay ? (
           <div className={styles.overlay}>
             <p className={styles.title}>{overlay.title}</p>
@@ -352,7 +355,7 @@ export default function StarCatcher() {
           </div>
         ) : null}
       </div>
-      <p className={styles.help}>電腦：滑鼠或 ← → 方向鍵（Esc 暫停）　手機：用手指拖曳</p>
+      <p className={styles.help}>{t("電腦：滑鼠或 ← → 方向鍵（Esc 暫停）　手機：用手指拖曳", "Computer: mouse or ← → keys (Esc to pause). Phone: drag with a finger.")}</p>
     </div>
   );
 }

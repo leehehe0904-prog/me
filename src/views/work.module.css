@@ -54,7 +54,7 @@
   font-size: 0.32em;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) var(--tone-mix), var(--ink));
 }
 
 .summary {
@@ -171,7 +171,7 @@
   font-size: 12px;
   color: var(--cinnabar);
 }
-.features h3 {
+.features h4 {
   margin-top: 8px;
   font-family: var(--font-serif);
   font-weight: 700;
@@ -519,4 +519,47 @@
   .step[data-shots="2"] .stepShots {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ───────── 四個段落：簡介、製作過程、學到什麼、學習單 ───────── */
+.chapter {
+  margin-top: clamp(80px, 10vw, 140px);
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.3;
+}
+.chapter span {
+  margin-right: 0.35em;
+  color: var(--cinnabar);
+}
+.chapter + .block {
+  margin-top: 32px;
+}
+.process {
+  border-top: 1px solid var(--ink);
+}
+.process li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.process h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.process p {
+  max-width: 40em;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.learned {
+  border-top: 1px solid var(--ink);
+}
+.learned li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
 }

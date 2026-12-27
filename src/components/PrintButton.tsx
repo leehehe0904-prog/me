@@ -1,7 +1,11 @@
 "use client";
 
+import { translator } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
+
 /** 列印或另存成 PDF，方便附在紙本的學習報告書裡 */
 export default function PrintButton({ className }: { className?: string }) {
+  const t = translator(useLang());
   return (
     <button type="button" className={className} onClick={() => window.print()}>
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -13,7 +17,7 @@ export default function PrintButton({ className }: { className?: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      列印／存成 PDF
+      {t("列印／存成 PDF", "Print / save as PDF")}
     </button>
   );
 }

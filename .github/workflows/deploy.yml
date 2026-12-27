@@ -33,6 +33,8 @@ jobs:
           # 專案頁的子路徑（例如 /test）；使用者頁或自訂網域時是空字串
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          # 文章後台的網址：Settings → Secrets and variables → Actions → Variables 新增 CMS_URL
+          NEXT_PUBLIC_CMS_URL: ${{ vars.CMS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

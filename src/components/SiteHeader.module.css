@@ -30,16 +30,8 @@
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: 0.08em;
-}
-.tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--ink-3);
-  padding-left: 12px;
-  border-left: 1px solid var(--line-strong);
-  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .nav {
@@ -62,34 +54,39 @@
   color: var(--ink);
   background: var(--paper-2);
 }
-.no {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--cinnabar);
-  letter-spacing: 0.04em;
-}
 
-.cta {
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lang,
+.icon {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--paper-3);
-  background: var(--ink);
+  justify-content: center;
+  height: 44px;
   border-radius: var(--radius);
-  transition: background 0.2s var(--ease);
+  color: var(--ink-2);
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease);
 }
-.cta:hover {
-  background: var(--cinnabar);
+.lang {
+  padding: 0 10px;
+  white-space: nowrap;
+  font-size: 15px;
 }
-.cta span {
-  transition: transform 0.2s var(--ease);
+.icon {
+  width: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
-.cta:hover span {
-  transform: translateX(3px);
+.lang:hover,
+.icon:hover {
+  color: var(--ink);
+  background: var(--paper-2);
 }
 
 .toggle {
@@ -162,28 +159,32 @@
   font-size: 30px;
   letter-spacing: 0.06em;
 }
-.sheetLink .no {
-  font-size: 13px;
-}
-.sheetNote {
-  margin-top: 28px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  color: var(--ink-2);
-}
 
-@media (max-width: 860px) {
-  .nav,
-  .cta,
-  .tag {
+@media (max-width: 760px) {
+  .bar {
+    gap: 4px;
+  }
+  .nav {
     display: none;
   }
   .toggle {
     display: block;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 761px) {
   .sheet {
     display: none;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    gap: 8px;
+  }
+  .name {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .lang {
+    padding: 0 6px;
   }
 }

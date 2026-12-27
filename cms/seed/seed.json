@@ -1,0 +1,48 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "軒赫的文章後台",
+		"description": "心理學課程的文章，由心理學老師撰寫",
+		"author": "軒赫"
+	},
+	"settings": {
+		"title": "軒赫的文章後台",
+		"tagline": "心理學課程"
+	},
+	"collections": [
+		{
+			"slug": "articles",
+			"label": "心理學文章",
+			"labelSingular": "文章",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "標題",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "topic",
+					"label": "單元（self 認識自己／inner 理解內在／others 理解他人／wisdom 生活智慧）",
+					"type": "select",
+					"required": true,
+					"validation": { "options": ["self", "inner", "others", "wisdom"] }
+				},
+				{
+					"slug": "excerpt",
+					"label": "摘要（顯示在文章列表）",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "內文",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	]
+}

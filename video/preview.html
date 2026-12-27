@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <meta charset="utf-8" />
+  <title>形象影片預覽</title>
+  <link rel="icon" href="data:," />
+  <style>
+    @font-face { font-family: "Noto Sans TC"; src: url("/font.ttf"); font-weight: 100 900; }
+    body { margin: 0; background: #161512; color: #ede8dd; font: 16px "Noto Sans TC", sans-serif; display: grid; justify-items: center; gap: 12px; }
+    canvas { height: calc(100vh - 80px); display: block; }
+    form { display: flex; gap: 16px; align-items: center; width: min(900px, 90vw); }
+    #bar { flex: 1; }
+  </style>
+  <div id="stage"></div>
+  <form onsubmit="return false">
+    <button id="play">播放／暫停</button>
+    <input id="bar" type="range" min="0" value="0" aria-label="時間軸" />
+    <span id="info"></span>
+  </form>
+  <script type="importmap">{ "imports": { "three": "/video/node_modules/three/build/three.module.js" } }</script>
+  <script type="module" src="/video/main.js"></script>
+</html>

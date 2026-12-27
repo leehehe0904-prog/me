@@ -1,6 +1,6 @@
 # 李軒赫｜作品集
 
-軒赫（11 歲）的個人作品集網站，整合了原本的個人網站與〈方塊鬥技場〉，並收錄四款遊戲：
+軒赫（11 歲）的個人作品集網站，有中／英文介面、淺色／深色模式，收錄四款遊戲與學習成果：
 
 | 作品 | 類型 | 玩法 |
 | --- | --- | --- |
@@ -8,6 +8,12 @@
 | 史萊姆捏捏工坊 | 3D 開放世界經營 | [slime.iosoftware.ai](https://slime.iosoftware.ai/) |
 | 方塊鬥技場 | 2D 等角對戰 | 網站內直接玩（`public/play/arena/`） |
 | 太空接星星 | 2D 街機小遊戲 | 網站內直接玩（`src/components/StarCatcher.tsx`） |
+
+## 兩個部分
+
+- **前台**（這個資料夾）：Next.js 靜態網站，部署在 GitHub Pages。英文版在 `/en/` 底下。
+- **後台**（`cms/`）：EmDash 文章系統，部署在 Cloudflare，用 Google 帳號登入。
+  心理學老師在這裡寫文章，按發布後約一分鐘內就會出現在前台，不用重新部署。設定步驟見 [cms/README.md](cms/README.md)。
 
 ## 開發
 
@@ -19,29 +25,32 @@ npm run build    # 輸出靜態網站到 out/
 
 ## 要改內容的話
 
-- 個人資料、興趣、學習歷程、工具箱：`src/content/profile.ts`
-- 學習報告頁（`/learning/`）：`src/content/report.ts`。架構依照自學學習報告書的五個面向
-  （目標、課程與教學、學習成果、心得與挑戰、未來展望）；標「草稿」的段落請老師確認，
-  `honors`（獲獎）和 `observers`（老師、家長的話）填了才會出現在頁面上。頁面上有「列印／存成 PDF」按鈕。
-  寫法原則：不誇大。作品大多是和 AI 一起做的，報告照實寫出這件事帶來的困境，
-  以及「讓 AI 幫忙學，而不是代替思考」的做法。
-- 作品介紹、亮點、操作方式、截圖：`src/content/works.ts`
-- 作品頁的「怎麼教的」（用遊戲裡的教學模式上課的過程）：`works.ts` 裡的 `teaching`
-- 心得單（例如 `/works/slime/reflect/`）：`src/content/reflect.ts`。上課時帶學生在網頁上直接填，
-  內容只存在那台電腦的瀏覽器裡（不會上傳），也能列印或存成 PDF。改題目時不要改 `id`，已經填好的內容是用 `id` 對回題目的。
-  題型有 `text`（寫字）、`order`（排順序）、`match`（連連看）、`pick`（每列圈一個）、`card`（Spec Card 這類小卡）；
-  整張換主題時，把 `storageKey` 換一個（例如 `.v3`），舊的答案就不會套到新題目上。
-  學生填好以後，把答案寫進那張心得單的 `answers`：頁面就直接顯示這份答案（不能再改，也不讀瀏覽器裡存的內容）。
-  文字照學生寫的放上來，只補標點、改錯字，不改寫。
-  作品頁的心得單入口：`works.ts` 裡的 `reflect`
+- 關於我、個人資料、學習歷程：`src/content/profile.ts`（中英文都在裡面）
+- AI 協作的學習內容、C 語言課程、心理學四個單元：`src/content/learning.ts`
+  - 上到新的一課，把 `C_LESSONS` 加一，就會多一張「課程 n 學習單」
+- 作品：`src/content/works.ts`。每款都有簡介、`process`（製作過程）、`learned`（學習到什麼）
+- 學習單的題目與答案：`src/content/reflect.ts`
+  - 還沒填的學習單可以直接在網頁上填，內容只存在那台電腦的瀏覽器裡，不會上傳，也能列印或存成 PDF
+  - 想讓大家都看得到，就把答案寫進那張學習單的 `answers`（照史萊姆那張的格式）。照原文放，只補標點、改錯字
+  - 改題目時不要改 `id`，已經填好的內容是用 `id` 對回題目的
+- 學習報告頁（`/learning/`）：`src/content/report.ts`。標「草稿」的段落請老師確認
+- 英文翻譯：`src/content/en.json` 是「中文原文 → 英文」對照表，作品、學習單、報告共用。
+  改了中文以後，英文版會先顯示新的中文，再到這裡補上翻譯
+- 首頁動畫：`src/components/IntroAnimation.tsx`
 - 截圖檔案：`src/assets/shots/`（建議 1600×1000 的 WebP）
-- 顏色與字型：`src/app/globals.css` 最上面的 `:root`
+- 顏色與字型：`src/app/globals.css` 最上面的 `:root`（淺色）和 `[data-theme="dark"]`（深色）
 
 ## 部署（GitHub Pages）
 
 推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並部署。
 第一次要到 GitHub 專案的 **Settings → Pages → Source** 選 **GitHub Actions**。
 網站放在子路徑（例如 `/test`）時，流程會自動帶入 `PAGES_BASE_PATH`，不需要手動改設定。
+
+後台部署好以後，到 **Settings → Secrets and variables → Actions → Variables** 新增 `CMS_URL`
+（例如 `https://hsuanhe-cms.你的帳號.workers.dev`），再重新執行一次部署，前台就會讀文章，頁尾也會出現「後台登入」。
+沒有設定時，心理學單元會顯示「心理學老師準備中」。
+
+本機要連後台測試：在專案根目錄建立 `.env.local`，寫 `NEXT_PUBLIC_CMS_URL=http://localhost:4321`。
 
 ## 設計說明
 

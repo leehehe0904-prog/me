@@ -1,7 +1,7 @@
 .footer {
   background: var(--night);
   color: var(--night-text);
-  padding: clamp(72px, 10vw, 140px) 0 32px;
+  padding: clamp(56px, 8vw, 112px) 0 32px;
 }
 
 .big {
@@ -26,36 +26,6 @@
   }
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 56px 48px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 180px));
-  gap: 32px;
-}
-.label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--night-muted);
-  margin-bottom: 12px;
-}
-.col li + li {
-  margin-top: 6px;
-}
-.col a {
-  color: var(--night-text);
-  transition: color 0.2s var(--ease);
-}
-.col a:hover {
-  color: var(--amber);
-}
-
 .base {
   display: flex;
   flex-wrap: wrap;
@@ -71,4 +41,15 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.links a {
+  color: var(--night-text);
+}
+.links a:hover {
+  color: var(--amber);
 }

@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 形象影片的算圖工具（獨立專案）
+    "video/**",
+    // 文章後台是另一個獨立的專案
+    "cms/**",
   ]),
 ]);
 

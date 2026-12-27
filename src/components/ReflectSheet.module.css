@@ -385,14 +385,14 @@
 }
 .order li[data-dup] {
   border-color: var(--amber);
-  background: #fbf1dc;
+  background: var(--amber-soft);
 }
 .orderPick,
 .matchPick {
   flex: none;
   border: 1.5px solid var(--line-strong);
   border-radius: 6px;
-  background: #fff;
+  background: var(--paper-3);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -423,7 +423,7 @@
 .dupTag {
   flex: none;
   font-size: 12px;
-  color: #8a5a00;
+  color: var(--amber-ink);
 }
 .orderPrint,
 .matchPrint,
@@ -965,4 +965,11 @@
   .card {
     break-inside: avoid;
   }
+}
+
+/* 英文介面：說明答案是中文原文 */
+.original {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--ink-2);
 }

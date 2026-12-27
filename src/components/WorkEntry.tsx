@@ -1,28 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/content/works";
+import { localize, translator, type Lang } from "@/lib/i18n";
 import styles from "./WorkEntry.module.css";
 
-/** 首頁作品列表的一項。size="lg" 是大張橫向，"sm" 是兩欄的小卡 */
-export default function WorkEntry({
-  work,
-  size = "lg",
-  flip = false,
-}: {
-  work: Work;
-  size?: "lg" | "sm";
-  flip?: boolean;
-}) {
-  const detail = `/works/${work.slug}/`;
+/** 首頁作品列表的一項 */
+export default function WorkEntry({ work, lang, flip = false }: { work: Work; lang: Lang; flip?: boolean }) {
+  const t = translator(lang);
+  const detail = localize(lang, `/works/${work.slug}/`);
 
   return (
-    <article className={styles.entry} data-size={size} data-flip={flip} data-reveal>
-      <Link href={detail} className={styles.media} aria-label={`${work.title}的介紹`}>
+    <article className={styles.entry} data-flip={flip} data-reveal>
+      <Link href={detail} className={styles.media} aria-label={t(`${work.title}的介紹`, `About ${work.title}`)}>
         <Image
           src={work.cover.src}
           alt={work.cover.alt}
           placeholder="blur"
-          sizes={size === "lg" ? "(max-width: 900px) 100vw, 720px" : "(max-width: 900px) 100vw, 600px"}
+          sizes="(max-width: 900px) 100vw, 720px"
           className={styles.img}
         />
         <span className={styles.index}>{work.index}</span>
@@ -41,22 +35,22 @@ export default function WorkEntry({
           </Link>
         </h3>
         <p className={styles.summary}>{work.summary}</p>
-        <ul className={styles.tech} aria-label="使用技術">
+        <ul className={styles.tech} aria-label={t("使用技術", "Built with")}>
           {work.tech.map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
         <div className={styles.actions}>
           <Link href={detail} className={styles.primary}>
-            看介紹 <span aria-hidden="true">→</span>
+            {t("製作過程與學習單", "How it was made")} <span aria-hidden="true">→</span>
           </Link>
           {!work.play ? null : work.play.external ? (
             <a href={work.play.href} className={styles.secondary} target="_blank" rel="noopener noreferrer">
               {work.play.label} <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <Link href="/#play" className={styles.secondary}>
-              {work.play.label} <span aria-hidden="true">↓</span>
+            <Link href={`${detail}#play-here`} className={styles.secondary}>
+              {work.play.label} <span aria-hidden="true">→</span>
             </Link>
           )}
         </div>

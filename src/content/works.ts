@@ -1,4 +1,6 @@
 import type { StaticImageData } from "next/image";
+import type { Lang } from "@/lib/i18n";
+import { translate } from "./translate";
 
 import zombie1 from "@/assets/shots/zombie-1.webp";
 import zombie2 from "@/assets/shots/zombie-2.webp";
@@ -42,6 +44,10 @@ export type Work = {
   /** 詳細頁開頭的長一點的介紹 */
   intro: string[];
   features: { title: string; body: string }[];
+  /** 製作過程（依照 Git 紀錄與學習報告整理） */
+  process: { title: string; body: string }[];
+  /** 學習到什麼 */
+  learned: string[];
   controls: { keys: string; action: string }[];
   tech: string[];
   platform: string;
@@ -54,14 +60,98 @@ export type Work = {
   /** 卡片與詳細頁的代表色（取自遊戲本身） */
   tone: string;
   teaching?: Teaching;
-  /** 上課時一起填的心得單（內容在 reflect.ts） */
-  reflect?: { href: string; title: string; topics: string[]; note: string };
 };
 
-export const works: Work[] = [
+const works: Work[] = [
+  {
+    slug: "arena",
+    index: "01",
+    title: "方塊鬥技場",
+    genre: "2D 等角視角 · 對戰",
+    year: "2026",
+    summary: "等角視角的方塊對戰，三戰兩勝，每回合 60 秒。可以和電腦對打，也能兩個人擠在同一個鍵盤上。",
+    intro: [
+      "軒赫的第一款對戰遊戲，整個遊戲寫在一個 HTML 檔案裡。場地是 12×12 的等角格子，中間散著幾個木箱當掩護。",
+      "所有可以調整的數值（移動速度、攻擊距離、冷卻時間、電腦的反應速度）都集中在檔案最上面的 CONFIG 裡。改一個數字就能感覺到手感的變化，很適合拿來練習「先猜、再改、再看」。",
+    ],
+    features: [
+      { title: "三種動作", body: "近戰、能量球（手槍）和衝刺，各自有冷卻時間，用頭上的三層圓環顯示。" },
+      { title: "打擊感", body: "被打中會擊退、閃白、跳起來，畫面震動，血條還有延遲下降的殘影。" },
+      { title: "電腦對手", body: "兩種難度，會追擊、放技能，血量低於 30% 時還會撤退和衝刺閃避。" },
+      { title: "雙人同樂", body: "單人對電腦，或兩個人共用一個鍵盤；沒有數字鍵盤也能用 , . / 代替。" },
+    ],
+    process: [
+      { title: "先做出對打", body: "第一版只有移動和近戰：先讓兩個方塊能在場地上打起來。" },
+      { title: "加上手槍", body: "同一天的第二版，加上能量球，可以從遠的地方攻擊。" },
+      { title: "改成滑鼠操作", body: "第三版改成滑鼠開槍，再加上近戰和衝刺，打起來更順手。" },
+      { title: "調整手感", body: "速度、距離、冷卻時間都放在 CONFIG，改一個數字就跑跑看有什麼不一樣。" },
+    ],
+    learned: [
+      "鍵盤與滑鼠輸入：按下按鍵，角色怎麼知道要動",
+      "碰撞判定：怎麼算有沒有打中",
+      "遊戲迴圈：畫面每一格都要重新算、重新畫",
+      "電腦對手：用規則決定什麼時候追、什麼時候逃",
+    ],
+    controls: [
+      { keys: "W A S D", action: "P1 移動" },
+      { keys: "滑鼠左鍵", action: "P1 開槍（能量球）" },
+      { keys: "滑鼠右鍵", action: "P1 近戰" },
+      { keys: "Q", action: "P1 衝刺" },
+      { keys: "方向鍵", action: "P2 移動" },
+      { keys: "Num 1 2 3（或 , . /）", action: "P2 攻擊、能量球、衝刺" },
+      { keys: "P / Esc", action: "暫停" },
+    ],
+    tech: ["HTML Canvas", "JavaScript", "等角投影"],
+    platform: "電腦瀏覽器（鍵盤＋滑鼠）",
+    play: { href: "/play/arena/", label: "在網站上玩", external: false },
+    cover: { src: arena1, alt: "等角視角的場地上，玩家和電腦在木箱之間對戰" },
+    gallery: [{ src: arena2, alt: "方塊鬥技場標題畫面", caption: "標題畫面：可以切換單人／雙人與難度" }],
+    tone: "#8a5d36",
+  },
+  {
+    slug: "stars",
+    index: "02",
+    title: "太空接星星",
+    genre: "2D 街機 · 小遊戲",
+    year: "2026",
+    summary: "移動飛碟接住星星、閃開隕石。分數越高，東西掉得越快、隕石越多。",
+    intro: [
+      "這是軒赫放在第一個網站裡的小遊戲，也是他第一次接觸「遊戲迴圈」：每一格畫面更新位置、檢查碰撞、再重新畫一次。",
+      "滑鼠、鍵盤、手指都能玩。最高分會存在瀏覽器裡，下次打開還在。",
+    ],
+    features: [
+      { title: "難度會長大", body: "分數越高，星星和隕石掉得越快、出現得越頻繁，隕石的比例也會增加。" },
+      { title: "三種操作", body: "電腦用滑鼠或方向鍵，手機用手指拖曳。" },
+      { title: "最高分紀錄", body: "用 localStorage 把最高分存在瀏覽器裡。" },
+      { title: "指標鎖定", body: "開始後滑鼠會鎖在遊戲畫面裡，按 Esc 放開並暫停。" },
+    ],
+    process: [
+      { title: "先有一個網站", body: "用 HTML、CSS、JavaScript 做出第一個自我介紹網頁。" },
+      { title: "把遊戲放進去", body: "在網頁裡加上一塊 Canvas，用 emoji 畫出飛碟和星星。" },
+      { title: "加上規則", body: "接到星星加分、碰到隕石扣一條命，分數越高掉得越快。" },
+      { title: "換上新的畫面", body: "搬到這個作品集時，規則和數值不變，把 emoji 換成用 Canvas 畫的圖形。" },
+    ],
+    learned: [
+      "HTML 網頁結構與 CSS 排版",
+      "JavaScript 事件：網頁怎麼知道你按了什麼",
+      "Canvas 畫圖：用座標決定東西畫在哪裡",
+      "亂數：星星和隕石從哪裡掉下來，由亂數決定",
+    ],
+    controls: [
+      { keys: "滑鼠 / ← →", action: "移動飛碟" },
+      { keys: "手指拖曳", action: "移動飛碟（手機）" },
+      { keys: "Esc", action: "放開滑鼠、暫停" },
+    ],
+    tech: ["HTML Canvas", "JavaScript", "localStorage"],
+    platform: "電腦與手機瀏覽器",
+    play: { href: "#play-here", label: "在網站上玩", external: false },
+    cover: { src: stars1, alt: "飛碟在夜空中接星星、閃隕石" },
+    gallery: [{ src: stars2, alt: "原版太空接星星的畫面", caption: "第一個網站裡的原版：星星和飛碟是用 emoji 畫的" }],
+    tone: "#b07a2a",
+  },
   {
     slug: "zombie",
-    index: "01",
+    index: "03",
     title: "等天光",
     subtitle: "第七暝",
     genre: "3D 第一人稱 · 生存射擊",
@@ -82,6 +172,19 @@ export const works: Work[] = [
       },
       { title: "多人連線", body: "2–4 人合作生存、2–8 人對戰死鬥。隊友倒地可以靠近按住 E 救起來。" },
       { title: "即時合成的聲音", body: "音效與配樂都是用 Web Audio 在瀏覽器裡即時合成，不是播放錄好的檔案。" },
+    ],
+    process: [
+      { title: "從灰色方塊開始", body: "先用灰色方塊搭出場景，確認走得動、打得到，再慢慢換成真正的醫院。" },
+      { title: "蓋出整棟醫院", body: "陸續加入多個樓層、各種活屍、商店和多人連線。" },
+      { title: "畫面突然全黑", body: "加上光暈特效後畫面變黑。原因是有個數值算出來「不是數字」（NaN），一路影響到整個畫面，找到原因才修好。" },
+      { title: "寫進故事", body: "把劇情拆成線索，讓玩家自己拼出醫院發生了什麼事。" },
+    ],
+    learned: [
+      "3D 場景：每樣東西都有 x、y、z 的位置",
+      "相機與燈光：霧、燈光和色調怎麼讓醫院變可怕",
+      "第一人稱操作：滑鼠轉視角、鍵盤走路",
+      "多人連線：大家的畫面怎麼保持一樣",
+      "找問題：先問「為什麼會這樣」，再請 AI 修",
     ],
     controls: [
       { keys: "W A S D", action: "移動" },
@@ -115,7 +218,7 @@ export const works: Work[] = [
   },
   {
     slug: "slime",
-    index: "02",
+    index: "04",
     title: "史萊姆捏捏工坊",
     subtitle: "Squish Lab",
     genre: "3D 開放世界 · 經營",
@@ -143,6 +246,19 @@ export const works: Work[] = [
         title: "史萊姆製作課",
         body: "按 F2 打開教學模式：8 章、50 個互動小場景。拖動程式碼裡的數字，畫面馬上跟著變。",
       },
+    ],
+    process: [
+      { title: "寫 Spec Card", body: "把想做的功能寫成一張需求小卡：現在的樣子、想要的樣子、怎麼檢查、什麼不能弄壞。" },
+      { title: "開分支，請 AI 寫", body: "新功能先在另一條分支上做，例如空島就開在 lesson5-sky，不會弄壞大家在玩的版本。" },
+      { title: "一起測試", body: "派 browser agent 測試，自己也用手機玩，把問題拆成具體的描述：視角會亂轉、會撞到看不見的牆、直播時容易按錯。" },
+      { title: "合併上線", body: "檢查通過再合併回 main，更新到大家玩的網站。" },
+    ],
+    learned: [
+      "提示詞工程：用 Spec Card 把需求說清楚",
+      "Git 與 GitHub：commit 是存檔點，分支可以放心試新東西",
+      "鏡子渲染：遊戲裡的鏡子為什麼難做，有哪些替代方法",
+      "地形生成：山和海是怎麼用雜訊「算」出來的",
+      "瀏覽器代理：請 AI 幫忙測試，最後還是要自己玩一次",
     ],
     controls: [
       { keys: "W A S D", action: "移動" },
@@ -243,75 +359,9 @@ export const works: Work[] = [
         },
       ],
     },
-    reflect: {
-      href: "/works/slime/reflect/",
-      title: "和 AI 一起做遊戲",
-      topics: ["和 AI 協作的流程", "GitHub 的 commit 與分支", "後照鏡為什麼照不出東西", "用 Spec Card 說清楚需求", "讓 browser agent 幫忙測試"],
-      note: "軒赫上課時填好的答案，直接在網頁上看，也能列印或存成 PDF。",
-    },
-  },
-  {
-    slug: "arena",
-    index: "03",
-    title: "方塊鬥技場",
-    genre: "2D 等角視角 · 對戰",
-    year: "2026",
-    summary: "等角視角的方塊對戰，三戰兩勝，每回合 60 秒。可以和電腦對打，也能兩個人擠在同一個鍵盤上。",
-    intro: [
-      "軒赫的第一款對戰遊戲，整個遊戲寫在一個 HTML 檔案裡。場地是 12×12 的等角格子，中間散著幾個木箱當掩護。",
-      "所有可以調整的數值（移動速度、攻擊距離、冷卻時間、電腦的反應速度）都集中在檔案最上面的 CONFIG 裡。改一個數字就能感覺到手感的變化，很適合拿來練習「先猜、再改、再看」。",
-    ],
-    features: [
-      { title: "三種動作", body: "近戰、能量球（手槍）和衝刺，各自有冷卻時間，用頭上的三層圓環顯示。" },
-      { title: "打擊感", body: "被打中會擊退、閃白、跳起來，畫面震動，血條還有延遲下降的殘影。" },
-      { title: "電腦對手", body: "兩種難度，會追擊、放技能，血量低於 30% 時還會撤退和衝刺閃避。" },
-      { title: "雙人同樂", body: "單人對電腦，或兩個人共用一個鍵盤；沒有數字鍵盤也能用 , . / 代替。" },
-    ],
-    controls: [
-      { keys: "W A S D", action: "P1 移動" },
-      { keys: "滑鼠左鍵", action: "P1 開槍（能量球）" },
-      { keys: "滑鼠右鍵", action: "P1 近戰" },
-      { keys: "Q", action: "P1 衝刺" },
-      { keys: "方向鍵", action: "P2 移動" },
-      { keys: "Num 1 2 3（或 , . /）", action: "P2 攻擊、能量球、衝刺" },
-      { keys: "P / Esc", action: "暫停" },
-    ],
-    tech: ["HTML Canvas", "JavaScript", "等角投影"],
-    platform: "電腦瀏覽器（鍵盤＋滑鼠）",
-    play: { href: "/play/arena/", label: "在網站上玩", external: false },
-    cover: { src: arena1, alt: "等角視角的場地上，玩家和電腦在木箱之間對戰" },
-    gallery: [{ src: arena2, alt: "方塊鬥技場標題畫面", caption: "標題畫面：可以切換單人／雙人與難度" }],
-    tone: "#8a5d36",
-  },
-  {
-    slug: "stars",
-    index: "04",
-    title: "太空接星星",
-    genre: "2D 街機 · 小遊戲",
-    year: "2026",
-    summary: "移動飛碟接住星星、閃開隕石。分數越高，東西掉得越快、隕石越多。",
-    intro: [
-      "這是軒赫放在第一個網站裡的小遊戲，也是他第一次接觸「遊戲迴圈」：每一格畫面更新位置、檢查碰撞、再重新畫一次。",
-      "滑鼠、鍵盤、手指都能玩。最高分會存在瀏覽器裡，下次打開還在。",
-    ],
-    features: [
-      { title: "難度會長大", body: "分數越高，星星和隕石掉得越快、出現得越頻繁，隕石的比例也會增加。" },
-      { title: "三種操作", body: "電腦用滑鼠或方向鍵，手機用手指拖曳。" },
-      { title: "最高分紀錄", body: "用 localStorage 把最高分存在瀏覽器裡。" },
-      { title: "指標鎖定", body: "開始後滑鼠會鎖在遊戲畫面裡，按 Esc 放開並暫停。" },
-    ],
-    controls: [
-      { keys: "滑鼠 / ← →", action: "移動飛碟" },
-      { keys: "手指拖曳", action: "移動飛碟（手機）" },
-      { keys: "Esc", action: "放開滑鼠、暫停" },
-    ],
-    tech: ["HTML Canvas", "JavaScript", "localStorage"],
-    platform: "電腦與手機瀏覽器",
-    play: { href: "/#play", label: "在網站上玩", external: false },
-    cover: { src: stars1, alt: "飛碟在夜空中接星星、閃隕石" },
-    gallery: [{ src: stars2, alt: "原版太空接星星的畫面", caption: "第一個網站裡的原版：星星和飛碟是用 emoji 畫的" }],
-    tone: "#b07a2a",
   },
 ];
 
-export const getWork = (slug: string) => works.find((w) => w.slug === slug);
+export const workSlugs = works.map((w) => w.slug);
+export const getWorks = (lang: Lang) => translate(works, lang);
+export const getWork = (slug: string, lang: Lang) => getWorks(lang).find((w) => w.slug === slug);

@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import type { Lang } from "@/lib/i18n";
+import { C_LESSONS } from "./learning";
+import { translate } from "./translate";
 
 import mirrorWide from "@/assets/shots/slime-mirror-wide.webp";
 import mirrorZoom from "@/assets/shots/slime-mirror-zoom.webp";
@@ -86,6 +89,8 @@ export type Reflect = {
   title: string;
   /** 這次上課的範圍 */
   lesson: string;
+  /** 作品頁入口上的小標籤 */
+  topics: string[];
   intro: string;
   storageKey: string;
   levels: string[];
@@ -93,11 +98,157 @@ export type Reflect = {
   answers?: Answers;
 };
 
-export const reflections: Reflect[] = [
+const LEVELS = ["還不太會", "差不多", "我會了"];
+
+/** 每款作品都有的題目：遊戲簡介、製作過程、自我檢核、心得。中間放這款遊戲自己的題目 */
+function gameSheet(s: { slug: string; title: string; lesson: string; topics: string[]; own: TextItem[]; checks: string[] }): Reflect {
+  return {
+    slug: s.slug,
+    title: s.title,
+    lesson: s.lesson,
+    topics: s.topics,
+    intro: "回想這款遊戲是怎麼做出來的。每一題寫兩三句就好，卡住的時候點一下「句子開頭」，再接著寫下去。",
+    storageKey: `reflect.${s.slug}.v1`,
+    levels: LEVELS,
+    parts: [
+      {
+        id: "about",
+        no: "壹",
+        title: "遊戲簡介",
+        items: [
+          {
+            kind: "text",
+            id: "pitch",
+            q: "如果要跟沒玩過的朋友介紹這款遊戲，你會怎麼說？",
+            hint: "可以說：玩的人是誰、要做什麼、怎樣算贏或輸。",
+            starters: ["這款遊戲是", "玩的時候你要", "最好玩的地方是"],
+            lines: 3,
+          },
+        ],
+      },
+      {
+        id: "making",
+        no: "貳",
+        title: "製作過程",
+        items: [
+          {
+            kind: "text",
+            id: "first",
+            q: "一開始的想法是什麼？你是怎麼跟 AI 說的？",
+            starters: ["我一開始想做", "我跟 AI 說"],
+            lines: 3,
+          },
+          {
+            kind: "text",
+            id: "stuck",
+            q: "做的時候遇到什麼問題？後來怎麼解決？",
+            hint: "先寫看到什麼怪怪的地方，再寫後來做了什麼。",
+            starters: ["那時候", "後來"],
+            lines: 3,
+          },
+        ],
+      },
+      { id: "inside", no: "參", title: "學習到什麼", items: s.own },
+      { id: "check", no: "肆", title: "給自己打個勾", lead: "每一句選一個最接近的。老實選就好，「還不太會」就是下次要練的地方。", checks: s.checks },
+      {
+        id: "essay",
+        no: "伍",
+        title: "寫心得",
+        items: [
+          {
+            kind: "text",
+            id: "essay",
+            q: "做完這款遊戲的心得",
+            hint: "照這個順序寫：我學到了什麼 → 哪裡最有趣 → 如果再做一次，我會改哪裡。",
+            starters: ["做這款遊戲，我學到了", "我覺得最有趣的是", "如果再做一次，我會"],
+            lines: 6,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+const reflections: Reflect[] = [
+  gameSheet({
+    slug: "arena",
+    title: "方塊鬥技場 學習單",
+    lesson: "2D 對戰遊戲：輸入、碰撞判定、電腦對手",
+    topics: ["遊戲簡介", "製作過程", "CONFIG 數值", "電腦對手", "心得"],
+    own: [
+      {
+        kind: "text",
+        id: "config",
+        q: "選一個 CONFIG 裡的數字，改大或改小。改之前你猜會怎樣？真的跑起來又是怎樣？",
+        hint: "例如移動速度、攻擊距離、冷卻時間。一次只改一個。",
+        starters: ["我改的是", "我猜", "結果"],
+        lines: 3,
+      },
+      {
+        kind: "text",
+        id: "cpu",
+        q: "電腦對手怎麼決定要追你，還是要逃跑？",
+        hint: "把電腦打到血量低於 30%，看看它會做什麼。",
+        starters: ["電腦會追我，是因為", "它血量很低的時候"],
+        lines: 3,
+      },
+    ],
+    checks: ["我能說出這款遊戲怎麼算贏", "我會改 CONFIG 的數字，而且改之前先猜", "我能說出電腦對手什麼時候會撤退"],
+  }),
+  gameSheet({
+    slug: "stars",
+    title: "太空接星星 學習單",
+    lesson: "第一個網頁小遊戲：Canvas、遊戲迴圈、亂數",
+    topics: ["遊戲簡介", "製作過程", "遊戲迴圈", "亂數", "心得"],
+    own: [
+      {
+        kind: "text",
+        id: "loop",
+        q: "「遊戲迴圈」每一格畫面都在重複做哪些事？",
+        hint: "想想星星：它的位置變了、可能碰到飛碟，然後畫面重新畫一次。",
+        starters: ["每一格畫面，電腦會先", "接著", "最後"],
+        lines: 3,
+      },
+      {
+        kind: "text",
+        id: "random",
+        q: "如果星星每次都從同一個地方掉下來，遊戲會變怎樣？為什麼要用亂數？",
+        starters: ["如果都從同一個地方掉下來", "用亂數的好處是"],
+        lines: 3,
+      },
+    ],
+    checks: ["我能說出 HTML、CSS、JavaScript 各自負責什麼", "我能說出遊戲迴圈在做什麼", "我知道遊戲裡哪些地方用了亂數"],
+  }),
+  gameSheet({
+    slug: "zombie",
+    title: "等天光 學習單",
+    lesson: "第一款 3D 遊戲：場景、燈光、連線，還有找出問題的原因",
+    topics: ["遊戲簡介", "製作過程", "恐怖的氣氛", "畫面全黑的原因", "心得"],
+    own: [
+      {
+        kind: "text",
+        id: "mood",
+        q: "你用了哪些方法讓醫院變得可怕？",
+        hint: "想想燈光、霧、顏色和聲音。如果把燈全部打開，還會可怕嗎？",
+        starters: ["為了讓醫院可怕，我們", "如果把燈全部打開"],
+        lines: 3,
+      },
+      {
+        kind: "text",
+        id: "nan",
+        q: "加上光暈特效後，畫面為什麼會變成全黑？用自己的話說說看。",
+        hint: "有一個數值算出來「不是數字」（NaN）。它跟別的數字一起算，會怎樣？",
+        starters: ["畫面變黑是因為", "下次遇到這種問題，我會先"],
+        lines: 3,
+      },
+    ],
+    checks: ["我知道 3D 世界的 x、y、z 是什麼", "我能說出燈光和霧怎麼改變氣氛", "遇到問題時，我會先問為什麼，再請 AI 修"],
+  }),
   {
     slug: "slime",
     title: "和 AI 一起做遊戲 心得單",
     lesson: "和 AI 協作開發：流程、GitHub 分支、後照鏡的祕密、Spec Card、browser agent",
+    topics: ["和 AI 協作的流程", "GitHub 的 commit 與分支", "後照鏡為什麼照不出東西", "用 Spec Card 說清楚需求", "讓 browser agent 幫忙測試"],
     intro:
       "回想我們怎麼和 AI 一起做〈史萊姆捏捏工坊〉。有排順序、連連看，也有要寫字的題目。寫字的題目不用寫很長，卡住的時候點一下「句子開頭」，再接著寫下去。",
     storageKey: "reflect.slime.v2",
@@ -403,4 +554,75 @@ export const reflections: Reflect[] = [
   },
 ];
 
-export const getReflect = (slug: string) => reflections.find((r) => r.slug === slug);
+export const reflectSlugs = reflections.map((r) => r.slug);
+export const getReflect = (slug: string, lang: Lang) => translate(reflections, lang).find((r) => r.slug === slug);
+
+/** 計算機概論與 C 語言：每一課一張，題目一樣（課程內容在教學系統裡） */
+const lessonSheet: Omit<Reflect, "slug" | "title" | "storageKey"> = {
+  lesson: "計算機概論與 C 語言基礎",
+  topics: [],
+  intro: "上完一課就寫一張。用自己的話寫，不用抄課本。",
+  levels: LEVELS,
+  parts: [
+    {
+      id: "learn",
+      no: "壹",
+      title: "這一課學了什麼",
+      items: [
+        { kind: "text", id: "topic", q: "這一課的主題是什麼？", starters: ["這一課在講"], lines: 1 },
+        {
+          kind: "text",
+          id: "own-words",
+          q: "選一個新學到的東西，用自己的話解釋給沒學過的人聽。",
+          hint: "可以打比方，例如「變數很像一個貼了名字的盒子」。",
+          starters: ["它很像", "它可以用來"],
+          lines: 3,
+        },
+      ],
+    },
+    {
+      id: "code",
+      no: "貳",
+      title: "動手寫",
+      items: [
+        { kind: "text", id: "program", q: "這一課寫了什麼程式？把最重要的幾行抄下來。", lines: 5 },
+        {
+          kind: "text",
+          id: "bug",
+          q: "有沒有出現錯誤？錯誤訊息說什麼？你怎麼改好的？",
+          hint: "先自己想可能的原因，再去問老師或 AI。",
+          starters: ["錯誤訊息說", "我改了"],
+          lines: 3,
+        },
+      ],
+    },
+    {
+      id: "check",
+      no: "參",
+      title: "給自己打個勾",
+      checks: ["我能用自己的話說出這一課的重點", "我能不看範例，自己寫出這一課的程式", "程式出錯時，我會先看錯誤訊息"],
+    },
+    {
+      id: "essay",
+      no: "肆",
+      title: "寫心得",
+      items: [
+        {
+          kind: "text",
+          id: "essay",
+          q: "這一課的心得",
+          starters: ["這一課我學到了", "我還想知道"],
+          lines: 5,
+        },
+      ],
+    },
+  ],
+};
+
+export const lessonNumbers = Array.from({ length: C_LESSONS }, (_, i) => String(i + 1));
+export const getLesson = (n: string, lang: Lang): Reflect => ({
+  ...translate(lessonSheet, lang),
+  slug: n,
+  title: lang === "en" ? `Lesson ${n} worksheet` : `課程 ${n} 學習單`,
+  storageKey: `reflect.c.${n}.v1`,
+});

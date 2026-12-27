@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import SkipLink from "@/components/SkipLink";
 import RevealObserver from "@/components/RevealObserver";
-import { profile } from "@/content/profile";
+import { getProfile } from "@/content/profile";
 import "./globals.css";
+
+const profile = getProfile("zh");
 
 // 中文字型檔很大，Google 會切成很多小檔，用到哪個字才下載哪個，所以不預先載入
 const sans = Noto_Sans_TC({
@@ -45,19 +48,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2eee5",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2eee5" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1916" },
+  ],
 };
+
+/**
+ * 畫面出現之前先決定主題和語言，才不會閃一下：
+ * 選過主題就用選過的，沒選過就跟著系統；網址在 /en 底下就是英文。
+ */
+const BOOT = `(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}
+d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+if(location.pathname.slice(${(process.env.PAGES_BASE_PATH ?? "").length}).match(/^\\/en(\\/|$)/))d.lang='en'})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-Hant-TW" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
       </head>
       <body>
-        <a className="skip-link" href="#main">
-          跳到主要內容
-        </a>
+        <SkipLink />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

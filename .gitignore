@@ -42,3 +42,11 @@ next-env.d.ts
 
 # local tooling
 .claude/
+
+# hero film tooling
+/video/node_modules/
+/video/out/
+
+# 形象影片：只留原始碼，成品在 public/video/
+/video/node_modules/
+/video/out/

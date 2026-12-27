@@ -11,7 +11,10 @@
  * 作品、日期、技術細節都對照過遊戲的程式碼與 Git 紀錄。
  * 標「草稿」的段落是依照作品整理出來的文字，請老師／家長確認或改寫。
  */
-export const report = {
+import type { Lang } from "@/lib/i18n";
+import { translate } from "./translate";
+
+const report = {
   term: "2026 秋季",
   from: "2026.10.11",
   to: "2026.11.08",
@@ -20,28 +23,28 @@ export const report = {
   mode: "每週一次程式課，和 AI 一起做遊戲",
 };
 
-export const parts = [
+const parts: { id: string; no: string; label: string }[] = [
   { id: "goals", no: "壹", label: "學習目標" },
   { id: "course", no: "貳", label: "課程與教學" },
   { id: "results", no: "參", label: "學習成果" },
   { id: "reflection", no: "肆", label: "心得與挑戰" },
   { id: "next", no: "伍", label: "未來展望" },
-] as const;
+];
 
 export type Status = "done" | "doing" | "next";
-export const statusLabel: Record<Status, string> = { done: "已完成", doing: "進行中", next: "下一步" };
+const statusLabel: Record<Status, string> = { done: "已完成", doing: "進行中", next: "下一步" };
 
 /* ───────── 壹、學習目標 ───────── */
 
 /** 軒赫自己訂的目標：原文來自他第一個網站的「我的夢想」 */
-export const ownGoals: { goal: string; when: string; status: Status; note: string }[] = [
+const ownGoals: { goal: string; when: string; status: Status; note: string }[] = [
   { goal: "做出自己的第一個網站", when: "現在", status: "done", note: "2026.10.11" },
   { goal: "做出一款自己的小遊戲", when: "不久的將來", status: "done", note: "2026.10，和 AI 一起完成" },
   { goal: "成為厲害的工程師，改變世界", when: "長大以後", status: "doing", note: "先從看懂程式開始" },
 ];
 
 /** 草稿：本階段的課程目標，請老師確認。大多還在進行中，照實標示 */
-export const courseGoals: { goal: string; status: Status; evidence: string; href?: string }[] = [
+const courseGoals: { goal: string; status: Status; evidence: string; href?: string }[] = [
   {
     goal: "能用文字把想法說清楚：玩法、規則和畫面，讓 AI 做出接近想像的東西",
     status: "doing",
@@ -70,14 +73,14 @@ export const courseGoals: { goal: string; status: Status; evidence: string; href
     goal: "在老師協助下，把作品發布到網路上",
     status: "done",
     evidence: "兩款 3D 遊戲已上線，兩款 2D 遊戲放在本站",
-    href: "/#play",
+    href: "/#works",
   },
 ];
 
 /* ───────── 貳、課程與教學 ───────── */
 
 /** 分工：這一階段實際的做法（草稿：請老師確認） */
-export const roles = [
+const roles = [
   {
     who: "軒赫",
     items: ["想點子和玩法", "用文字描述想要的效果", "試玩、找問題，說出哪裡不對"],
@@ -93,7 +96,7 @@ export const roles = [
 ];
 
 /** 學習方式（草稿：請老師確認） */
-export const methods = [
+const methods = [
   {
     title: "先說清楚，再請 AI 做",
     body: "動手前先用自己的話寫下想要什麼。說不清楚，AI 就只能用猜的。",
@@ -113,7 +116,7 @@ export const methods = [
 ];
 
 /** 每週接觸到的概念，和 profile.ts 的 journey 一一對應（同一個日期） */
-export const weekly: Record<string, string[]> = {
+const weekly: Record<string, string[]> = {
   "2026.10.11": ["HTML 網頁結構", "CSS 排版", "JavaScript 事件", "Canvas 畫圖"],
   "2026.10.18": ["鍵盤與滑鼠輸入", "碰撞判定", "遊戲迴圈", "電腦對手"],
   "2026.10.25": ["3D 場景", "相機與燈光", "第一人稱操作", "多人連線"],
@@ -125,7 +128,7 @@ export const weekly: Record<string, string[]> = {
  * 作品裡出現的各科概念。每一項都對得到作品裡實際有的內容，
  * 但多半是 AI 寫進程式裡的：出現過，不代表已經學會。
  */
-export const domains = [
+const domains = [
   {
     mark: "數",
     name: "數學",
@@ -185,7 +188,7 @@ export const domains = [
 /* ───────── 參、學習成果 ───────── */
 
 /** 每款作品第一版完成的日期（Git 紀錄），排序也照這個 */
-export const workDates: Record<string, string> = {
+const workDates: Record<string, string> = {
   stars: "2026.10.11",
   arena: "2026.10.18",
   zombie: "2026.10.25",
@@ -193,7 +196,7 @@ export const workDates: Record<string, string> = {
 };
 
 /** 評量方式（草稿：請老師確認）：重點放在「懂不懂」，不是「做不做得出來」 */
-export const assessments = [
+const assessments = [
   { title: "說得出來", body: "用自己的話說明一個功能怎麼運作。說得出來，才算真的懂。" },
   { title: "改改看", body: "改一個數值或一小段程式，先預測結果，再實際跑跑看。" },
   { title: "試玩回饋", body: "作品上線後實際玩，把問題記下來，並描述到別人能重現。" },
@@ -201,7 +204,7 @@ export const assessments = [
 ];
 
 /** 目前的程度（草稿：請老師確認）。老實寫，不誇大 */
-export const level = {
+const level = {
   can: [
     "用文字描述想要的玩法和畫面，請 AI 做出能玩的版本",
     "試玩時發現問題，說出「哪裡怪、怎麼會發生」",
@@ -215,12 +218,12 @@ export const level = {
 };
 
 /** 獲獎或參賽紀錄：有的話加在這裡，空的時候頁面不會顯示這一塊 */
-export const honors: { date: string; title: string; note?: string }[] = [];
+const honors: { date: string; title: string; note?: string }[] = [];
 
 /* ───────── 肆、心得與挑戰 ───────── */
 
 /** 軒赫自己說的話：原文來自他第一個網站（2026.10.11） */
-export const studentWords = [
+const studentWords = [
   { quote: "我喜歡探索新事物，這是我親手打造的第一個網站！", source: "2026.10.11 · 第一個網站的自我介紹" },
   { quote: "長大以後，成為厲害的工程師，改變世界。", source: "同一個網站的「我的夢想」" },
 ];
@@ -229,7 +232,7 @@ export const studentWords = [
  * 用 AI 寫程式時遇到的困境。很多用 AI 學程式的學生都會遇到。
  * 例子取自遊戲的 Git 紀錄；「怎麼面對」是草稿，請老師確認。
  */
-export const challenges: {
+const challenges: {
   title: string;
   example?: { work: string; date: string };
   problem: string;
@@ -262,12 +265,12 @@ export const challenges: {
  * 老師與家長的觀察（對應報告書的「家長執行心得」）。
  * 寫好再加進來，例如：{ role: "家長", body: "……" }。空的時候頁面不會顯示這一塊。
  */
-export const observers: { role: string; name?: string; body: string }[] = [];
+const observers: { role: string; name?: string; body: string }[] = [];
 
 /* ───────── 伍、未來展望 ───────── */
 
 /** 下一階段的課程：〈等天光〉裡的教學模式（F2），章節順序就是上課順序 */
-export const nextCourse = {
+const nextCourse = {
   title: "遊戲製作課：把自己的遊戲拆開來看",
   body: "用〈等天光〉本身當教材，49 個互動場景、8 章，一個場景學一個概念。拖動程式碼裡的數字，畫面就跟著變；每個場景都有一個小任務。目標是弄懂 AI 寫出來的東西，讓 AI 成為學習的幫手，而不是代替思考。",
   chapters: [
@@ -283,9 +286,31 @@ export const nextCourse = {
 };
 
 /** 草稿：下一階段的目標，請老師確認 */
-export const nextGoals: { goal: string; note: string; status: Status }[] = [
+const nextGoals: { goal: string; note: string; status: Status }[] = [
   { goal: "完成遊戲製作課的八個章節", note: "看懂自己遊戲背後的原理", status: "next" },
   { goal: "每加一個新功能，都能用自己的話說明它怎麼運作", note: "說不出來，就先不往下做", status: "next" },
   { goal: "試著不靠 AI，自己寫出一小段功能", note: "從改數值、加一個小功能開始", status: "next" },
   { goal: "做出下一款遊戲", note: "製作中", status: "doing" },
 ];
+
+const all = {
+  report,
+  parts,
+  statusLabel,
+  ownGoals,
+  courseGoals,
+  roles,
+  methods,
+  weekly,
+  domains,
+  workDates,
+  assessments,
+  level,
+  honors,
+  studentWords,
+  challenges,
+  observers,
+  nextCourse,
+  nextGoals,
+};
+export const getReport = (lang: Lang) => translate(all, lang);

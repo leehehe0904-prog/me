@@ -22,6 +22,10 @@
   --pine: #22463a;
   --pine-soft: #dce5dd;
   --amber: #e0a43a;
+  --amber-soft: #fbf1dc;
+  --amber-ink: #8a5a00;
+  /* 作品代表色混多少進文字顏色（深色模式要混淡一點才看得清楚） */
+  --tone-mix: 100%;
 
   --night: #161512;
   --night-2: #201e1a;
@@ -39,6 +43,41 @@
   --radius: 6px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --header-h: 64px;
+}
+
+/* 深色模式：同一套角色換一組顏色。只在螢幕上用，列印一律是淺色 */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1b1916;
+    --paper-2: #24211d;
+    --paper-3: #2a2723;
+    --ink: #efeae0;
+    --ink-2: #c9c2b4;
+    --ink-3: #a39c8e;
+    --line: #38342d;
+    --line-strong: #575146;
+
+    --cinnabar: #f07a5c;
+    --cinnabar-deep: #f59880;
+    --cinnabar-soft: #4a261c;
+    --pine: #93c4ad;
+    --pine-soft: #24332b;
+    --amber-soft: #3d3018;
+    --amber-ink: #e9bd6c;
+    --tone-mix: 40%;
+
+    --night: #100f0d;
+  }
+}
+
+/* 主題按鈕的圖示：淺色時顯示月亮，深色時顯示太陽 */
+.icon-sun,
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+[data-theme="dark"] .icon-sun {
+  display: inline;
 }
 
 *,
