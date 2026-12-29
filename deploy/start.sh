@@ -18,6 +18,7 @@ if [ ! -f "$DATA/data.db" ]; then
 fi
 node "$CMS/scripts/ensure-admin.mjs" "$DATA/data.db"
 node "$CMS/scripts/zh-tw-labels.mjs" "$DATA/data.db"
+node "$CMS/scripts/article-url.mjs" "$DATA/data.db"
 mkdir -p "$DATA/sessions" "$DATA/uploads"
 
 set +e
