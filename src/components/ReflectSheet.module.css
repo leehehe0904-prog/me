@@ -721,6 +721,62 @@
   fill: var(--pine);
 }
 
+/* ───────── 數步數的地圖 ───────── */
+.stepMap {
+  margin: 0 0 20px;
+  padding: 12px;
+}
+.stepMap svg {
+  min-width: 0;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.stepMap figcaption {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 14px;
+  text-align: center;
+}
+.cell rect {
+  fill: var(--paper);
+  stroke: var(--line-strong);
+}
+.cell text {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+.cell[data-cell="wall"] rect {
+  fill: var(--ink-3);
+  stroke: var(--ink-3);
+}
+.cell[data-cell="you"] rect {
+  fill: var(--pine-soft);
+  stroke: var(--pine);
+  stroke-width: 2.5;
+}
+.cell[data-cell="you"] text {
+  fill: var(--pine);
+  font-weight: 500;
+}
+.cell[data-cell="zombie"] rect,
+.cell[data-cell="blank"] rect {
+  stroke: var(--cinnabar);
+  stroke-width: 2.5;
+}
+.cell[data-cell="blank"] rect {
+  stroke-dasharray: 5 4;
+}
+.cell[data-cell="zombie"] text,
+.cell[data-cell="blank"] text {
+  fill: var(--cinnabar);
+  font-weight: 500;
+}
+.cell[data-cell="zombie"] text {
+  font-family: inherit;
+  font-size: 15px;
+}
+
 /* ───────── 已經填好的心得單：只顯示答案（列印時沿用下面的列印樣式） ───────── */
 .printAnswer[data-show] {
   display: block;

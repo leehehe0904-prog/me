@@ -246,11 +246,14 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
                     onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
                   />
                 ) : it.kind === "match" ? (
-                  <MatchQ
-                    it={it}
-                    picked={data.m?.[it.id] ?? {}}
-                    onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
-                  />
+                  <>
+                    {it.figure === "stepmap" ? <StepMap /> : null}
+                    <MatchQ
+                      it={it}
+                      picked={data.m?.[it.id] ?? {}}
+                      onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
+                    />
+                  </>
                 ) : it.kind === "pick" ? (
                   <>
                     <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
@@ -734,6 +737,65 @@ function VideoBox({ video }: { video: Video }) {
         </ul>
       </div>
     </div>
+  );
+}
+
+/** 數步數的地圖：# 是牆、P 是你、Z 是殭屍，★●▲ 留給學生算 */
+const STEP_MAP = ["...★.....", "..●#.....", "...#...P.", ".Z.#▲....", "...###..."];
+/** 從「你」開始一格一格往外數步數，和遊戲裡的「流場」一樣的算法 */
+function countSteps(map: string[]) {
+  const steps = map.map((row) => [...row].map(() => -1));
+  const y0 = map.findIndex((row) => row.includes("P"));
+  const queue = [[map[y0].indexOf("P"), y0]];
+  steps[y0][queue[0][0]] = 0;
+  for (const [x, y] of queue)
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]])
+      if (map[ny]?.[nx] && map[ny][nx] !== "#" && steps[ny][nx] < 0) {
+        steps[ny][nx] = steps[y][x] + 1;
+        queue.push([nx, ny]);
+      }
+  return steps;
+}
+const STEPS = countSteps(STEP_MAP);
+const CELL = 56;
+
+function StepMap() {
+  const t = translator(useLang());
+  return (
+    <figure className={`${styles.branches} ${styles.stepMap}`}>
+      <svg viewBox={`-2 -2 ${STEP_MAP[0].length * CELL + 4} ${STEP_MAP.length * CELL + 4}`} role="img" aria-labelledby="stepmap-desc">
+        <desc id="stepmap-desc">
+          {t(
+            "一張格子地圖，中間有一道牆，只有最上面一排可以通過。你在牆的右邊，殭屍在牆的左邊。每一格寫著從你的位置走過來要幾步，★、●、▲ 三格沒有寫。",
+            "A grid map with a wall in the middle; only the top row is open. You are right of the wall and the zombie is left of it. Each square shows how many steps it is from you. The squares ★, ● and ▲ are left blank.",
+          )}
+        </desc>
+        {STEP_MAP.flatMap((row, y) =>
+          [...row].map((c, x) => {
+            const kind = c === "#" ? "wall" : c === "P" ? "you" : c === "Z" ? "zombie" : c === "." ? "floor" : "blank";
+            const cx = (x + 0.5) * CELL;
+            const cy = (y + 0.5) * CELL;
+            const label = kind === "floor" ? STEPS[y][x] : kind === "you" ? t("你", "You") : kind === "zombie" ? t("殭屍", "Zombie") : c;
+            return (
+              <g key={`${x}-${y}`} data-cell={kind} className={styles.cell}>
+                <rect x={x * CELL + 1.5} y={y * CELL + 1.5} width={CELL - 3} height={CELL - 3} rx="4" />
+                {kind === "wall" ? null : (
+                  <text x={cx} y={kind === "zombie" ? cy - 3 : cy + 7} textAnchor="middle">
+                    {label}
+                  </text>
+                )}
+                {kind === "zombie" ? (
+                  <text x={cx} y={cy + 18} textAnchor="middle">
+                    {STEPS[y][x]}
+                  </text>
+                ) : null}
+              </g>
+            );
+          }),
+        )}
+      </svg>
+      <figcaption>{t("沒有數字的實心格子是牆，不能走。", "The solid squares with no number are walls.")}</figcaption>
+    </figure>
   );
 }
 
