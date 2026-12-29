@@ -1,0 +1,52 @@
+# 前台是 next build 的靜態檔（/srv）；文章後台轉給同一個容器裡的 Node（deploy/start.sh）。
+{
+	admin off
+	persist_config off
+	auto_https off
+	log {
+		format json
+	}
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:8080} {
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	encode zstd gzip
+
+	# 後台：管理畫面與 API、後台自己的 js／css、給前台讀的文章清單。快取標頭由 Node 決定
+	@cms path /_emdash /_emdash/* /_astro/* /api/articles.json
+	handle @cms {
+		header X-Frame-Options "SAMEORIGIN"
+		reverse_proxy 127.0.0.1:{$CMS_PORT:8081}
+	}
+
+	handle {
+		root * {$SITE_ROOT:/srv}
+		# /_next/static/ 的檔名帶內容雜湊，可以快取一年；影片一天；其他每次確認有沒有新版
+		@immutable path /_next/static/*
+		@video path /video/*
+		@fresh not path /_next/static/* /video/*
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		header @video Cache-Control "public, max-age=86400"
+		header @fresh Cache-Control "no-cache"
+		file_server
+	}
+
+	handle_errors {
+		@missing expression {err.status_code} == 404
+		handle @missing {
+			root * {$SITE_ROOT:/srv}
+			rewrite * /404.html
+			file_server
+		}
+		handle {
+			respond "{err.status_code}"
+		}
+	}
+}
