@@ -1,0 +1,2 @@
+# 已確認的誤判：學習單存在瀏覽器裡的名稱（storageKey），不是金鑰。格式是 commit:檔案:規則:行號
+ec175110af2aa235a39d8a6e57714ed5e62da2ac:src/content/reflect.ts:generic-api-key:238

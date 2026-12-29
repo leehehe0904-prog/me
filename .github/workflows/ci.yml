@@ -83,7 +83,7 @@ jobs:
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar -xz gitleaks
           if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then RANGE="$BASE..$GITHUB_SHA"; else RANGE="-1"; fi
-          ./gitleaks git --redact --no-banner --log-opts="$RANGE" .
+          ./gitleaks git -v --redact --no-banner --log-opts="$RANGE" .
 
   promote:
     name: Promote to production
