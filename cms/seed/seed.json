@@ -15,6 +15,7 @@
 			"slug": "articles",
 			"label": "心理學文章",
 			"labelSingular": "文章",
+			"urlPattern": "/articles/?slug={slug}",
 			"supports": ["drafts", "revisions", "search"],
 			"fields": [
 				{

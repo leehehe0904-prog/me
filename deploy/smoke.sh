@@ -41,7 +41,14 @@ echo "ok Google 登入的導回網址"
 curl -sI "$URL$(curl -s $URL/ | grep -oE '/_next/static/[^"]+\.js' | head -1)" | grep -qi 'immutable' || fail "靜態檔沒有長期快取"
 echo "ok 靜態檔快取"
 
+# 模擬加上文章網址格式之前就建好的資料庫，重新啟動後要自動補上，後台的「即時檢視」才連得到前台
+pattern() { docker exec $NAME node -e 'const {DatabaseSync}=require("node:sqlite");const d=new DatabaseSync("/data/data.db");d.exec("PRAGMA busy_timeout=5000");if(process.argv[1])d.exec(process.argv[1]);console.log(d.prepare("SELECT url_pattern p FROM _emdash_collections WHERE slug=?").get("articles").p)' "${1:-}" 2>/dev/null; }
+[ "$(pattern)" = '/articles/?slug={slug}' ] || fail "新資料庫的文章網址格式不對"
+[ "$(pattern "UPDATE _emdash_collections SET url_pattern=NULL WHERE slug='articles'")" = null ] || fail "沒辦法模擬舊資料庫"
+expect /articles/ 200
 docker restart $NAME >/dev/null
 ready
+[ "$(pattern)" = '/articles/?slug={slug}' ] || fail "舊資料庫重新啟動後沒有補上文章網址格式"
+echo "ok 後台的即時檢視連到前台文章頁"
 docker logs $NAME 2>&1 | grep -q '已經有 1 個帳號' || fail "重新啟動後帳號不見了"
 echo "ok 重新啟動後資料還在"
