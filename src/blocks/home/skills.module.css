@@ -1,0 +1,22 @@
+.topics {
+  border-top: 1px solid var(--line-strong);
+}
+.topics > div {
+  display: grid;
+  grid-template-columns: minmax(0, 14em) minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topics dt {
+  font-weight: 700;
+}
+.topics dd {
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .topics > div {
+    grid-template-columns: 1fr;
+  }
+}

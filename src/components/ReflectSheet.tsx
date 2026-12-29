@@ -1,186 +1,86 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import type { CardItem, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
 import { translator } from "@/lib/i18n";
-import { fromAnswers, LETTERS, sheetId, type Saved } from "@/lib/sheet";
+import { fromAnswers, sheetId, type Saved } from "@/lib/sheet";
 import { useStudent } from "@/lib/student";
 import { useLang } from "@/lib/useLang";
 import styles from "./ReflectSheet.module.css";
 
 /**
- * 心得單的作答區：直接在網頁上作答，每改一個地方就存進這台電腦的瀏覽器（localStorage），
- * 下次打開還在；列印時，作答欄與下拉選單會換成印得出來的文字。
- * 學生在後台發佈過這一張，或內容裡寫了填好的答案（answers）時，只顯示那一份答案，不能作答。
+ * 學習單的內容：只能看，要寫一律到後台（cms/plugins/worksheet）。
+ * 顯示的順序：學生在後台發佈的 → 寫在內容裡的（answers）→ 這台電腦以前在網頁上寫的 → 空白，只有題目。
  */
 
-// 用 localStorage 當資料來源；無痕模式之類存不進去時，至少這次開著的時候還留在記憶體
-const memory = new Map<string, string>();
-const listeners = new Set<() => void>();
-function read(key: string) {
-  try {
-    const v = localStorage.getItem(key);
-    if (v != null) return v;
-  } catch {}
-  return memory.get(key) ?? "";
-}
-function write(key: string, value: string | null) {
-  if (value == null) memory.delete(key);
-  else memory.set(key, value);
-  try {
-    if (value == null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
-  } catch {}
-  listeners.forEach((f) => f());
-}
-/** 存一份新的內容，順便記下儲存時間 */
-function saveSheet(key: string, next: Saved) {
-  write(key, JSON.stringify({ ...next, at: Date.now() }));
-}
-function subscribe(cb: () => void) {
-  listeners.add(cb);
-  window.addEventListener("storage", cb); // 另一個分頁改了也跟著更新
-  return () => {
-    listeners.delete(cb);
-    window.removeEventListener("storage", cb);
-  };
-}
-
-const count = (s: string) => s.replace(/\s/g, "").length;
 const pad = (n: number) => String(n).padStart(2, "0");
 const has = (v: number | undefined) => v != null && v >= 0;
 
-/** 一題有沒有作答：寫字的有字、小卡有一格有字、選的每一列都選了 */
-function isAnswered(it: Item, d: Saved) {
-  if (it.kind === "text") return !!(d.a?.[it.id] ?? "").trim();
-  if (it.kind === "card") return it.fields.some((f) => (d.a?.[`${it.id}.${f.id}`] ?? "").trim());
-  const rows = it.kind === "order" ? it.items : it.rows;
-  return rows.every((_, i) => has(d.m?.[it.id]?.[i]));
-}
-
-export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; defaultName: string }) {
-  const lang = useLang();
-  const t = translator(lang);
-  const key = sheet.storageKey;
-  // 伺服器上（靜態輸出時）沒有 localStorage：先畫空白，到瀏覽器再讀出來
+const never = () => () => {};
+/** 以前可以直接在網頁上作答，寫的字留在瀏覽器裡（localStorage）。這裡只讀不寫，免得學生找不到自己寫過的 */
+function useOldDraft(key: string): Saved | null {
   const raw = useSyncExternalStore(
-    subscribe,
-    () => read(key),
+    never,
+    () => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
     () => null,
   );
-  const stored = useMemo<Saved>(() => {
-    if (!raw) return {};
+  return useMemo(() => {
     try {
-      return JSON.parse(raw) as Saved;
+      const d = JSON.parse(raw ?? "null") as Saved | null;
+      const wrote =
+        Object.values(d?.a ?? {}).some((x) => x.trim()) ||
+        Object.values(d?.m ?? {}).some((r) => Object.values(r).some(has)) ||
+        Object.values(d?.c ?? {}).some(has);
+      return wrote ? d : null;
     } catch {
-      return {};
+      return null;
     }
   }, [raw]);
-  // 已經填好的心得單只顯示答案：後台發佈的優先，再來是寫在內容裡的
+}
+
+export default function ReflectSheet({ sheet }: { sheet: Reflect }) {
+  const lang = useLang();
+  const t = translator(lang);
   const published = useStudent()?.worksheets[sheetId(sheet)];
   const done = useMemo(() => published ?? (sheet.answers ? fromAnswers(sheet, sheet.answers) : null), [published, sheet]);
-  const data = done ?? stored;
-
-  const save = (patch: Partial<Saved>) => saveSheet(key, { ...data, ...patch });
-  const setText = (k: string, text: string) => save({ a: { ...data.a, [k]: text } });
-  const setPick = (id: string, row: number, v: number) => save({ m: { ...data.m, [id]: { ...data.m?.[id], [row]: v } } });
-
-  const areas = useRef(new Map<string, HTMLTextAreaElement>());
-  const bind = (k: string) => (el: HTMLTextAreaElement | null) => {
-    if (el) areas.current.set(k, el);
-    else areas.current.delete(k);
-  };
-  const addStarter = (k: string, starter: string) => {
-    const cur = data.a?.[k] ?? "";
-    const next = cur.trim() ? `${cur.replace(/\s+$/, "")}\n${starter}` : starter;
-    setText(k, next);
-    // 馬上把游標移到作答欄，接著打的字才不會掉；畫面更新後再把游標放到最後（這中間已經又打了字就不動）
-    const el = areas.current.get(k);
-    el?.focus();
-    requestAnimationFrame(() => {
-      if (el && el.value === next) el.setSelectionRange(next.length, next.length);
-    });
-  };
-
-  const clear = () => {
-    if (window.confirm(t("確定要清除這張心得單的所有內容嗎？清除以後沒辦法復原。", "Clear everything on this worksheet? This can't be undone."))) write(key, null);
-  };
+  const draft = useOldDraft(sheet.storageKey);
+  const data = done ?? draft;
+  const blank = !data;
+  const by = [data?.name, data?.date?.replaceAll("-", "/")].filter(Boolean).join(" · ");
 
   const all = sheet.parts.flatMap((p) => p.items ?? []);
-  const answered = all.filter((it) => isAnswered(it, data)).length;
-  const words = Object.values(data.a ?? {}).reduce((n, s) => n + count(s), 0);
   const numbers = new Map(all.map((it, i) => [it.id, i + 1]));
 
   return (
-    <div className={styles.sheet} data-done={done ? "" : undefined}>
-      <div className={styles.who}>
-        {done ? (
-          <>
-            <p className={styles.whoField}>
-              <span>{t("姓名", "Name")}</span>
-              <b className={styles.whoValue}>{done.name}</b>
-            </p>
-            <p className={styles.whoField}>
-              <span>{t("日期", "Date")}</span>
-              <b className={styles.whoValue}>{done.date?.replaceAll("-", "/")}</b>
-            </p>
-          </>
-        ) : (
-          <>
-            <label className={styles.whoField}>
-              <span>{t("姓名", "Name")}</span>
-              <input
-                type="text"
-                value={data.name ?? defaultName}
-                onChange={(e) => save({ name: e.target.value })}
-                autoComplete="off"
-              />
-            </label>
-            <label className={styles.whoField}>
-              <span>{t("日期", "Date")}</span>
-              <input
-                type="date"
-                value={data.date ?? ""}
-                data-empty={!data.date || undefined}
-                onChange={(e) => save({ date: e.target.value })}
-              />
-            </label>
-          </>
-        )}
-        <p className={styles.whoLesson}>
-          <span>{t("範圍", "Topics")}</span>
-          {sheet.lesson}
-        </p>
-      </div>
-
-      {done ? null : (
-        <div className={styles.status} data-print="hide" aria-live="polite">
-          {raw === null ? (
-            <span>{t("讀取中…", "Loading…")}</span>
-          ) : (
-            <>
-              <span className={styles.dot} data-on={!!data.at} aria-hidden="true" />
-              <span>
-                {data.at
-                  ? `${t("已自動存在這台電腦的瀏覽器裡", "Saved in this browser")} · ${new Date(data.at).toLocaleString(t("zh-TW", "en-US"), { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
-                  : t("還沒開始寫。一作答就會自動儲存在這台電腦的瀏覽器裡", "Nothing written yet. Your answers will be saved in this browser as you go")}
-              </span>
-              <span className={styles.progress}>
-                {t(
-                  `已完成 ${answered} / ${all.length} 題 · ${words} 字`,
-                  `${answered} of ${all.length} questions answered`,
-                )}
-              </span>
-              {data.at ? (
-                <button type="button" className={styles.clear} onClick={clear}>
-                  {t("清除重填", "Clear and start again")}
-                </button>
-              ) : null}
-            </>
-          )}
+    <div>
+      <dl className={styles.meta}>
+        <div>
+          <dt>{t("範圍", "Topics")}</dt>
+          <dd>{sheet.lesson}</dd>
         </div>
-      )}
+        {by ? (
+          <div>
+            <dt>{t("作答", "Answered by")}</dt>
+            <dd>{by}</dd>
+          </div>
+        ) : null}
+      </dl>
+
+      {!done && draft ? (
+        <p className={styles.draft}>
+          {t(
+            "這是以前在這台電腦的網頁上寫的，別人看不到。到後台寫好、按「發佈」以後，才會出現在網站上。",
+            "This was written earlier in this browser, so nobody else can see it. It appears on the site once it is published from the admin.",
+          )}
+        </p>
+      ) : null}
 
       {done && lang === "en" ? (
         <p className={styles.original}>Hsuan-He&apos;s answers are shown in his own words, in Chinese.</p>
@@ -206,56 +106,28 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
               </div>
               <div className={styles.qBody}>
                 {it.kind === "text" ? (
-                  <TextQ
-                    it={it}
-                    value={data.a?.[it.id] ?? ""}
-                    onChange={(t) => setText(it.id, t)}
-                    onStarter={(s) => addStarter(it.id, s)}
-                    bind={bind(it.id)}
-                    readOnly={!!done}
-                  />
+                  <TextQ it={it} value={data?.a?.[it.id]} blank={blank} />
                 ) : it.kind === "order" ? (
-                  <OrderQ
-                    it={it}
-                    picked={data.m?.[it.id] ?? {}}
-                    onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
-                  />
+                  <OrderQ it={it} picked={data?.m?.[it.id] ?? {}} blank={blank} />
                 ) : it.kind === "match" ? (
                   <>
                     {it.figure === "stepmap" ? <StepMap /> : null}
-                    <MatchQ
-                      it={it}
-                      picked={data.m?.[it.id] ?? {}}
-                      onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
-                    />
+                    <MatchQ it={it} picked={data?.m?.[it.id] ?? {}} blank={blank} />
                   </>
                 ) : it.kind === "pick" ? (
                   <>
-                    <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
-                    <ChoiceTable
-                      rows={it.rows}
-                      options={it.options}
-                      picked={data.m?.[it.id] ?? {}}
-                      onPick={done ? undefined : (r, v) => setPick(it.id, r, v)}
-                      numbered={false}
-                    />
+                    <QHead q={it.q} hint={it.hint} />
+                    <Choices rows={it.rows} options={it.options} picked={data?.m?.[it.id] ?? {}} blank={blank} />
                   </>
                 ) : (
-                  <CardQ it={it} values={data.a ?? {}} onChange={setText} bind={bind} readOnly={!!done} />
+                  <CardQ it={it} values={data?.a ?? {}} blank={blank} />
                 )}
               </div>
             </div>
           ))}
 
           {part.checks ? (
-            <ChoiceTable
-              rows={part.checks}
-              options={sheet.levels}
-              picked={data.c ?? {}}
-              onPick={done ? undefined : (r, v) => save({ c: { ...data.c, [r]: v } })}
-              numbered
-              warnFirst
-            />
+            <Choices rows={part.checks} options={sheet.levels} picked={data?.c ?? {}} blank={blank} warnFirst />
           ) : null}
         </section>
       ))}
@@ -263,19 +135,11 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
   );
 }
 
-function QHead({ id, q, hint, label = false }: { id: string; q: string; hint?: string; label?: boolean }) {
+function QHead({ q, hint }: { q: string; hint?: string }) {
   const t = translator(useLang());
   return (
     <div>
-      {label ? (
-        <label htmlFor={id} className={styles.qText}>
-          {q}
-        </label>
-      ) : (
-        <p id={id} className={styles.qText}>
-          {q}
-        </p>
-      )}
+      <p className={styles.qText}>{q}</p>
       {hint ? (
         <p className={styles.hint}>
           <span className={styles.hintTag}>{t("提示", "Hint")}</span>
@@ -286,82 +150,17 @@ function QHead({ id, q, hint, label = false }: { id: string; q: string; hint?: s
   );
 }
 
-/** 有橫線的作答欄：跟著字數長高；列印時改印旁邊那一份文字（textarea 印不出超過框的字） */
-function Answer({
-  id,
-  value,
-  onChange,
-  lines,
-  placeholder,
-  bind,
-  readOnly = false,
-}: {
-  id: string;
-  value: string;
-  onChange: (text: string) => void;
-  lines: number;
-  placeholder: string;
-  bind?: (el: HTMLTextAreaElement | null) => void;
-  /** 只顯示寫好的答案 */
-  readOnly?: boolean;
-}) {
-  const ref = useRef<HTMLTextAreaElement | null>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
-  }, [value]);
-  const style = { "--lines": lines } as React.CSSProperties;
-  if (readOnly)
-    return (
-      <div id={id} className={styles.printAnswer} style={style} data-show>
-        {value}
-      </div>
-    );
-  return (
-    <>
-      <textarea
-        id={id}
-        ref={(el) => {
-          ref.current = el;
-          bind?.(el);
-        }}
-        className={styles.answer}
-        style={style}
-        rows={lines}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        spellCheck={false}
-      />
-      <div className={styles.printAnswer} style={style} aria-hidden="true">
-        {value}
-      </div>
-    </>
-  );
+/** 寫好的字。整張都還沒寫（blank）時什麼都不顯示，只留題目 */
+function Answer({ value, blank }: { value: string | undefined; blank: boolean }) {
+  const t = translator(useLang());
+  if (blank) return null;
+  return value?.trim() ? <p className={styles.answer}>{value}</p> : <p className={styles.none}>{t("這題還沒寫", "Not answered yet")}</p>;
 }
 
-function TextQ({
-  it,
-  value,
-  onChange,
-  onStarter,
-  bind,
-  readOnly,
-}: {
-  it: TextItem;
-  value: string;
-  onChange: (text: string) => void;
-  onStarter: (starter: string) => void;
-  bind: (el: HTMLTextAreaElement | null) => void;
-  readOnly: boolean;
-}) {
-  const t = translator(useLang());
-  const id = `q-${it.id}`;
+function TextQ({ it, value, blank }: { it: TextItem; value: string | undefined; blank: boolean }) {
   return (
     <>
-      <QHead id={id} q={it.q} hint={it.hint} label={!readOnly} />
+      <QHead q={it.q} hint={it.hint} />
       {it.shots?.length ? (
         <div className={styles.shots} data-count={it.shots.length}>
           {it.shots.map((s) => (
@@ -372,89 +171,39 @@ function TextQ({
           ))}
         </div>
       ) : null}
-      {it.starters?.length && !readOnly ? (
-        <div className={styles.starters} data-print="hide">
-          <span className={styles.startersLabel}>{t("句子開頭", "Sentence starters")}</span>
-          {it.starters.map((s) => (
-            <button key={s} type="button" className={styles.starter} onClick={() => onStarter(s)}>
-              {s}…
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <Answer
-        id={id}
-        value={value}
-        onChange={onChange}
-        lines={it.lines ?? 3}
-        placeholder={t("寫在這裡", "Write here")}
-        bind={bind}
-        readOnly={readOnly}
-      />
-      {readOnly ? null : (
-        <p className={styles.count} data-print="hide">
-          {t(`${count(value)} 字`, `${count(value)} characters`)}
-        </p>
-      )}
+      <Answer value={value} blank={blank} />
     </>
   );
 }
 
-/** 老師的參考答案：摺起來，列印時不印 */
+/** 老師的參考答案：摺起來 */
 function Answers({ children }: { children: React.ReactNode }) {
   const t = translator(useLang());
   return (
-    <details className={styles.key} data-print="hide">
+    <details className={styles.key}>
       <summary>{t("老師的參考答案", "Teacher's answer key")}</summary>
       {children}
     </details>
   );
 }
 
-/** onPick 沒給＝只顯示寫好的答案 */
-type PickProps = { picked: Record<string, number>; onPick?: (row: number, v: number) => void };
+type PickProps = { picked: Record<string, number>; blank: boolean };
 
-function OrderQ({ it, picked, onPick }: PickProps & { it: OrderItem }) {
-  const t = translator(useLang());
-  const n = it.items.length;
-  const used = new Map<number, number>();
-  it.items.forEach((_, i) => {
-    const v = picked[i];
-    if (has(v)) used.set(v, (used.get(v) ?? 0) + 1);
-  });
+/** 還沒寫：照題目的次序列出來；寫好了：照學生排的次序 */
+function OrderQ({ it, picked, blank }: PickProps & { it: OrderItem }) {
+  const steps = it.items.map((text, i) => ({ text, no: picked[i] }));
+  if (!blank) steps.sort((a, b) => (has(a.no) ? a.no : 99) - (has(b.no) ? b.no : 99));
   return (
     <>
-      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
-      <ol className={styles.order}>
-        {it.items.map((text, i) => {
-          const v = picked[i];
-          const dup = has(v) && (used.get(v) ?? 0) > 1;
-          return (
-            <li key={text} data-dup={dup || undefined} data-set={has(v) || undefined}>
-              {onPick ? (
-                <select
-                  className={styles.orderPick}
-                  value={has(v) ? v : -1}
-                  onChange={(e) => onPick(i, +e.target.value)}
-                  aria-label={t(`「${text}」是第幾步`, `Which step is “${text}”?`)}
-                >
-                  <option value={-1}>?</option>
-                  {Array.from({ length: n }, (_, k) => (
-                    <option key={k} value={k + 1}>
-                      {k + 1}
-                    </option>
-                  ))}
-                </select>
-              ) : null}
-              <span className={styles.orderPrint} aria-hidden={onPick ? true : undefined}>
-                {has(v) ? v : ""}
-              </span>
-              <span className={styles.orderText}>{text}</span>
-              {dup ? <span className={styles.dupTag}>{t("號碼重複了", "Number used twice")}</span> : null}
-            </li>
-          );
-        })}
-      </ol>
+      <QHead q={it.q} hint={it.hint} />
+      <ul className={styles.order}>
+        {steps.map((x) => (
+          <li key={x.text}>
+            {blank ? null : <b>{has(x.no) ? x.no : "–"}</b>}
+            {x.text}
+          </li>
+        ))}
+      </ul>
       <Answers>
         <ol className={styles.keyList}>
           {it.items
@@ -470,62 +219,17 @@ function OrderQ({ it, picked, onPick }: PickProps & { it: OrderItem }) {
   );
 }
 
-function MatchQ({ it, picked, onPick }: PickProps & { it: MatchItem }) {
-  const t = translator(useLang());
+function MatchQ({ it, picked, blank }: PickProps & { it: MatchItem }) {
   return (
     <>
-      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
-      {/* 印出來空白作答時，在線上寫代號 */}
-      <ol className={styles.matchOptions} aria-hidden="true">
-        {it.options.map((o, k) => (
-          <li key={o}>
-            <b>{LETTERS[k]}</b>
-            {o}
-          </li>
-        ))}
-      </ol>
-      <dl className={styles.match}>
-        {it.rows.map((row, i) => {
-          const v = picked[i];
-          return (
-            <div key={row}>
-              <dt>{row}</dt>
-              <dd>
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
-                {onPick ? (
-                  <select
-                    className={styles.matchPick}
-                    value={has(v) ? v : -1}
-                    data-empty={!has(v) || undefined}
-                    onChange={(e) => onPick(i, +e.target.value)}
-                    aria-label={row}
-                  >
-                    <option value={-1}>{t("選一個…", "Choose one…")}</option>
-                    {it.options.map((o, k) => (
-                      <option key={o} value={k}>
-                        {LETTERS[k]}　{o}
-                      </option>
-                    ))}
-                  </select>
-                ) : null}
-                <span className={styles.matchPrint} aria-hidden={onPick ? true : undefined}>
-                  {has(v) ? `${LETTERS[v]}　${it.options[v]}` : ""}
-                </span>
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
+      <QHead q={it.q} hint={it.hint} />
+      <Choices rows={it.rows} options={it.options} picked={picked} blank={blank} />
       <Answers>
         <dl className={styles.keyMatch}>
           {it.rows.map((row, i) => (
             <div key={row}>
               <dt>{row}</dt>
-              <dd>
-                {LETTERS[it.answer[i]]}　{it.options[it.answer[i]]}
-              </dd>
+              <dd>{it.options[it.answer[i]]}</dd>
             </div>
           ))}
         </dl>
@@ -534,128 +238,70 @@ function MatchQ({ it, picked, onPick }: PickProps & { it: MatchItem }) {
   );
 }
 
-/** 每一列圈一個：選一選（我／AI／一起）和自我檢核共用 */
-function ChoiceTable({
+/** 每一列選一個：連連看、選一選和自我檢核共用。還沒寫的時候列出有哪些選項 */
+function Choices({
   rows,
   options,
   picked,
-  onPick,
-  numbered,
+  blank,
   warnFirst = false,
-}: {
+}: PickProps & {
   rows: string[];
   options: string[];
-  picked: Record<string, number>;
-  /** 沒給＝只顯示寫好的答案 */
-  onPick?: (row: number, v: number) => void;
-  numbered: boolean;
   /** 第一個選項（還不太會）用琥珀色 */
   warnFirst?: boolean;
 }) {
   const t = translator(useLang());
   return (
-    <table className={styles.checks}>
-      <thead>
-        <tr>
-          <th scope="col">
-            <span className="visually-hidden">{t("項目", "Item")}</span>
-          </th>
-          {options.map((l) => (
-            <th key={l} scope="col">
-              {l}
-            </th>
+    <>
+      {blank ? (
+        <p className={styles.options}>
+          <span className={styles.hintTag}>{t("選項", "Options")}</span>
+          {options.map((o) => (
+            <span key={o}>{o}</span>
           ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((c, i) => (
-          <tr key={c}>
-            <th scope="row">
-              {numbered ? <span className={styles.checkNo}>{pad(i + 1)}</span> : null}
-              {c}
-            </th>
-            {options.map((l, j) => {
-              const on = picked[i] === j;
-              if (!onPick)
-                return (
-                  <td key={l}>
-                    <span className={styles.level} data-on={on} data-warn={(warnFirst && j === 0) || undefined}>
-                      <span className={styles.levelMark} aria-hidden="true" />
-                      <span className={styles.levelText}>{l}</span>
-                      {on ? <span className="visually-hidden">{t("（圈了這個）", " (chosen)")}</span> : null}
-                    </span>
-                  </td>
-                );
-              return (
-                <td key={l}>
-                  <button
-                    type="button"
-                    className={styles.level}
-                    data-on={on}
-                    data-warn={(warnFirst && j === 0) || undefined}
-                    aria-pressed={on}
-                    aria-label={`${c}：${l}`}
-                    onClick={() => onPick(i, on ? -1 : j)}
-                  >
-                    <span className={styles.levelMark} aria-hidden="true" />
-                    <span className={styles.levelText}>{l}</span>
-                  </button>
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+        </p>
+      ) : null}
+      <ul className={styles.choices}>
+        {rows.map((row, i) => {
+          const v = picked[i];
+          return (
+            <li key={row}>
+              <span>{row}</span>
+              {blank ? null : has(v) ? (
+                <b data-warn={(warnFirst && v === 0) || undefined}>{options[v]}</b>
+              ) : (
+                <span className={styles.none}>{t("還沒選", "Not chosen yet")}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 
-function CardQ({
-  it,
-  values,
-  onChange,
-  bind,
-  readOnly,
-}: {
-  it: CardItem;
-  values: Record<string, string>;
-  onChange: (k: string, text: string) => void;
-  bind: (k: string) => (el: HTMLTextAreaElement | null) => void;
-  readOnly: boolean;
-}) {
+function CardQ({ it, values, blank }: { it: CardItem; values: Record<string, string>; blank: boolean }) {
   return (
     <>
-      <QHead id={`q-${it.id}`} q={it.q} hint={it.hint} />
+      <QHead q={it.q} hint={it.hint} />
       <div className={styles.card}>
         <p className={styles.cardTitle}>{it.title}</p>
-        {it.fields.map((f) => {
-          const k = `${it.id}.${f.id}`;
-          return (
-            <div key={f.id} className={styles.cardRow}>
-              {readOnly ? (
-                <p className={styles.cardLabel}>{f.label}</p>
+        {it.fields.map((f) => (
+          <div key={f.id} className={styles.cardRow}>
+            <p className={styles.cardLabel}>{f.label}</p>
+            <div className={styles.cardField}>
+              {blank ? (
+                <p className={styles.none}>{f.placeholder}</p>
               ) : (
-                <label htmlFor={`q-${k}`} className={styles.cardLabel}>
-                  {f.label}
-                </label>
+                <Answer value={values[`${it.id}.${f.id}`]} blank={false} />
               )}
-              <div className={styles.cardField}>
-                <Answer
-                  id={`q-${k}`}
-                  value={values[k] ?? ""}
-                  onChange={(t) => onChange(k, t)}
-                  lines={f.lines ?? 1}
-                  placeholder={f.placeholder}
-                  bind={bind(k)}
-                  readOnly={readOnly}
-                />
-              </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
       {it.example ? (
-        <details className={styles.example} data-print="hide">
+        <details className={styles.example}>
           <summary>{it.example.title}</summary>
           <dl>
             {it.example.rows.map(([l, t]) => (
@@ -680,7 +326,7 @@ function VideoBox({ video }: { video: Video }) {
   const src = `https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0${start != null ? `&start=${start}&autoplay=1` : ""}`;
   return (
     <div className={styles.video}>
-      <div className={styles.videoFrame} data-print="hide">
+      <div className={styles.videoFrame}>
         <iframe
           key={start ?? "first"}
           src={src}
@@ -690,17 +336,16 @@ function VideoBox({ video }: { video: Video }) {
           allowFullScreen
         />
       </div>
-      <div className={styles.videoInfo}>
+      <div>
         <p className={styles.videoTitle}>
           {t("影片：", "Video: ")}
           {video.title}
           <span>{t(`（${video.by}）`, ` (${video.by})`)}</span>
         </p>
-        <p className={styles.videoUrl}>youtu.be/{video.youtube}</p>
-        <p className={styles.marksLabel} data-print="hide">
+        <p className={styles.marksLabel}>
           {t("點時間，從那一段開始播：", "Tap a time to start from there:")}
         </p>
-        <ul className={styles.marks} data-print="hide">
+        <ul className={styles.marks}>
           {video.marks.map((m) => (
             <li key={m.t}>
               <button type="button" className={styles.mark} data-on={start === m.t} onClick={() => setStart(m.t)}>

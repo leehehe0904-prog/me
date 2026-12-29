@@ -1,0 +1,90 @@
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.card {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  padding: 24px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.cardName {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+.cardList > div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.cardList > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.cardList dt {
+  color: var(--ink-3);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* 一列一個主題：左邊標題、右邊內容，加幾項都不會亂 */
+.topics {
+  margin-top: clamp(28px, 3.5vw, 44px);
+  border-top: 1px solid var(--line-strong);
+}
+.topics > div {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 6px 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topics dt {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--pine);
+}
+.topics dd {
+  max-width: 34em;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+@media (max-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .topics > div {
+    grid-template-columns: 1fr;
+  }
+}

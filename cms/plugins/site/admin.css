@@ -1,0 +1,129 @@
+/* 表單的共用樣式在 ../shared/form.css */
+.site-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 6px;
+}
+.site-field > label {
+	display: grid;
+}
+.site-label {
+	font-weight: 600;
+}
+.site-field > :is(input, textarea) {
+	width: 100%;
+}
+.site-field > select {
+	justify-self: start;
+}
+
+.ws :is(.site-row, .site-picture, .site-rows) button,
+.ws .site-add {
+	padding: 4px 12px;
+	font-size: 14px;
+	border: 1px solid var(--ws-line);
+	border-radius: 8px;
+	cursor: pointer;
+}
+.ws :is(.site-row, .site-picture, .site-rows) button:hover:not(:disabled),
+.ws .site-add:hover {
+	background: var(--ws-soft);
+}
+.ws button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.site-list {
+	border: 1px solid var(--ws-line);
+	border-radius: 8px;
+}
+.site-list > li + li {
+	border-top: 1px solid var(--ws-line);
+}
+.site-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+}
+.ws .site-row .site-name {
+	display: flex;
+	flex: 1;
+	gap: 8px;
+	min-width: 0;
+	padding: 4px;
+	font-size: 15px;
+	text-align: start;
+	border: 0;
+}
+.site-name > span:last-child {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.site-name .ws-hint {
+	margin-inline-start: 12px;
+}
+.site-item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	padding: 12px 16px 20px;
+	border-top: 1px solid var(--ws-line);
+}
+.ws .site-add {
+	justify-self: start;
+}
+
+.site-picture {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.site-picture img {
+	width: 160px;
+	max-height: 120px;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.site-overview {
+	max-width: 760px;
+}
+.site-overview h1 {
+	font-size: 24px;
+	font-weight: 700;
+}
+.site-overview h2 {
+	font-size: 18px;
+	font-weight: 700;
+}
+.ws.site-overview section {
+	gap: 4px;
+}
+.site-rows li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--ws-line);
+}
+.site-row-title {
+	flex: 1 1 10em;
+}
+.site-state {
+	font-size: 13px;
+	color: #15803d;
+}
+.site-state[data-kind="draft"] {
+	color: #b45309;
+}
+[data-mode="dark"] .site-state {
+	color: #4ade80;
+}
+[data-mode="dark"] .site-state[data-kind="draft"] {
+	color: #fbbf24;
+}

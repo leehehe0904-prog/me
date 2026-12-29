@@ -4,7 +4,7 @@
 
 | 路徑 | 由誰回應 |
 | --- | --- |
-| `/_emdash/`、`/_astro/`、`/api/articles.json`、`/api/student.json`、`/api/worksheet` | Node（`cms/`，EmDash） |
+| `/_emdash/`、`/_astro/`、`/api/articles.json`、`/api/student.json`、`/api/worksheet`、`/api/block` | Node（`cms/`，EmDash） |
 | 其他 | Caddy 直接回 `next build` 產生的靜態檔 |
 
 ## 更新網站

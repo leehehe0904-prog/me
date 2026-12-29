@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { CMS_URL } from "./cms";
 import type { Saved } from "./sheet";
 
-/** 軒赫在後台發佈的內容（cms/src/pages/api/student.json.ts）：學習單的答案和自我介紹 */
+/** 軒赫在後台發佈的內容（cms/src/pages/api/student.json.ts）：學習單的答案和網站的各個區塊 */
 export type Student = {
   /** 學習單代號（sheetId）→ 填好的內容 */
   worksheets: Record<string, Saved>;
-  /** card 依照順序是年齡、身分、運動、正在學；沒填的是空字串 */
-  about: { intro: string[]; card: string[] } | null;
+  /** 區塊代號（src/blocks/ 的 id）→ 發佈的內容；只有改過的區塊，留白的欄位不會出現 */
+  blocks?: Record<string, object>;
 };
 
 let cache: Promise<Student> | undefined;

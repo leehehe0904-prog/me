@@ -6,6 +6,7 @@ import { google } from "emdash/auth/providers/google";
 import { sqlite } from "emdash/db";
 
 import { adminZhTW } from "./i18n/admin-zh-tw.mjs";
+import { sitePlugin } from "./plugins/site/index.mjs";
 import { worksheetPlugin } from "./plugins/worksheet/index.mjs";
 
 /**
@@ -31,8 +32,8 @@ export default defineConfig({
 			storage: local({ directory: "./uploads", baseUrl: "/_emdash/api/media/file" }),
 			// 金鑰在環境變數 EMDASH_OAUTH_GOOGLE_*；只有管理員和受邀的人能登入
 			authProviders: [google()],
-			// 在後台直接寫學習單
-			plugins: [worksheetPlugin()],
+			// 在後台編輯網站的區塊、直接寫學習單
+			plugins: [sitePlugin(), worksheetPlugin()],
 		}),
 	],
 	// 補上後台還沒翻成繁體中文的句子

@@ -1,0 +1,29 @@
+.more {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 40px 32px;
+}
+.list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.list h5 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.list p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  white-space: pre-line;
+}

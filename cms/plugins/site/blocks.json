@@ -1,0 +1,1539 @@
+{
+	"blocks": [
+		{
+			"id": "home.hero",
+			"title": "開場",
+			"group": "首頁",
+			"path": "/",
+			"fields": {
+				"line": {
+					"kind": "line",
+					"label": "第一行",
+					"hint": "用一句話說你是誰"
+				},
+				"doing": {
+					"kind": "line",
+					"label": "第二行"
+				},
+				"accent": {
+					"kind": "line",
+					"label": "要強調的詞",
+					"hint": "接在第二行後面，會變成紅色、畫底線"
+				}
+			},
+			"content": {
+				"line": "十一歲的自學生，",
+				"doing": "正在把點子做成",
+				"accent": "遊戲"
+			}
+		},
+		{
+			"id": "home.about",
+			"title": "關於我",
+			"group": "首頁",
+			"path": "/#about",
+			"fields": {
+				"lead": {
+					"kind": "text",
+					"label": "開頭的自我介紹",
+					"hint": "字會比較大，兩三句就好"
+				},
+				"topics": {
+					"kind": "list",
+					"label": "想多說的事",
+					"item": "主題",
+					"optional": true,
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"card": {
+					"kind": "list",
+					"label": "個人小卡",
+					"item": "資料",
+					"fields": {
+						"label": {
+							"kind": "line",
+							"label": "名稱",
+							"hint": "例如：年齡"
+						},
+						"value": {
+							"kind": "line",
+							"label": "內容",
+							"hint": "例如：11 歲"
+						}
+					}
+				}
+			},
+			"content": {
+				"lead": "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。",
+				"topics": [
+					{
+						"title": "程式課",
+						"body": "我在程式課學習怎麼製作網站。一開始，我把想法寫成 Spec Card 交給 AI，讓它做出遊戲的大部分內容；現在我開始學 C 語言，已經用它做出一個小計算機。"
+					},
+					{
+						"title": "我怎麼用 AI",
+						"body": "我覺得 AI 很方便，對學習也很有幫助，像是了解電腦該怎麼組裝。不過，自己做得到的事，我還是會自己做。"
+					},
+					{
+						"title": "心理學課",
+						"body": "我也在上心理學課，學習怎麼理解別人的想法。看懂一個人的表情和心情，就更能明白對方在想什麼。"
+					}
+				],
+				"card": [
+					{
+						"label": "年齡",
+						"value": "11 歲"
+					},
+					{
+						"label": "身分",
+						"value": "自學生"
+					},
+					{
+						"label": "運動",
+						"value": "合籃"
+					},
+					{
+						"label": "正在學",
+						"value": "網站與遊戲製作、C 語言、心理學"
+					}
+				]
+			}
+		},
+		{
+			"id": "home.making",
+			"title": "我怎麼做遊戲",
+			"group": "首頁",
+			"path": "/#intro",
+			"fields": {
+				"title": {
+					"kind": "line",
+					"label": "標題"
+				},
+				"lead": {
+					"kind": "text",
+					"label": "說明",
+					"hint": "顯示在動畫上面"
+				}
+			},
+			"content": {
+				"title": "我怎麼做遊戲",
+				"lead": "把想法打給 AI，等它寫出來，再走進去玩。"
+			}
+		},
+		{
+			"id": "home.skills",
+			"title": "AI 協作開發",
+			"group": "首頁",
+			"path": "/#learning",
+			"fields": {
+				"items": {
+					"kind": "list",
+					"label": "學過的東西",
+					"item": "項目",
+					"fields": {
+						"name": {
+							"kind": "line",
+							"label": "名稱"
+						},
+						"body": {
+							"kind": "line",
+							"label": "說明"
+						}
+					}
+				}
+			},
+			"content": {
+				"items": [
+					{
+						"name": "VS Code",
+						"body": "寫程式、看程式的編輯器"
+					},
+					{
+						"name": "瀏覽器代理",
+						"body": "請 AI 自己開瀏覽器測試遊戲"
+					},
+					{
+						"name": "Git 版本控制",
+						"body": "存檔、開分支，改壞了可以回來"
+					},
+					{
+						"name": "提示詞工程",
+						"body": "用 Spec Card 把需求說清楚"
+					},
+					{
+						"name": "GitHub 基礎操作",
+						"body": "把程式放上網，和 AI 一起改"
+					},
+					{
+						"name": "Claude 協作體驗",
+						"body": "描述想法、試玩、再請它修改"
+					},
+					{
+						"name": "遊戲背後原理",
+						"body": "例如鏡子怎麼渲染、用教學模式拆解遊戲"
+					}
+				]
+			}
+		},
+		{
+			"id": "home.more",
+			"title": "更多作品",
+			"group": "首頁",
+			"path": "/#more",
+			"fields": {
+				"items": {
+					"kind": "list",
+					"label": "新的作品",
+					"item": "作品",
+					"optional": true,
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "名稱"
+						},
+						"body": {
+							"kind": "text",
+							"label": "介紹"
+						},
+						"picture": {
+							"kind": "picture",
+							"label": "圖片",
+							"optional": true
+						},
+						"link": {
+							"kind": "link",
+							"label": "連結",
+							"hint": "可以玩或觀看的網址，沒有就留白",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"items": []
+			}
+		},
+		{
+			"id": "home.c",
+			"title": "C 語言課",
+			"group": "首頁",
+			"path": "/#c",
+			"fields": {
+				"body": {
+					"kind": "text",
+					"label": "課程介紹"
+				}
+			},
+			"content": {
+				"body": "先認識電腦是怎麼運作的，再學 C 語言的基礎，一課一課往上加。每一課在教學系統上看教材、做練習，上完寫一張學習單。已經用 C 語言做過一個小計算機。"
+			}
+		},
+		{
+			"id": "home.future",
+			"title": "未來規劃",
+			"group": "首頁",
+			"path": "/#future",
+			"fields": {
+				"dream": {
+					"kind": "text",
+					"label": "我的夢想"
+				},
+				"goals": {
+					"kind": "list",
+					"label": "接下來的目標",
+					"item": "目標",
+					"fields": {
+						"goal": {
+							"kind": "line",
+							"label": "目標"
+						},
+						"note": {
+							"kind": "line",
+							"label": "說明",
+							"optional": true
+						},
+						"status": {
+							"kind": "choice",
+							"label": "進度",
+							"options": {
+								"done": "已完成",
+								"doing": "進行中",
+								"next": "下一步"
+							}
+						}
+					}
+				}
+			},
+			"content": {
+				"dream": "長大以後，成為厲害的工程師，改變世界。",
+				"goals": [
+					{
+						"goal": "完成遊戲製作課的八個章節",
+						"note": "看懂自己遊戲背後的原理",
+						"status": "next"
+					},
+					{
+						"goal": "每加一個新功能，都能用自己的話說明它怎麼運作",
+						"note": "說不出來，就先不往下做",
+						"status": "next"
+					},
+					{
+						"goal": "試著不靠 AI，自己寫出一小段功能",
+						"note": "從改數值、加一個小功能開始",
+						"status": "next"
+					},
+					{
+						"goal": "做出下一款遊戲",
+						"note": "製作中",
+						"status": "doing"
+					}
+				]
+			}
+		},
+		{
+			"id": "work.arena",
+			"title": "方塊鬥技場",
+			"group": "作品",
+			"path": "/works/arena/",
+			"fields": {
+				"summary": {
+					"kind": "text",
+					"label": "一句話介紹",
+					"hint": "首頁和作品頁最上面都會用到"
+				},
+				"genre": {
+					"kind": "line",
+					"label": "類型"
+				},
+				"intro": {
+					"kind": "lines",
+					"label": "關於這款遊戲",
+					"hint": "換行就是新的一段"
+				},
+				"features": {
+					"kind": "list",
+					"label": "亮點",
+					"item": "亮點",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"gallery": {
+					"kind": "list",
+					"label": "畫面",
+					"item": "圖片",
+					"optional": true,
+					"fields": {
+						"picture": {
+							"kind": "picture",
+							"label": "圖片"
+						},
+						"caption": {
+							"kind": "line",
+							"label": "圖片說明",
+							"optional": true
+						}
+					}
+				},
+				"controls": {
+					"kind": "list",
+					"label": "操作方式",
+					"item": "操作",
+					"fields": {
+						"keys": {
+							"kind": "line",
+							"label": "按鍵",
+							"hint": "兩種都可以時用「 / 」隔開，例如：P / Esc"
+						},
+						"action": {
+							"kind": "line",
+							"label": "做什麼"
+						}
+					}
+				},
+				"process": {
+					"kind": "list",
+					"label": "製作過程",
+					"item": "步驟",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"learned": {
+					"kind": "lines",
+					"label": "學習到什麼",
+					"hint": "一行一項"
+				},
+				"tech": {
+					"kind": "lines",
+					"label": "使用技術",
+					"hint": "一行一項"
+				},
+				"platform": {
+					"kind": "line",
+					"label": "可以在哪裡玩"
+				}
+			},
+			"content": {
+				"genre": "2D 等角視角 · 對戰",
+				"summary": "等角視角的方塊對戰，三戰兩勝，每回合 60 秒。可以和電腦對打，也能兩個人擠在同一個鍵盤上。",
+				"intro": [
+					"軒赫的第一款對戰遊戲，整個遊戲寫在一個 HTML 檔案裡。場地是 12×12 的等角格子，中間散著幾個木箱當掩護。",
+					"所有可以調整的數值（移動速度、攻擊距離、冷卻時間、電腦的反應速度）都集中在檔案最上面的 CONFIG 裡。改一個數字就能感覺到手感的變化，很適合拿來練習「先猜、再改、再看」。"
+				],
+				"features": [
+					{
+						"title": "三種動作",
+						"body": "近戰、能量球（手槍）和衝刺，各自有冷卻時間，用頭上的三層圓環顯示。"
+					},
+					{
+						"title": "打擊感",
+						"body": "被打中會擊退、閃白、跳起來，畫面震動，血條還有延遲下降的殘影。"
+					},
+					{
+						"title": "電腦對手",
+						"body": "兩種難度，會追擊、放技能，血量低於 30% 時還會撤退和衝刺閃避。"
+					},
+					{
+						"title": "雙人同樂",
+						"body": "單人對電腦，或兩個人共用一個鍵盤；沒有數字鍵盤也能用 , . / 代替。"
+					}
+				],
+				"gallery": [
+					{
+						"picture": {
+							"asset": "arena-2"
+						},
+						"caption": "標題畫面：可以切換單人／雙人與難度"
+					}
+				],
+				"controls": [
+					{
+						"keys": "W A S D",
+						"action": "P1 移動"
+					},
+					{
+						"keys": "滑鼠左鍵",
+						"action": "P1 開槍（能量球）"
+					},
+					{
+						"keys": "滑鼠右鍵",
+						"action": "P1 近戰"
+					},
+					{
+						"keys": "Q",
+						"action": "P1 衝刺"
+					},
+					{
+						"keys": "方向鍵",
+						"action": "P2 移動"
+					},
+					{
+						"keys": "Num 1 2 3（或 , . /）",
+						"action": "P2 攻擊、能量球、衝刺"
+					},
+					{
+						"keys": "P / Esc",
+						"action": "暫停"
+					}
+				],
+				"process": [
+					{
+						"title": "先做出對打",
+						"body": "第一版只有移動和近戰：先讓兩個方塊能在場地上打起來。"
+					},
+					{
+						"title": "加上手槍",
+						"body": "同一天的第二版，加上能量球，可以從遠的地方攻擊。"
+					},
+					{
+						"title": "改成滑鼠操作",
+						"body": "第三版改成滑鼠開槍，再加上近戰和衝刺，打起來更順手。"
+					},
+					{
+						"title": "調整手感",
+						"body": "速度、距離、冷卻時間都放在 CONFIG，改一個數字就跑跑看有什麼不一樣。"
+					}
+				],
+				"learned": [
+					"鍵盤與滑鼠輸入：按下按鍵，角色怎麼知道要動",
+					"碰撞判定：怎麼算有沒有打中",
+					"遊戲迴圈：畫面每一格都要重新算、重新畫",
+					"電腦對手：用規則決定什麼時候追、什麼時候逃"
+				],
+				"tech": [
+					"HTML Canvas",
+					"JavaScript",
+					"等角投影"
+				],
+				"platform": "電腦瀏覽器（鍵盤＋滑鼠）"
+			}
+		},
+		{
+			"id": "work.stars",
+			"title": "太空接星星",
+			"group": "作品",
+			"path": "/works/stars/",
+			"fields": {
+				"summary": {
+					"kind": "text",
+					"label": "一句話介紹",
+					"hint": "首頁和作品頁最上面都會用到"
+				},
+				"genre": {
+					"kind": "line",
+					"label": "類型"
+				},
+				"intro": {
+					"kind": "lines",
+					"label": "關於這款遊戲",
+					"hint": "換行就是新的一段"
+				},
+				"features": {
+					"kind": "list",
+					"label": "亮點",
+					"item": "亮點",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"gallery": {
+					"kind": "list",
+					"label": "畫面",
+					"item": "圖片",
+					"optional": true,
+					"fields": {
+						"picture": {
+							"kind": "picture",
+							"label": "圖片"
+						},
+						"caption": {
+							"kind": "line",
+							"label": "圖片說明",
+							"optional": true
+						}
+					}
+				},
+				"controls": {
+					"kind": "list",
+					"label": "操作方式",
+					"item": "操作",
+					"fields": {
+						"keys": {
+							"kind": "line",
+							"label": "按鍵",
+							"hint": "兩種都可以時用「 / 」隔開，例如：P / Esc"
+						},
+						"action": {
+							"kind": "line",
+							"label": "做什麼"
+						}
+					}
+				},
+				"process": {
+					"kind": "list",
+					"label": "製作過程",
+					"item": "步驟",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"learned": {
+					"kind": "lines",
+					"label": "學習到什麼",
+					"hint": "一行一項"
+				},
+				"tech": {
+					"kind": "lines",
+					"label": "使用技術",
+					"hint": "一行一項"
+				},
+				"platform": {
+					"kind": "line",
+					"label": "可以在哪裡玩"
+				}
+			},
+			"content": {
+				"genre": "2D 街機 · 小遊戲",
+				"summary": "移動飛碟接住星星、閃開隕石。分數越高，東西掉得越快、隕石越多。",
+				"intro": [
+					"這是軒赫放在第一個網站裡的小遊戲，也是他第一次接觸「遊戲迴圈」：每一格畫面更新位置、檢查碰撞、再重新畫一次。",
+					"滑鼠、鍵盤、手指都能玩。最高分會存在瀏覽器裡，下次打開還在。"
+				],
+				"features": [
+					{
+						"title": "難度會長大",
+						"body": "分數越高，星星和隕石掉得越快、出現得越頻繁，隕石的比例也會增加。"
+					},
+					{
+						"title": "三種操作",
+						"body": "電腦用滑鼠或方向鍵，手機用手指拖曳。"
+					},
+					{
+						"title": "最高分紀錄",
+						"body": "用 localStorage 把最高分存在瀏覽器裡。"
+					},
+					{
+						"title": "指標鎖定",
+						"body": "開始後滑鼠會鎖在遊戲畫面裡，按 Esc 放開並暫停。"
+					}
+				],
+				"gallery": [
+					{
+						"picture": {
+							"asset": "stars-2"
+						},
+						"caption": "第一個網站裡的原版：星星和飛碟是用 emoji 畫的"
+					}
+				],
+				"controls": [
+					{
+						"keys": "滑鼠 / ← →",
+						"action": "移動飛碟"
+					},
+					{
+						"keys": "手指拖曳",
+						"action": "移動飛碟（手機）"
+					},
+					{
+						"keys": "Esc",
+						"action": "放開滑鼠、暫停"
+					}
+				],
+				"process": [
+					{
+						"title": "先有一個網站",
+						"body": "用 HTML、CSS、JavaScript 做出第一個自我介紹網頁。"
+					},
+					{
+						"title": "把遊戲放進去",
+						"body": "在網頁裡加上一塊 Canvas，用 emoji 畫出飛碟和星星。"
+					},
+					{
+						"title": "加上規則",
+						"body": "接到星星加分、碰到隕石扣一條命，分數越高掉得越快。"
+					},
+					{
+						"title": "換上新的畫面",
+						"body": "搬到這個作品集時，規則和數值不變，把 emoji 換成用 Canvas 畫的圖形。"
+					}
+				],
+				"learned": [
+					"HTML 網頁結構與 CSS 排版",
+					"JavaScript 事件：網頁怎麼知道你按了什麼",
+					"Canvas 畫圖：用座標決定東西畫在哪裡",
+					"亂數：星星和隕石從哪裡掉下來，由亂數決定"
+				],
+				"tech": [
+					"HTML Canvas",
+					"JavaScript",
+					"localStorage"
+				],
+				"platform": "電腦與手機瀏覽器"
+			}
+		},
+		{
+			"id": "work.zombie",
+			"title": "等天光",
+			"group": "作品",
+			"path": "/works/zombie/",
+			"fields": {
+				"summary": {
+					"kind": "text",
+					"label": "一句話介紹",
+					"hint": "首頁和作品頁最上面都會用到"
+				},
+				"genre": {
+					"kind": "line",
+					"label": "類型"
+				},
+				"intro": {
+					"kind": "lines",
+					"label": "關於這款遊戲",
+					"hint": "換行就是新的一段"
+				},
+				"features": {
+					"kind": "list",
+					"label": "亮點",
+					"item": "亮點",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"gallery": {
+					"kind": "list",
+					"label": "畫面",
+					"item": "圖片",
+					"optional": true,
+					"fields": {
+						"picture": {
+							"kind": "picture",
+							"label": "圖片"
+						},
+						"caption": {
+							"kind": "line",
+							"label": "圖片說明",
+							"optional": true
+						}
+					}
+				},
+				"controls": {
+					"kind": "list",
+					"label": "操作方式",
+					"item": "操作",
+					"fields": {
+						"keys": {
+							"kind": "line",
+							"label": "按鍵",
+							"hint": "兩種都可以時用「 / 」隔開，例如：P / Esc"
+						},
+						"action": {
+							"kind": "line",
+							"label": "做什麼"
+						}
+					}
+				},
+				"process": {
+					"kind": "list",
+					"label": "製作過程",
+					"item": "步驟",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"learned": {
+					"kind": "lines",
+					"label": "學習到什麼",
+					"hint": "一行一項"
+				},
+				"tech": {
+					"kind": "lines",
+					"label": "使用技術",
+					"hint": "一行一項"
+				},
+				"platform": {
+					"kind": "line",
+					"label": "可以在哪裡玩"
+				}
+			},
+			"content": {
+				"genre": "3D 第一人稱 · 生存射擊",
+				"summary": "午夜之後的聖心醫院。在地下納骨堂、病房與停車場之間撐過一波又一波的屍潮，回合之間到一樓便利商店補給、升級武器。",
+				"intro": [
+					"「阿嬤死在 207 號房。今晚，她打電話叫你回來。」這是軒赫的第一款 3D 遊戲。玩家被困在午夜之後的聖心醫院，要撐到天亮。醫院有地下一樓到三樓，加上戶外的停車場與墓園，約 75 個風格不同的區域，燈光、霧氣和環境音都會跟著區域改變。",
+					"每一波打完可以到一樓便利商店改成的「金水商行」買武器、彈藥與改裝。可以一個人玩，也可以邀朋友連線合作，或是來一場對戰死鬥。"
+				],
+				"features": [
+					{
+						"title": "多樓層醫院",
+						"body": "B1 到 3F 加上戶外，約 75 個區域，還有腳本安排的驚嚇事件。"
+					},
+					{
+						"title": "十一種活屍",
+						"body": "會飛撲、吐酸、爬天花板、怕手電筒……被打中可以斷肢，倒下變成物理布娃娃。"
+					},
+					{
+						"title": "武器與改裝",
+						"body": "六把槍加上手榴彈與小刀，有開鏡、後座力、穿透，商店可以改裝傷害、彈匣與換彈速度。"
+					},
+					{
+						"title": "有節奏的難度",
+						"body": "每 5 波出現首領；第 8 波整層停電，只剩緊急照明。四段難度從「阿嬤會一直叫你」到「無人叫你」。"
+					},
+					{
+						"title": "多人連線",
+						"body": "2–4 人合作生存、2–8 人對戰死鬥。隊友倒地可以靠近按住 E 救起來。"
+					},
+					{
+						"title": "即時合成的聲音",
+						"body": "音效與配樂都是用 Web Audio 在瀏覽器裡即時合成，不是播放錄好的檔案。"
+					}
+				],
+				"gallery": [
+					{
+						"picture": {
+							"asset": "zombie-2"
+						},
+						"caption": "一樓大廳：活屍撲到眼前"
+					},
+					{
+						"picture": {
+							"asset": "zombie-3"
+						},
+						"caption": "3F 精神科走廊：廣播說「您的家人已經回來了。」"
+					},
+					{
+						"picture": {
+							"asset": "zombie-4"
+						},
+						"caption": "金水商行：買槍時會和手上的武器比較數值"
+					},
+					{
+						"picture": {
+							"asset": "zombie-5"
+						},
+						"caption": "主選單：做成監視器畫面的樣子"
+					}
+				],
+				"controls": [
+					{
+						"keys": "W A S D",
+						"action": "移動"
+					},
+					{
+						"keys": "Shift",
+						"action": "奔跑"
+					},
+					{
+						"keys": "Space",
+						"action": "跳躍"
+					},
+					{
+						"keys": "滑鼠左鍵 / 右鍵",
+						"action": "射擊 / 開鏡"
+					},
+					{
+						"keys": "R",
+						"action": "換彈"
+					},
+					{
+						"keys": "E",
+						"action": "互動、開商店"
+					},
+					{
+						"keys": "H",
+						"action": "手電筒"
+					},
+					{
+						"keys": "M",
+						"action": "地圖"
+					}
+				],
+				"process": [
+					{
+						"title": "從灰色方塊開始",
+						"body": "先用灰色方塊搭出場景，確認走得動、打得到，再慢慢換成真正的醫院。"
+					},
+					{
+						"title": "蓋出整棟醫院",
+						"body": "陸續加入多個樓層、各種活屍、商店和多人連線。"
+					},
+					{
+						"title": "畫面突然全黑",
+						"body": "加上光暈特效後畫面變黑。原因是有個數值算出來「不是數字」（NaN），一路影響到整個畫面，找到原因才修好。"
+					},
+					{
+						"title": "寫進故事",
+						"body": "把劇情拆成線索，讓玩家自己拼出醫院發生了什麼事。"
+					}
+				],
+				"learned": [
+					"3D 場景：每樣東西都有 x、y、z 的位置",
+					"相機與燈光：霧、燈光和色調怎麼讓醫院變可怕",
+					"第一人稱操作：滑鼠轉視角、鍵盤走路",
+					"多人連線：大家的畫面怎麼保持一樣",
+					"找問題：先問「為什麼會這樣」，再請 AI 修"
+				],
+				"tech": [
+					"Three.js",
+					"Rapier 物理",
+					"Web Audio",
+					"WebSocket",
+					"Vite"
+				],
+				"platform": "電腦瀏覽器（鍵盤＋滑鼠）"
+			}
+		},
+		{
+			"id": "work.slime",
+			"title": "史萊姆捏捏工坊",
+			"group": "作品",
+			"path": "/works/slime/",
+			"fields": {
+				"summary": {
+					"kind": "text",
+					"label": "一句話介紹",
+					"hint": "首頁和作品頁最上面都會用到"
+				},
+				"genre": {
+					"kind": "line",
+					"label": "類型"
+				},
+				"intro": {
+					"kind": "lines",
+					"label": "關於這款遊戲",
+					"hint": "換行就是新的一段"
+				},
+				"features": {
+					"kind": "list",
+					"label": "亮點",
+					"item": "亮點",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"gallery": {
+					"kind": "list",
+					"label": "畫面",
+					"item": "圖片",
+					"optional": true,
+					"fields": {
+						"picture": {
+							"kind": "picture",
+							"label": "圖片"
+						},
+						"caption": {
+							"kind": "line",
+							"label": "圖片說明",
+							"optional": true
+						}
+					}
+				},
+				"controls": {
+					"kind": "list",
+					"label": "操作方式",
+					"item": "操作",
+					"fields": {
+						"keys": {
+							"kind": "line",
+							"label": "按鍵",
+							"hint": "兩種都可以時用「 / 」隔開，例如：P / Esc"
+						},
+						"action": {
+							"kind": "line",
+							"label": "做什麼"
+						}
+					}
+				},
+				"process": {
+					"kind": "list",
+					"label": "製作過程",
+					"item": "步驟",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"body": {
+							"kind": "text",
+							"label": "內容"
+						}
+					}
+				},
+				"learned": {
+					"kind": "lines",
+					"label": "學習到什麼",
+					"hint": "一行一項"
+				},
+				"tech": {
+					"kind": "lines",
+					"label": "使用技術",
+					"hint": "一行一項"
+				},
+				"platform": {
+					"kind": "line",
+					"label": "可以在哪裡玩"
+				}
+			},
+			"content": {
+				"genre": "3D 開放世界 · 經營",
+				"summary": "走進月光谷，捕捉史萊姆、送進產線加工、裝飾，再透過直播和網站賣出去。賺到的錢可以搭計程車到大城市買新設備。",
+				"intro": [
+					"軒赫的第二款 3D 遊戲，換了一個完全不同的方向：明亮、可愛的開放世界經營遊戲。玩家用第一人稱在月光谷裡自由走動，介面參考了 Minecraft 的操作方式，有快捷列、背包和指南針。",
+					"世界分成森林、海岸、火山、雪原四個區域，每一區都要先解開謎題才能進入。遊戲支援手機的虛擬搖桿，也能用 PeerJS 和朋友點對點連線。"
+				],
+				"features": [
+					{
+						"title": "四個區域",
+						"body": "森林、海岸、火山、雪原，天空和霧氣會隨區域漸變，植物用大量實例化模型擺放。"
+					},
+					{
+						"title": "解謎開路",
+						"body": "古地圖碎片與 3×3 旋轉拼圖、撕碎的紙條與潮汐石陣、熔岩柱邏輯謎題。"
+					},
+					{
+						"title": "經營循環",
+						"body": "捕捉、加工、裝飾、販售。直播單價高但要自己衝人氣；網站是被動收入，還會收到顧客評價。"
+					},
+					{
+						"title": "大城市採購",
+						"body": "一開始只有手作台和電腦，搭計程車到大城市買加工機器、裝飾桌與直播設備，買了才會出現在工坊。"
+					},
+					{
+						"title": "八種史萊姆",
+						"body": "每一種都有自己的造型特徵：氣泡、內核、虹膜眼睛、腮紅和滴落效果。"
+					},
+					{
+						"title": "手機也能玩",
+						"body": "虛擬搖桿加滑動視角，點一下就能互動；遊戲會自動存檔。"
+					},
+					{
+						"title": "史萊姆製作課",
+						"body": "按 F2 打開教學模式：8 章、50 個互動小場景。拖動程式碼裡的數字，畫面馬上跟著變。"
+					}
+				],
+				"gallery": [
+					{
+						"picture": {
+							"asset": "slime-2"
+						},
+						"caption": "雪原：天空和霧氣會隨區域漸變"
+					},
+					{
+						"picture": {
+							"asset": "slime-3"
+						},
+						"caption": "直播台：自己衝人氣，單價比較高"
+					},
+					{
+						"picture": {
+							"asset": "slime-4"
+						},
+						"caption": "加工產線：三台機器要到大城市買齊"
+					},
+					{
+						"picture": {
+							"asset": "slime-5"
+						},
+						"caption": "工坊：一開始只有手作台和電腦"
+					}
+				],
+				"controls": [
+					{
+						"keys": "W A S D",
+						"action": "移動"
+					},
+					{
+						"keys": "滑鼠",
+						"action": "轉動視角"
+					},
+					{
+						"keys": "Space",
+						"action": "跳躍"
+					},
+					{
+						"keys": "E / F",
+						"action": "互動、使用工作站"
+					},
+					{
+						"keys": "I / Tab",
+						"action": "背包"
+					},
+					{
+						"keys": "Esc",
+						"action": "選單、存檔"
+					},
+					{
+						"keys": "T",
+						"action": "聊天（多人連線時）"
+					},
+					{
+						"keys": "F2",
+						"action": "史萊姆製作課（教學模式）"
+					}
+				],
+				"process": [
+					{
+						"title": "寫 Spec Card",
+						"body": "把想做的功能寫成一張需求小卡：現在的樣子、想要的樣子、怎麼檢查、什麼不能弄壞。"
+					},
+					{
+						"title": "開分支，請 AI 寫",
+						"body": "新功能先在另一條分支上做，例如空島就開在 lesson5-sky，不會弄壞大家在玩的版本。"
+					},
+					{
+						"title": "一起測試",
+						"body": "派 browser agent 測試，自己也用手機玩，把問題拆成具體的描述：視角會亂轉、會撞到看不見的牆、直播時容易按錯。"
+					},
+					{
+						"title": "合併上線",
+						"body": "檢查通過再合併回 main，更新到大家玩的網站。"
+					}
+				],
+				"learned": [
+					"提示詞工程：用 Spec Card 把需求說清楚",
+					"Git 與 GitHub：commit 是存檔點，分支可以放心試新東西",
+					"鏡子渲染：遊戲裡的鏡子為什麼難做，有哪些替代方法",
+					"地形生成：山和海是怎麼用雜訊「算」出來的",
+					"瀏覽器代理：請 AI 幫忙測試，最後還是要自己玩一次"
+				],
+				"tech": [
+					"Three.js",
+					"PeerJS",
+					"Canvas",
+					"自動存檔"
+				],
+				"platform": "電腦與手機瀏覽器"
+			}
+		},
+		{
+			"id": "report.cover",
+			"title": "封面",
+			"group": "學習報告",
+			"path": "/learning/",
+			"fields": {
+				"summary": {
+					"kind": "text",
+					"label": "這份報告的說明"
+				},
+				"student": {
+					"kind": "line",
+					"label": "學生"
+				},
+				"term": {
+					"kind": "line",
+					"label": "學期"
+				},
+				"from": {
+					"kind": "line",
+					"label": "開始日期"
+				},
+				"to": {
+					"kind": "line",
+					"label": "結束日期"
+				},
+				"updated": {
+					"kind": "line",
+					"label": "最後更新"
+				}
+			},
+			"content": {
+				"summary": "依照自學學習報告的五個面向整理。這一階段的作品大多是和 AI 一起做的，所以這份紀錄也老實寫下：哪些已經懂了，哪些還在學。",
+				"student": "李軒赫（11 歲）",
+				"term": "2026 秋季",
+				"from": "2026.10.11",
+				"to": "2026.11.08",
+				"updated": "2026.11.10"
+			}
+		},
+		{
+			"id": "report.goals",
+			"title": "自己訂的目標",
+			"group": "學習報告",
+			"path": "/learning/#goals",
+			"fields": {
+				"goals": {
+					"kind": "list",
+					"label": "目標",
+					"item": "目標",
+					"fields": {
+						"goal": {
+							"kind": "line",
+							"label": "目標"
+						},
+						"when": {
+							"kind": "line",
+							"label": "什麼時候",
+							"hint": "例如：長大以後"
+						},
+						"status": {
+							"kind": "choice",
+							"label": "進度",
+							"options": {
+								"done": "已完成",
+								"doing": "進行中",
+								"next": "下一步"
+							}
+						},
+						"note": {
+							"kind": "line",
+							"label": "說明",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"goals": [
+					{
+						"goal": "做出自己的第一個網站",
+						"when": "現在",
+						"status": "done",
+						"note": "2026.10.11"
+					},
+					{
+						"goal": "做出一款自己的小遊戲",
+						"when": "不久的將來",
+						"status": "done",
+						"note": "2026.10，和 AI 一起完成"
+					},
+					{
+						"goal": "成為厲害的工程師，改變世界",
+						"when": "長大以後",
+						"status": "doing",
+						"note": "先從看懂程式開始"
+					}
+				]
+			}
+		},
+		{
+			"id": "report.weeks",
+			"title": "課程進度",
+			"group": "學習報告",
+			"path": "/learning/#course",
+			"fields": {
+				"weeks": {
+					"kind": "list",
+					"label": "每一週做了什麼",
+					"item": "週",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"date": {
+							"kind": "line",
+							"label": "日期",
+							"hint": "例如：2026.11.08"
+						},
+						"body": {
+							"kind": "text",
+							"label": "做了什麼"
+						},
+						"concepts": {
+							"kind": "lines",
+							"label": "接觸到的概念",
+							"hint": "一行一項",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"weeks": [
+					{
+						"date": "2026.10.11",
+						"title": "第一個網站",
+						"body": "用 HTML、CSS、JavaScript 寫出自我介紹網頁，還在裡面放了一個小遊戲〈太空接星星〉。",
+						"concepts": [
+							"HTML 網頁結構",
+							"CSS 排版",
+							"JavaScript 事件",
+							"Canvas 畫圖"
+						]
+					},
+					{
+						"date": "2026.10.18",
+						"title": "方塊鬥技場",
+						"body": "第一款對戰遊戲。同一天改了三個版本：先做出對打，再加上手槍，最後改成滑鼠開槍、近戰與衝刺。",
+						"concepts": [
+							"鍵盤與滑鼠輸入",
+							"碰撞判定",
+							"遊戲迴圈",
+							"電腦對手"
+						]
+					},
+					{
+						"date": "2026.10.25",
+						"title": "等天光 · 第七暝",
+						"body": "第一款 3D 遊戲，和 AI 一起做。從灰色方塊搭的場景開始，陸續加入多樓層醫院、各種活屍和多人連線。",
+						"concepts": [
+							"3D 場景",
+							"相機與燈光",
+							"第一人稱操作",
+							"多人連線"
+						]
+					},
+					{
+						"date": "2026.11.01",
+						"title": "整合個人網站",
+						"body": "把自己做的遊戲嵌進網站，讓大家打開網頁就能直接玩。",
+						"concepts": [
+							"把遊戲嵌進網頁",
+							"版面整理",
+							"劇情與線索"
+						]
+					},
+					{
+						"date": "2026.11.08",
+						"title": "史萊姆捏捏工坊",
+						"body": "第二款 3D 遊戲：開放世界、解謎、經營與直播，還支援手機操作。",
+						"concepts": [
+							"開放世界地圖",
+							"邏輯謎題",
+							"手機觸控",
+							"自動存檔"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "report.tools",
+			"title": "用到的工具",
+			"group": "學習報告",
+			"path": "/learning/#course",
+			"fields": {
+				"tools": {
+					"kind": "list",
+					"label": "工具",
+					"item": "工具",
+					"fields": {
+						"name": {
+							"kind": "line",
+							"label": "名稱"
+						},
+						"usedIn": {
+							"kind": "line",
+							"label": "用在哪裡"
+						}
+					}
+				}
+			},
+			"content": {
+				"tools": [
+					{
+						"name": "HTML",
+						"usedIn": "每一個網頁與遊戲的骨架"
+					},
+					{
+						"name": "CSS",
+						"usedIn": "版面、動畫與遊戲介面"
+					},
+					{
+						"name": "JavaScript",
+						"usedIn": "所有遊戲的規則與互動"
+					},
+					{
+						"name": "Canvas 2D",
+						"usedIn": "方塊鬥技場、太空接星星"
+					},
+					{
+						"name": "Three.js",
+						"usedIn": "等天光、史萊姆捏捏工坊的 3D 世界"
+					},
+					{
+						"name": "Web Audio",
+						"usedIn": "即時合成的音效與配樂"
+					},
+					{
+						"name": "多人連線",
+						"usedIn": "WebSocket、PeerJS 點對點"
+					},
+					{
+						"name": "Git / GitHub",
+						"usedIn": "版本紀錄與網站部署"
+					}
+				]
+			}
+		},
+		{
+			"id": "report.level",
+			"title": "目前的程度",
+			"group": "學習報告",
+			"path": "/learning/#results",
+			"fields": {
+				"can": {
+					"kind": "lines",
+					"label": "做得到",
+					"hint": "一行一項，老實寫就好"
+				},
+				"practicing": {
+					"kind": "lines",
+					"label": "還在練習",
+					"hint": "一行一項"
+				}
+			},
+			"content": {
+				"can": [
+					"用文字描述想要的玩法和畫面，請 AI 做出能玩的版本",
+					"試玩時發現問題，說出「哪裡怪、怎麼會發生」",
+					"改程式裡的數值（速度、數量、顏色），觀察會有什麼變化"
+				],
+				"practicing": [
+					"讀懂 AI 寫的程式，說得出每一段在做什麼",
+					"不靠 AI，自己寫出一小段功能",
+					"程式出錯時，先自己想可能的原因，再去問 AI"
+				]
+			}
+		},
+		{
+			"id": "report.honors",
+			"title": "獲獎與參賽",
+			"group": "學習報告",
+			"path": "/learning/#results",
+			"fields": {
+				"honors": {
+					"kind": "list",
+					"label": "紀錄",
+					"item": "紀錄",
+					"optional": true,
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "名稱"
+						},
+						"date": {
+							"kind": "line",
+							"label": "日期"
+						},
+						"note": {
+							"kind": "line",
+							"label": "說明",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"honors": []
+			}
+		},
+		{
+			"id": "report.words",
+			"title": "軒赫說",
+			"group": "學習報告",
+			"path": "/learning/#reflection",
+			"fields": {
+				"words": {
+					"kind": "list",
+					"label": "想說的話",
+					"item": "一句話",
+					"fields": {
+						"quote": {
+							"kind": "text",
+							"label": "內容"
+						},
+						"source": {
+							"kind": "line",
+							"label": "什麼時候、在哪裡說的",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"words": [
+					{
+						"quote": "我喜歡探索新事物，這是我親手打造的第一個網站！",
+						"source": "2026.10.11 · 第一個網站的自我介紹"
+					},
+					{
+						"quote": "長大以後，成為厲害的工程師，改變世界。",
+						"source": "同一個網站的「我的夢想」"
+					}
+				]
+			}
+		},
+		{
+			"id": "report.challenges",
+			"title": "用 AI 寫程式的困境",
+			"group": "學習報告",
+			"path": "/learning/#reflection",
+			"fields": {
+				"challenges": {
+					"kind": "list",
+					"label": "困境",
+					"item": "困境",
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "標題"
+						},
+						"example": {
+							"kind": "line",
+							"label": "例子",
+							"hint": "例如：等天光 · 2026.10.25",
+							"optional": true
+						},
+						"problem": {
+							"kind": "text",
+							"label": "遇到的困境"
+						},
+						"approach": {
+							"kind": "text",
+							"label": "怎麼面對"
+						},
+						"habit": {
+							"kind": "line",
+							"label": "想養成的習慣"
+						}
+					}
+				}
+			},
+			"content": {
+				"challenges": [
+					{
+						"title": "做得出來，不代表看得懂",
+						"problem": "AI 一次就能寫出幾百行程式，遊戲也真的能玩。可是問起其中一段在做什麼，常常說不出來。",
+						"approach": "加完一個功能後，挑一小段請 AI 用簡單的話解釋，再用自己的話說一遍給老師聽。",
+						"habit": "先弄懂，再往下做。",
+						"example": ""
+					},
+					{
+						"title": "壞掉的時候，只會說「幫我修好」",
+						"example": "等天光 · 2026.10.25",
+						"problem": "加上光暈特效後，畫面突然全黑。最快的方法是叫 AI 修好，但這樣下次遇到，還是不知道為什麼。",
+						"approach": "先問 AI「為什麼會變黑」。原因是有個數值算出來「不是數字」（NaN），一路影響到整個畫面。弄懂原因之後再修。",
+						"habit": "先問為什麼，再請它修。"
+					},
+					{
+						"title": "說不清楚，AI 就用猜的",
+						"example": "史萊姆捏捏工坊 · 2026.11.08",
+						"problem": "只說「手機不好玩」，AI 不知道要改哪裡，改出來的也不一定是想要的。",
+						"approach": "實際用手機玩，把問題拆成具體的描述：視角會亂轉、有些地方會撞到看不見的牆、直播時容易按錯，再一項一項修。",
+						"habit": "把問題描述到別人能重現。"
+					}
+				]
+			}
+		}
+	]
+}

@@ -2,7 +2,8 @@ import type { Answers, Reflect } from "@/content/reflect";
 
 /**
  * 一張學習單填好的內容。三個地方用同一種格式：
- * 瀏覽器（localStorage）、後台的「學習單」（cms/plugins/worksheet）、後台給前台讀的 /api/student.json。
+ * 後台的「學習單」（cms/plugins/worksheet）、後台給前台讀的 /api/student.json、
+ * 以前直接在網頁上寫、留在瀏覽器裡的（localStorage，現在只讀不寫）。
  */
 export type Saved = {
   name?: string;
@@ -22,7 +23,7 @@ export const LETTERS = "ABCDEFGH";
 /** 後台認學習單用的代號：zombie、slime、c.1…（題目換版時，storageKey 的 v 會變，代號不變） */
 export const sheetId = (sheet: Pick<Reflect, "storageKey">) => sheet.storageKey.replace(/^reflect\.|\.v\d+$/g, "");
 
-/** 內容裡寫好的答案，換成和瀏覽器裡存的一樣的格式 */
+/** 內容裡寫好的答案，換成和後台一樣的格式 */
 export function fromAnswers(sheet: Reflect, ans: Answers): Saved {
   const m: NonNullable<Saved["m"]> = {};
   for (const it of sheet.parts.flatMap((p) => p.items ?? [])) {

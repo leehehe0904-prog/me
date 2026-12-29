@@ -13,10 +13,10 @@ import zombieCorridor from "@/assets/shots/zombie-3.webp";
  *
  * 寫題目的原則（小五）：
  * - 一題只問一件事，問「看到什麼、做了什麼、會怎麼說」，不考名詞解釋。
- * - 寫字的題目附「提示」和「句子開頭」：卡住時點一下開頭，就能接著寫下去。
+ * - 寫字的題目附「提示」和「句子開頭」：在後台寫的時候，卡住了點一下開頭，就能接著寫下去。
  * - 穿插不用寫字的題目（排順序、連連看、選一選），一堂課寫得完。
  *
- * 填的內容只存在那台電腦的瀏覽器裡（localStorage），不會上傳。
+ * 前台只能看；要寫到後台的「學習單」，發佈後答案會出現在前台（見 cms/README.md）。
  * 改題目時，id 不要改：已經填好的內容是用 id 對回題目的。
  */
 
@@ -78,7 +78,7 @@ export type Part = {
 };
 
 /**
- * 學生填好的答案。寫了這一份，頁面就直接顯示這些答案（不能再改），不會用到瀏覽器裡存的內容。
+ * 學生填好的答案。寫了這一份，頁面就直接顯示這些答案；學生在後台發佈過的話，以後台的為準。
  * 文字照學生寫的放上來，只補標點、改錯字，不改寫。
  */
 export type Answers = {
@@ -116,7 +116,7 @@ function gameSheet(s: { slug: string; title: string; lesson: string; topics: str
     title: s.title,
     lesson: s.lesson,
     topics: s.topics,
-    intro: "回想這款遊戲是怎麼做出來的。每一題寫兩三句就好，卡住的時候點一下「句子開頭」，再接著寫下去。",
+    intro: "回想這款遊戲是怎麼做出來的。每一題寫兩三句就好。",
     storageKey: `reflect.${s.slug}.v1`,
     levels: LEVELS,
     parts: [
@@ -234,7 +234,7 @@ const reflections: Reflect[] = [
     lesson: "第一款 3D 遊戲：恐怖的氣氛、找出問題的原因、殭屍怎麼找路、狀態機、Spec Card",
     topics: ["恐怖的氣氛", "畫面全黑的原因", "殭屍怎麼繞過牆壁", "殭屍的狀態", "設計一種新殭屍"],
     intro:
-      "回想我們怎麼和 AI 一起做〈等天光〉，再看一支影片，弄懂殭屍是怎麼找到你的。有數格子、排順序、連連看，也有要寫字的題目。寫字的題目不用寫很長，卡住的時候點一下「句子開頭」，再接著寫下去。",
+      "回想我們怎麼和 AI 一起做〈等天光〉，再看一支影片，弄懂殭屍是怎麼找到你的。有數格子、排順序、連連看，也有要寫字的題目。寫字的題目不用寫很長。",
     storageKey: "reflect.zombie.v1",
     levels: LEVELS,
     parts: [
@@ -481,7 +481,7 @@ const reflections: Reflect[] = [
     lesson: "和 AI 協作開發：流程、GitHub 分支、後照鏡的祕密、Spec Card、browser agent",
     topics: ["和 AI 協作的流程", "GitHub 的 commit 與分支", "後照鏡為什麼照不出東西", "用 Spec Card 說清楚需求", "讓 browser agent 幫忙測試"],
     intro:
-      "回想我們怎麼和 AI 一起做〈史萊姆捏捏工坊〉。有排順序、連連看，也有要寫字的題目。寫字的題目不用寫很長，卡住的時候點一下「句子開頭」，再接著寫下去。",
+      "回想我們怎麼和 AI 一起做〈史萊姆捏捏工坊〉。有排順序、連連看，也有要寫字的題目。寫字的題目不用寫很長。",
     storageKey: "reflect.slime.v2",
     levels: ["還不太會", "差不多", "我會了"],
     parts: [
