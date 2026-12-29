@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArenaEmbed from "@/components/ArenaEmbed";
 import StarCatcher from "@/components/StarCatcher";
+import WhenFilled from "@/components/WhenFilled";
 import { getReflect } from "@/content/reflect";
 import { getWorks } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
+import { sheetId } from "@/lib/sheet";
 import styles from "./work.module.css";
 
 export default function WorkView({ slug, lang }: { slug: string; lang: Lang }) {
@@ -259,7 +261,7 @@ export default function WorkView({ slug, lang }: { slug: string; lang: Lang }) {
         <section className={`container ${styles.block}`}>
           <h3 className={styles.blockLabel}>{t("學習單", "Worksheet")}</h3>
           <Link href={localize(lang, `/works/${work.slug}/reflect/`)} className={styles.reflect} data-reveal>
-            <span className={styles.reflectKicker}>{sheet.answers ? t("已經填好", "Filled in") : t("還沒填", "Not filled in yet")}</span>
+            <span className={styles.reflectKicker}><WhenFilled id={sheetId(sheet)} initial={!!sheet.answers} yes={t("已經填好", "Filled in")} no={t("還沒填", "Not filled in yet")} /></span>
             <span className={styles.reflectTitle}>
               {sheet.title} <span aria-hidden="true">→</span>
             </span>
@@ -269,9 +271,12 @@ export default function WorkView({ slug, lang }: { slug: string; lang: Lang }) {
               ))}
             </span>
             <span className={styles.reflectNote}>
-              {sheet.answers
-                ? t("軒赫上課時填好的答案，直接在網頁上看，也能列印或存成 PDF。", "Hsuan-He's own answers from class. Read them here, print them, or save as PDF.")
-                : t("直接在網頁上填，會自動存在這台電腦；寫完可以列印或存成 PDF。", "Fill it in on the page. It saves in this browser, and you can print it or save as PDF.")}
+              <WhenFilled
+                id={sheetId(sheet)}
+                initial={!!sheet.answers}
+                yes={t("軒赫自己填好的答案，直接在網頁上看，也能列印或存成 PDF。", "Hsuan-He's own answers. Read them here, print them, or save as PDF.")}
+                no={t("直接在網頁上填，會自動存在這台電腦；寫完可以列印或存成 PDF。", "Fill it in on the page. It saves in this browser, and you can print it or save as PDF.")}
+              />
             </span>
           </Link>
         </section>

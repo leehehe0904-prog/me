@@ -19,8 +19,8 @@
 	}
 	encode zstd gzip
 
-	# 後台：管理畫面與 API、後台自己的 js／css、給前台讀的文章清單。快取標頭由 Node 決定
-	@cms path /_emdash /_emdash/* /_astro/* /api/articles.json
+	# 後台：管理畫面與 API、後台自己的 js／css、給前台讀的文章與學習單。快取標頭由 Node 決定
+	@cms path /_emdash /_emdash/* /_astro/* /api/articles.json /api/student.json /api/worksheet
 	handle @cms {
 		header X-Frame-Options "SAMEORIGIN"
 		# 後台預設繁體中文；自己在後台選過語言的人（emdash-locale）照他選的

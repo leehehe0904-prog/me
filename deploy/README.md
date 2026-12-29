@@ -4,7 +4,7 @@
 
 | 路徑 | 由誰回應 |
 | --- | --- |
-| `/_emdash/`、`/_astro/`、`/api/articles.json` | Node（`cms/`，EmDash） |
+| `/_emdash/`、`/_astro/`、`/api/articles.json`、`/api/student.json`、`/api/worksheet` | Node（`cms/`，EmDash） |
 | 其他 | Caddy 直接回 `next build` 產生的靜態檔 |
 
 ## 更新網站
@@ -20,7 +20,7 @@
 - `uploads/`：文章裡的圖片
 - `sessions/`：登入狀態
 
-第一次啟動時會照 `cms/seed/seed.json` 建立文章欄位。
+第一次啟動時會照 `cms/seed/seed.json` 建立文章欄位。之後 seed 裡新增的內容類型，啟動時會自動補上，已經有的內容不動。
 
 ## 環境變數
 

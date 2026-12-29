@@ -44,6 +44,75 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "worksheets",
+			"label": "學習單",
+			"labelSingular": "學習單",
+			"urlPattern": "/api/worksheet?slug={slug}",
+			"supports": ["drafts", "revisions"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "標題（只有後台看得到）",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "answers",
+					"label": "作答",
+					"type": "json",
+					"required": true,
+					"widget": "worksheet:answers"
+				}
+			]
+		},
+		{
+			"slug": "about",
+			"label": "自我介紹",
+			"labelSingular": "自我介紹",
+			"urlPattern": "/?from={slug}#about",
+			"supports": ["drafts", "revisions"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "標題（只有後台看得到）",
+					"type": "string",
+					"required": true,
+					"defaultValue": "自我介紹"
+				},
+				{
+					"slug": "intro",
+					"label": "關於我（換行就是新的一段）",
+					"type": "text",
+					"required": true,
+					"defaultValue": "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。\n\n我在程式課學習怎麼製作網站。一開始，我把想法寫成 Spec Card 交給 AI，讓它做出遊戲的大部分內容；現在我開始學 C 語言，已經用它做出一個小計算機。\n\n我覺得 AI 很方便，對學習也很有幫助，像是了解電腦該怎麼組裝。不過，自己做得到的事，我還是會自己做。\n\n另外，我也在上心理學課，學習怎麼理解別人的想法。看懂一個人的表情和心情，就更能明白對方在想什麼。"
+				},
+				{
+					"slug": "age",
+					"label": "年齡",
+					"type": "string",
+					"defaultValue": "11 歲"
+				},
+				{
+					"slug": "identity",
+					"label": "身分",
+					"type": "string",
+					"defaultValue": "自學生"
+				},
+				{
+					"slug": "sport",
+					"label": "運動",
+					"type": "string",
+					"defaultValue": "合籃"
+				},
+				{
+					"slug": "learning",
+					"label": "正在學",
+					"type": "string",
+					"defaultValue": "網站與遊戲製作、C 語言、心理學"
+				}
+			]
 		}
 	]
 }

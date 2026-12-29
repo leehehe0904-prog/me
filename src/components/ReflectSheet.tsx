@@ -2,29 +2,18 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Answers, CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
+import type { CardItem, Item, MatchItem, OrderItem, Reflect, TextItem, Video } from "@/content/reflect";
 import { translator } from "@/lib/i18n";
+import { fromAnswers, LETTERS, sheetId, type Saved } from "@/lib/sheet";
+import { useStudent } from "@/lib/student";
 import { useLang } from "@/lib/useLang";
 import styles from "./ReflectSheet.module.css";
 
 /**
  * 心得單的作答區：直接在網頁上作答，每改一個地方就存進這台電腦的瀏覽器（localStorage），
  * 下次打開還在；列印時，作答欄與下拉選單會換成印得出來的文字。
- * 內容裡寫了學生填好的答案（answers）時，只顯示那一份答案，不能作答。
+ * 學生在後台發佈過這一張，或內容裡寫了填好的答案（answers）時，只顯示那一份答案，不能作答。
  */
-
-type Saved = {
-  name?: string;
-  date?: string;
-  /** 寫字的答案：題目 id（小卡是「題目 id.欄位 id」） */
-  a?: Record<string, string>;
-  /** 排順序、連連看、選一選：題目 id → 第幾列 → 選了什麼（-1＝沒選） */
-  m?: Record<string, Record<string, number>>;
-  /** 自我檢核：第幾句 → 選了第幾個程度 */
-  c?: Record<string, number>;
-  /** 最後儲存的時間 */
-  at?: number;
-};
 
 // 用 localStorage 當資料來源；無痕模式之類存不進去時，至少這次開著的時候還留在記憶體
 const memory = new Map<string, string>();
@@ -61,21 +50,6 @@ function subscribe(cb: () => void) {
 const count = (s: string) => s.replace(/\s/g, "").length;
 const pad = (n: number) => String(n).padStart(2, "0");
 const has = (v: number | undefined) => v != null && v >= 0;
-const LETTERS = "ABCDEFGH";
-
-/** 內容裡寫好的答案，換成和瀏覽器裡存的一樣的格式 */
-function fromAnswers(sheet: Reflect, ans: Answers): Saved {
-  const m: NonNullable<Saved["m"]> = {};
-  for (const it of sheet.parts.flatMap((p) => p.items ?? [])) {
-    const got = ans.picks[it.id];
-    if (!got || it.kind === "text" || it.kind === "card") continue;
-    const at = (v: number | string) =>
-      it.kind === "order" ? Number(v) : it.kind === "match" ? LETTERS.indexOf(String(v)) : it.options.indexOf(String(v));
-    m[it.id] = Object.fromEntries(got.map((v, i) => [i, at(v)]));
-  }
-  const c = Object.fromEntries(ans.checks.map((l, i) => [i, sheet.levels.indexOf(l)]));
-  return { name: ans.name, date: ans.date, a: ans.text, m, c };
-}
 
 /** 一題有沒有作答：寫字的有字、小卡有一格有字、選的每一列都選了 */
 function isAnswered(it: Item, d: Saved) {
@@ -103,8 +77,9 @@ export default function ReflectSheet({ sheet, defaultName }: { sheet: Reflect; d
       return {};
     }
   }, [raw]);
-  // 已經填好的心得單：只顯示內容裡的答案
-  const done = useMemo(() => (sheet.answers ? fromAnswers(sheet, sheet.answers) : null), [sheet]);
+  // 已經填好的心得單只顯示答案：後台發佈的優先，再來是寫在內容裡的
+  const published = useStudent()?.worksheets[sheetId(sheet)];
+  const done = useMemo(() => published ?? (sheet.answers ? fromAnswers(sheet, sheet.answers) : null), [published, sheet]);
   const data = done ?? stored;
 
   const save = (patch: Partial<Saved>) => saveSheet(key, { ...data, ...patch });
