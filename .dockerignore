@@ -1,0 +1,15 @@
+.git
+.github
+.next
+out
+**/node_modules
+**/dist
+**/.astro
+**/.wrangler
+**/.env
+**/.env.*
+**/.DS_Store
+**/data.db*
+**/uploads
+*.tsbuildinfo
+next-env.d.ts

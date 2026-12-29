@@ -11,9 +11,12 @@
 
 ## 兩個部分
 
-- **前台**（這個資料夾）：Next.js 靜態網站，部署在 GitHub Pages。英文版在 `/en/` 底下。
-- **後台**（`cms/`）：EmDash 文章系統，部署在 Cloudflare，用 Google 帳號登入。
-  心理學老師在這裡寫文章，按發布後約一分鐘內就會出現在前台，不用重新部署。設定步驟見 [cms/README.md](cms/README.md)。
+- **前台**（這個資料夾）：Next.js 靜態網站。英文版在 `/en/` 底下。
+- **後台**（`cms/`）：EmDash 文章系統，用 Google 帳號登入。
+  心理學老師在這裡寫文章，按發布後約一分鐘內就會出現在前台，不用重新部署。用法見 [cms/README.md](cms/README.md)。
+
+正式網站是 <https://leehehe.mingchen.dev>，前台和後台在同一個網址，部署方式見 [deploy/README.md](deploy/README.md)。
+GitHub Pages 也會同步更新一份前台。
 
 ## 開發
 

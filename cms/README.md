@@ -5,7 +5,10 @@
 - 管理畫面：`/_emdash/admin`
 - 給前台讀的公開清單：`/api/articles.json`（只有已發布的文章，草稿不會出現）
 
-## 第一次部署
+正式網站的後台是 <https://leehehe.mingchen.dev/_emdash/admin>，跑在自己的主機上（設定檔 `astro.config.node.mjs`），
+部署方式見 [../deploy/README.md](../deploy/README.md)。下面是改放 Cloudflare 時的步驟。
+
+## 部署到 Cloudflare
 
 需要 Node.js 22.23.4 以上和一個 Cloudflare 帳號。以下指令都在 `cms/` 資料夾執行。
 
