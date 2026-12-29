@@ -60,5 +60,7 @@ echo "ok 後台的即時檢視連到前台文章頁"
 [ "$(types)" = about,articles,worksheets ] || fail "舊資料庫重新啟動後沒有補上學習單"
 expect /api/student.json 200
 echo "ok 舊資料庫自動補上學習單"
-docker logs $NAME 2>&1 | grep -q '已經有 1 個帳號' || fail "重新啟動後帳號不見了"
+# 直接查資料庫：上面換過一次資料庫檔案，帳號要原封不動
+USERS=$(docker exec $NAME node -e 'const {DatabaseSync}=require("node:sqlite");console.log(new DatabaseSync("/data/data.db",{readOnly:true}).prepare("SELECT email, role FROM users").all().map(u=>u.email+":"+u.role).join())' 2>/dev/null)
+[ "$USERS" = ci@example.com:50 ] || fail "重新啟動後帳號不對：$USERS"
 echo "ok 重新啟動後資料還在"
