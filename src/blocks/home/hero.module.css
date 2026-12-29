@@ -1,5 +1,5 @@
 .hero {
-  padding: clamp(40px, 7vw, 96px) 0 clamp(16px, 3vw, 40px);
+  padding: clamp(28px, 4.5vw, 64px) 0 clamp(12px, 2vw, 28px);
 }
 .heroGrid {
   display: grid;
@@ -105,7 +105,6 @@
 }
 .shot {
   position: absolute;
-  margin: 0;
   padding: 8px 8px 0;
   background: var(--paper-3);
   border-radius: 3px;
@@ -113,6 +112,13 @@
     0 1px 2px rgba(26, 24, 20, 0.12),
     0 18px 40px -18px rgba(26, 24, 20, 0.45);
   animation: settle 1s var(--ease) both;
+  transition: translate 0.25s var(--ease);
+}
+.shot:hover {
+  translate: 0 -6px;
+}
+.shot:hover .caption {
+  color: var(--cinnabar);
 }
 .shot img {
   width: 100%;
@@ -121,17 +127,16 @@
   object-fit: cover;
   border-radius: 2px;
 }
-.shot figcaption {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
+.caption {
+  display: block;
   padding: 8px 2px 9px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink-2);
+  transition: color 0.2s;
 }
-.shotA figcaption {
-  justify-content: flex-end;
+.shotA .caption {
+  text-align: right;
 }
 .shotA {
   width: 84%;
@@ -174,6 +179,7 @@
   left: 6%;
   top: 30%;
   z-index: 4;
+  pointer-events: none;
   transform: rotate(-10deg);
   filter: drop-shadow(0 6px 10px rgba(165, 45, 23, 0.25));
   animation: stamp 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;

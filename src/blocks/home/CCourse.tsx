@@ -13,20 +13,16 @@ export default function CCourse({ content, lang, tutor, lessons }: Props) {
   const t = translator(lang);
   const { body } = useBlock("home.c", content);
   return (
-    <div className={styles.cCourse} data-reveal>
-      <div>
-        <p>{body}</p>
-        <a href={tutor} target="_blank" rel="noopener noreferrer" className={section.textLink}>
-          {t("打開教學系統", "Open the tutor")} <span aria-hidden="true">↗</span>
-        </a>
-        <p className={styles.small}>{t("需要用 Google 帳號登入", "Needs a Google account to sign in")}</p>
-      </div>
+    <div className={styles.cCourse}>
+      <p>{body}</p>
+      <a href={tutor} target="_blank" rel="noopener noreferrer" className={section.textLink}>
+        {t("打開教學系統", "Open the tutor")} <span aria-hidden="true">↗</span>
+      </a>
+      <p className={styles.small}>{t("需要用 Google 帳號登入", "Needs a Google account to sign in")}</p>
       <ul className={styles.lessons}>
         {lessons.map((n) => (
           <li key={n}>
-            <Link href={localize(lang, `/learning/c/${n}/`)}>
-              {t(`課程 ${n} 學習單`, `Lesson ${n} worksheet`)} <span aria-hidden="true">→</span>
-            </Link>
+            <Link href={localize(lang, `/learning/c/${n}/`)}>{t(`課程 ${n} 學習單`, `Lesson ${n} worksheet`)}</Link>
           </li>
         ))}
       </ul>

@@ -1,16 +1,21 @@
 .head {
-  margin-bottom: clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 .title {
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(34px, 5vw, 60px);
-  line-height: 1.22;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.25;
   letter-spacing: 0.02em;
   text-wrap: balance;
 }
 .lead {
-  margin-top: 16px;
+  margin-top: 8px;
   max-width: 36em;
   font-size: 17px;
   color: var(--ink-2);

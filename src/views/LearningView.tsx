@@ -13,31 +13,24 @@ import Tools from "@/blocks/report/Tools";
 import Weeks, { WeekCount } from "@/blocks/report/Weeks";
 import Words from "@/blocks/report/Words";
 import { BlockText } from "@/blocks/useBlock";
-import { delay, pad, workBlockId } from "@/blocks/util";
-import ReportToc from "@/components/ReportToc";
+import { workBlockId } from "@/blocks/util";
+import page from "@/components/page.module.css";
+import PageToc from "@/components/PageToc";
 import { getReport, type Status } from "@/content/report";
 import { getWorks } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
 
-function PartHead({
-  lang,
-  id,
-  title,
-  lead,
-}: {
-  lang: Lang;
-  id: string;
-  title: ReactNode; lead?: ReactNode;
-}) {
+/** 一章的開頭：標題就是目錄上的那幾個字，下面一句話說這一章的重點 */
+function PartHead({ lang, id, title, lead }: { lang: Lang; id: string; title: ReactNode; lead: ReactNode }) {
   const part = getReport(lang).parts.find((p) => p.id === id)!;
   return (
-    <header className={styles.partHead} data-reveal>
-      <p className={styles.partLabel}>
+    <header>
+      <h2 className={page.partTitle}>
         <span className={styles.partNo}>{part.no}</span>
         {part.label}
-      </p>
-      <h2 className={styles.partTitle}>{title}</h2>
-      {lead ? <p className={styles.partLead}>{lead}</p> : null}
+      </h2>
+      <p className={styles.partLine}>{title}</p>
+      <p className={styles.partLead}>{lead}</p>
     </header>
   );
 }
@@ -73,15 +66,15 @@ export default function LearningView({ lang }: { lang: Lang }) {
   const online = works.filter((w) => w.play?.external).length;
 
   return (
-    <article className={styles.page}>
+    <article className={page.page}>
       <ReportHead content={cover.content(lang)} mode={report.mode} lang={lang} />
 
-      <div className={`container ${styles.layout}`}>
-        <ReportToc parts={parts} />
+      <div className={`container split ${styles.layout}`}>
+        <PageToc parts={parts} />
 
         <div className={styles.body}>
           {/* ───────── 壹、學習目標 ───────── */}
-          <section id="goals" className={styles.part}>
+          <section id="goals" className={page.part}>
             <PartHead
               lang={lang}
               id="goals"
@@ -89,16 +82,15 @@ export default function LearningView({ lang }: { lang: Lang }) {
               lead={t("目標有兩種：一種是軒赫自己寫下的夢想，一種是這一階段課程想培養的能力。", "There are two kinds of goals: the dreams Hsuan-He wrote down himself, and the skills this stage of the course aims to build.")}
             />
 
-            <h3 className={styles.subhead}>{t("自己訂的目標", "Goals I set myself")}</h3>
+            <h3 className={page.subhead}>{t("自己訂的目標", "Goals I set myself")}</h3>
             <OwnGoals content={ownGoals.content(lang)} statusLabel={statusLabel} />
             <p className={styles.source}>{t("原文出自他的第一個網站（2026.10.11）。", "From his first website (2026.10.11).")}</p>
 
-            <h3 className={styles.subhead}>{t("這一階段的課程目標", "Course goals for this stage")}</h3>
-            <ol className={styles.goalList}>
-              {courseGoals.map((g, i) => (
-                <li key={g.goal} data-reveal style={delay(i * 0.05)}>
-                  <span className={styles.goalNo}>{pad(i + 1)}</span>
-                  <div className={styles.goalText}>
+            <h3 className={page.subhead}>{t("這一階段的課程目標", "Course goals for this stage")}</h3>
+            <ul className={styles.goalList}>
+              {courseGoals.map((g) => (
+                <li key={g.goal}>
+                  <div>
                     <p className={styles.goal}>{g.goal}</p>
                     <p className={styles.evidence}>
                       {t("對應：", "See: ")}
@@ -108,11 +100,11 @@ export default function LearningView({ lang }: { lang: Lang }) {
                   <Pill lang={lang} status={g.status} />
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
 
           {/* ───────── 貳、課程與教學 ───────── */}
-          <section id="course" className={styles.part}>
+          <section id="course" className={page.part}>
             <PartHead
               lang={lang}
               id="course"
@@ -123,10 +115,10 @@ export default function LearningView({ lang }: { lang: Lang }) {
               )}
             />
 
-            <h3 className={styles.subhead}>{t("分工", "Who does what")}</h3>
+            <h3 className={page.subhead}>{t("分工", "Who does what")}</h3>
             <ul className={styles.roles}>
-              {roles.map((r, i) => (
-                <li key={r.who} data-reveal style={delay(i * 0.05)}>
+              {roles.map((r) => (
+                <li key={r.who}>
                   <p className={styles.roleWho}>{r.who}</p>
                   <ul>
                     {r.items.map((it) => (
@@ -137,27 +129,26 @@ export default function LearningView({ lang }: { lang: Lang }) {
               ))}
             </ul>
 
-            <h3 className={styles.subhead}>{t("學習方式", "How I learn")}</h3>
+            <h3 className={page.subhead}>{t("學習方式", "How I learn")}</h3>
             <ul className={styles.methods}>
-              {methods.map((m, i) => (
-                <li key={m.title} data-reveal style={delay(i * 0.05)}>
-                  <span className={styles.methodNo}>{pad(i + 1)}</span>
+              {methods.map((m) => (
+                <li key={m.title}>
                   <h4>{m.title}</h4>
                   <p>{m.body}</p>
                 </li>
               ))}
             </ul>
 
-            <h3 className={styles.subhead}>{t("課程進度", "Week by week")}</h3>
+            <h3 className={page.subhead}>{t("課程進度", "Week by week")}</h3>
             <Weeks content={weeks.content(lang)} lang={lang} />
 
-            <h3 className={styles.subhead}>{t("作品裡出現的各科概念", "School subjects inside the games")}</h3>
+            <h3 className={page.subhead}>{t("作品裡出現的各科概念", "School subjects inside the games")}</h3>
             <p className={styles.note}>
               {t("做遊戲會碰到很多科目的概念。這些多半是 AI 寫進程式裡的：出現在作品裡，不代表已經學會，這也是下一階段要一個一個弄懂的地方。", "Making games touches many school subjects. Most of these ideas were written into the code by AI, so appearing in a game doesn't mean they have been learned. Understanding them one by one is the next step.")}
             </p>
             <ul className={styles.domains}>
-              {domains.map((d, i) => (
-                <li key={d.name} data-reveal style={delay((i % 3) * 0.05)}>
+              {domains.map((d) => (
+                <li key={d.name}>
                   <p className={styles.domainHead}>
                     <span className={styles.domainMark} aria-hidden="true">
                       {d.mark}
@@ -176,12 +167,12 @@ export default function LearningView({ lang }: { lang: Lang }) {
               ))}
             </ul>
 
-            <h3 className={styles.subhead}>{t("用到的工具與資源", "Tools and resources")}</h3>
+            <h3 className={page.subhead}>{t("用到的工具與資源", "Tools and resources")}</h3>
             <Tools content={tools.content(lang)} />
           </section>
 
           {/* ───────── 參、學習成果 ───────── */}
-          <section id="results" className={styles.part}>
+          <section id="results" className={page.part}>
             <PartHead
               lang={lang}
               id="results"
@@ -189,7 +180,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
               lead={t("成果是可以實際打開來玩的作品，日期來自 Git 紀錄。不過作品能玩，不等於每一行程式都懂，所以這裡也寫下目前的程度。", "The results are games you can open and play, with dates from Git. A working game doesn't mean understanding every line, so my current level is written here too.")}
             />
 
-            <dl className={styles.figures} data-reveal>
+            <dl className={styles.figures}>
               <div>
                 <dt>{t("作品", "Work")}</dt>
                 <dd>
@@ -219,7 +210,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
               </div>
             </dl>
 
-            <h3 className={styles.subhead}>{t("成果紀錄", "Record of work")}</h3>
+            <h3 className={page.subhead}>{t("成果紀錄", "Record of work")}</h3>
             <ol className={styles.records}>
               {ordered.map((w) => (
                 <li key={w.slug}>
@@ -249,25 +240,24 @@ export default function LearningView({ lang }: { lang: Lang }) {
               ))}
             </ol>
 
-            <h3 className={styles.subhead}>{t("評量方式", "How we check learning")}</h3>
-            <ul className={styles.methods} data-variant="plain">
-              {assessments.map((a, i) => (
-                <li key={a.title} data-reveal style={delay(i * 0.05)}>
-                  <span className={styles.methodNo}>{pad(i + 1)}</span>
+            <h3 className={page.subhead}>{t("評量方式", "How we check learning")}</h3>
+            <ul className={styles.methods}>
+              {assessments.map((a) => (
+                <li key={a.title}>
                   <h4>{a.title}</h4>
                   <p>{a.body}</p>
                 </li>
               ))}
             </ul>
 
-            <h3 className={styles.subhead}>{t("目前的程度", "Current level")}</h3>
+            <h3 className={page.subhead}>{t("目前的程度", "Current level")}</h3>
             <Level content={level.content(lang)} lang={lang} />
 
             <Honors content={honors.content(lang)} lang={lang} />
           </section>
 
           {/* ───────── 肆、心得與挑戰 ───────── */}
-          <section id="reflection" className={styles.part}>
+          <section id="reflection" className={page.part}>
             <PartHead
               lang={lang}
               id="reflection"
@@ -275,15 +265,15 @@ export default function LearningView({ lang }: { lang: Lang }) {
               lead={t("用 AI 寫程式，很快就能做出能玩的遊戲；難的是停下來，弄懂它為什麼會動。這是很多用 AI 學程式的學生都會遇到的困境，下面是這一階段遇到的情況，和試著面對的方式。", "With AI you can make a playable game quickly. The hard part is stopping to understand why it runs. Many students who learn to code with AI face this. Here is what happened at this stage, and how we tried to deal with it.")}
             />
 
-            <h3 className={styles.subhead}>{t("軒赫說", "In Hsuan-He's words")}</h3>
+            <h3 className={page.subhead}>{t("軒赫說", "In Hsuan-He's words")}</h3>
             <Words content={words.content(lang)} />
 
-            <h3 className={styles.subhead}>{t("用 AI 寫程式的困境", "Challenges of coding with AI")}</h3>
+            <h3 className={page.subhead}>{t("用 AI 寫程式的困境", "Challenges of coding with AI")}</h3>
             <Challenges content={challenges.content(lang)} lang={lang} />
 
             {observers.length > 0 ? (
               <>
-                <h3 className={styles.subhead}>{t("老師與家長的觀察", "Notes from teachers and parents")}</h3>
+                <h3 className={page.subhead}>{t("老師與家長的觀察", "Notes from teachers and parents")}</h3>
                 <div className={styles.observers}>
                   {observers.map((o) => (
                     <figure key={o.role + o.body} className={styles.observer}>
@@ -302,7 +292,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
           </section>
 
           {/* ───────── 伍、未來展望 ───────── */}
-          <section id="next" className={styles.part}>
+          <section id="next" className={page.part}>
             <PartHead
               lang={lang}
               id="next"
@@ -310,7 +300,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
               lead={t("前四週先把遊戲做出來；接下來要把它拆開，弄懂每個畫面、每個動作背後的原理。", "First we made the games. Now we take them apart to learn what is behind every picture and every move.")}
             />
 
-            <div className={styles.course} data-reveal>
+            <div className={styles.course}>
               <div className={styles.courseHead}>
                 <p className={styles.courseKicker}>{t("下一階段課程", "Next course")}</p>
                 <h3>{nextCourse.title}</h3>
@@ -330,10 +320,10 @@ export default function LearningView({ lang }: { lang: Lang }) {
               </ol>
             </div>
 
-            <h3 className={styles.subhead}>{t("接下來的目標", "Next goals")}</h3>
+            <h3 className={page.subhead}>{t("接下來的目標", "Next goals")}</h3>
             <NextGoals content={future.content(lang)} statusLabel={statusLabel} />
 
-            <p className={styles.closing} data-reveal>
+            <p className={styles.closing}>
               {t("這份報告會跟著新作品一起更新。", "This report will be updated along with new work.")}
               <Link href={localize(lang, "/#works")}>{t("回去看作品 →", "Back to the games →")}</Link>
             </p>

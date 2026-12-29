@@ -27,9 +27,8 @@ function workContent(w: Work): WorkContent {
 export const workShots = (w: Work) => Object.fromEntries(w.gallery.map((g) => [assetName(g.src.src), g]));
 
 /** 首頁列表和詳細頁開頭要用、但不能在後台改的資料（只挑需要的，不要把整份作品送到瀏覽器） */
-export const workCard = ({ slug, index, title, subtitle, year, play, cover, making }: Work) => ({
+export const workCard = ({ slug, title, subtitle, year, play, cover, making }: Work) => ({
   slug,
-  index,
   title,
   subtitle,
   year,

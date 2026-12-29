@@ -10,7 +10,7 @@ export const making = defineBlock<Making>({
   path: "/#intro",
   fields: {
     title: { kind: "line", label: "標題" },
-    lead: { kind: "text", label: "說明", hint: "顯示在動畫上面" },
+    lead: { kind: "text", label: "說明", hint: "顯示在動畫旁邊" },
   },
   content: (lang) => {
     const t = translator(lang);

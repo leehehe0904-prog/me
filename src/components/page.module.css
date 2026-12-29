@@ -1,0 +1,99 @@
+/* 內頁共用：返回、標題、大段、小標。作品頁、學習報告、學習單、文章都用同一套大小 */
+.page {
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+.head {
+  padding-top: clamp(12px, 2vw, 28px);
+}
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+.back:hover {
+  color: var(--cinnabar);
+}
+
+/* 左邊是名稱和介紹，右邊是基本資料 */
+.headGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 28px var(--rail-gap);
+  align-items: end;
+  margin-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.summary {
+  margin-top: 16px;
+  max-width: 34em;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+.meta > div {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.meta dt {
+  color: var(--ink-3);
+}
+
+/* 目錄右邊的一大段 */
+.part + .part {
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line-strong);
+}
+.partTitle {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+.subhead {
+  margin-top: clamp(36px, 4.5vw, 56px);
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.4;
+}
+
+@media (max-width: 1000px) {
+  /* 上面多了一條目錄，跳過來時標題才不會被蓋住 */
+  .part {
+    scroll-margin-top: 56px;
+  }
+}
+@media (max-width: 900px) {
+  .headGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .back {
+    display: none;
+  }
+  .part + .part {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    break-before: page;
+  }
+}

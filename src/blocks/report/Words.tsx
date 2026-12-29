@@ -9,7 +9,7 @@ export default function Words({ content }: { content: Content }) {
   return (
     <div className={styles.quotes}>
       {words.map((q, i) => (
-        <figure key={i} className={styles.quote} data-size={i === 0 ? "lg" : "sm"} data-reveal>
+        <figure key={i} className={styles.quote} data-size={i === 0 ? "lg" : "sm"}>
           <blockquote>
             <p>{q.quote}</p>
           </blockquote>

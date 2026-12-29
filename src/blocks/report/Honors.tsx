@@ -1,5 +1,6 @@
 "use client";
 
+import page from "@/components/page.module.css";
 import { translator, type Lang } from "@/lib/i18n";
 import { useBlock } from "../useBlock";
 import type { Honors as Content } from "./report.block";
@@ -10,7 +11,7 @@ export default function Honors({ content, lang }: { content: Content; lang: Lang
   if (!honors.length) return null;
   return (
     <>
-      <h3 className={styles.subhead}>{translator(lang)("獲獎與參賽", "Awards and competitions")}</h3>
+      <h3 className={page.subhead}>{translator(lang)("獲獎與參賽", "Awards and competitions")}</h3>
       <ul className={styles.tools}>
         {honors.map((h, i) => (
           <li key={i}>

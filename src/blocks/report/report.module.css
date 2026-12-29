@@ -1,73 +1,10 @@
-.page {
-  padding-bottom: clamp(72px, 9vw, 140px);
-}
-
 /* ───────── 封面 ───────── */
-.head {
-  padding-top: clamp(28px, 4vw, 48px);
-}
-.back {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 14px;
-  color: var(--ink-2);
-  transition: color 0.2s;
-}
-.back:hover {
-  color: var(--cinnabar);
-}
-
-.headGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: end;
-  margin-top: clamp(36px, 5vw, 64px);
-  padding-bottom: clamp(40px, 5vw, 72px);
-  border-bottom: 1px solid var(--ink);
-}
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-}
-.accent {
-  color: var(--cinnabar);
-}
-.title {
-  margin-top: 14px;
+.term {
+  margin-top: 6px;
   font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(44px, 7.2vw, 96px);
-  line-height: 1.12;
-  letter-spacing: 0.03em;
-}
-.summary {
-  margin-top: 24px;
-  max-width: 30em;
-  font-size: 18px;
-  color: var(--ink-2);
-}
-
-.metaBox {
-  padding-top: 18px;
-  border-top: 1px solid var(--ink);
-}
-.meta > div {
-  display: grid;
-  grid-template-columns: 5em 1fr;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-.meta dt {
-  color: var(--ink-3);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: var(--cinnabar);
 }
 .print {
   display: inline-flex;
@@ -94,75 +31,31 @@
   color: var(--paper-3);
 }
 
-/* ───────── 版面：左目錄、右內容 ───────── */
 .layout {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 96px);
-  padding-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line-strong);
 }
 .body {
   min-width: 0;
 }
 
-.part + .part {
-  margin-top: clamp(96px, 12vw, 168px);
-}
-
-.partHead {
-  margin-bottom: clamp(36px, 5vw, 56px);
-}
-.partLabel {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
-}
 .partNo {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid var(--cinnabar);
-  border-radius: 4px;
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 20px;
-  letter-spacing: 0;
+  margin-right: 0.4em;
   color: var(--cinnabar);
 }
-.partTitle {
-  margin-top: 20px;
+.partLine {
+  margin-top: 8px;
   font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(30px, 4vw, 52px);
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  text-wrap: balance;
+  font-weight: 700;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.6;
 }
 .partLead {
-  margin-top: 16px;
-  max-width: 36em;
-  font-size: 17px;
+  margin-top: 8px;
+  max-width: 38em;
   color: var(--ink-2);
 }
 
-.subhead {
-  margin-top: clamp(48px, 6vw, 72px);
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--ink-3);
-}
-.partHead + .subhead {
-  margin-top: 0;
-}
 .note,
 .source {
   margin-top: 14px;
@@ -175,7 +68,7 @@
   justify-self: end;
   padding: 2px 12px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -208,7 +101,7 @@
   border-left: 1px solid var(--line-strong);
 }
 .when {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .ownGoal {
@@ -225,7 +118,7 @@
   align-items: center;
   gap: 10px;
   margin-top: auto;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--pine);
 }
@@ -272,16 +165,11 @@
 
 .goalList li {
   display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 16px;
   align-items: baseline;
   padding: 20px 0;
   border-bottom: 1px solid var(--line-strong);
-}
-.goalNo {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--cinnabar);
 }
 .goal {
   font-size: 17px;
@@ -354,19 +242,7 @@
   gap: 0 clamp(24px, 4vw, 56px);
 }
 .methods li {
-  display: grid;
-  grid-template-columns: 2.6em 1fr;
-  align-content: start;
-  gap: 4px 0;
-  padding: 22px 0 24px;
-  border-bottom: 1px solid var(--line-strong);
-}
-.methodNo {
-  grid-row: span 2;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 2;
-  color: var(--cinnabar);
+  padding: 10px 0 14px;
 }
 .methods h4 {
   font-family: var(--font-serif);
@@ -378,10 +254,7 @@
   font-size: 15px;
   color: var(--ink-2);
 }
-.methods[data-variant="plain"] .methodNo {
-  color: var(--pine);
-}
-
+.methods[data-variant="plain"] 
 .weeks li {
   display: grid;
   grid-template-columns: 7.5em minmax(0, 1fr) minmax(0, 15em);
@@ -398,7 +271,7 @@
 .weekNo time {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .weekBody h4 {
@@ -425,7 +298,7 @@
   border-radius: 999px;
   background: var(--pine-soft);
   color: var(--pine);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.9;
 }
@@ -477,7 +350,7 @@
 .domainItems span {
   display: block;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .domainItems span::before {
@@ -521,7 +394,7 @@
   border-left: 1px solid var(--line-strong);
 }
 .figures dt {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .figures dd {
@@ -549,7 +422,7 @@
 }
 .recDate {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .recMain {
@@ -658,7 +531,7 @@
 }
 .quote figcaption {
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
@@ -674,16 +547,10 @@
   font-weight: 700;
   font-size: 16px;
 }
-.chMeta span {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--cinnabar);
-}
 .chMeta small {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 .chGrid {
@@ -693,7 +560,7 @@
   margin-top: 14px;
 }
 .chGrid dt {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--ink-3);
@@ -736,7 +603,7 @@
 }
 .observer figcaption {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink-3);
 }
@@ -753,7 +620,7 @@
 }
 .courseKicker {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.14em;
   color: var(--amber);
 }
@@ -794,7 +661,7 @@
 }
 .chNo {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--amber);
 }
 .chTitle {
@@ -802,7 +669,7 @@
   font-size: 16px;
 }
 .chSub {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--night-muted);
 }
 
@@ -826,14 +693,10 @@
 /* ───────── 響應式 ───────── */
 @media (max-width: 1000px) {
   .layout {
-    display: block;
     padding-top: 0;
   }
   .body {
     padding-top: clamp(40px, 6vw, 64px);
-  }
-  .part {
-    scroll-margin-top: 56px;
   }
   .course {
     grid-template-columns: 1fr;
@@ -841,10 +704,6 @@
 }
 
 @media (max-width: 900px) {
-  .headGrid {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
   .domains {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -881,10 +740,9 @@
     margin-bottom: 10px;
   }
   .goalList li {
-    grid-template-columns: 2.2em minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   .goalList .pill {
-    grid-column: 2;
     justify-self: start;
     margin-top: 6px;
   }
@@ -934,21 +792,11 @@
 
 /* ───────── 列印：直接附在紙本報告書 ───────── */
 @media print {
-  .back,
   .print {
     display: none;
   }
   .layout {
     display: block;
-  }
-  .part + .part {
-    margin-top: 48px;
-  }
-  .part {
-    break-before: page;
-  }
-  .part:first-child {
-    break-before: auto;
   }
   .weeks li,
   .challenges > li,

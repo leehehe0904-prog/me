@@ -7,7 +7,7 @@ import styles from "./skills.module.css";
 export default function Skills({ content }: { content: Content }) {
   const { items } = useBlock("home.skills", content);
   return (
-    <dl className={styles.topics} data-reveal>
+    <dl className={styles.topics}>
       {items.map((x, i) => (
         <div key={i}>
           <dt>{x.name}</dt>

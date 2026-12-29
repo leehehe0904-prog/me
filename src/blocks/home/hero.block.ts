@@ -17,8 +17,8 @@ export const hero = defineBlock<Hero>({
     const t = translator(lang);
     return {
       line: t("十一歲的自學生，", "Eleven, homeschooled,"),
-      doing: t("正在把點子做成", "and turning ideas into "),
-      accent: t("遊戲", "games"),
+      doing: t("每天自己安排", "planning each day's "),
+      accent: t("要學的事", "learning"),
     };
   },
 });

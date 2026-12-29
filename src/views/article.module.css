@@ -1,17 +1,6 @@
-.page {
-  padding-top: clamp(28px, 4vw, 48px);
-  padding-bottom: clamp(72px, 9vw, 140px);
-}
-.back {
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.back:hover {
-  color: var(--cinnabar);
-}
 .head {
   max-width: 42rem;
-  margin: clamp(36px, 5vw, 64px) auto 0;
+  margin: clamp(16px, 3vw, 36px) auto 0;
 }
 .unit {
   color: var(--pine);

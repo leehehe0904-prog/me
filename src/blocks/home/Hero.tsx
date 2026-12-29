@@ -6,7 +6,6 @@ import Seal from "@/components/Seal";
 import type { Work } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
 import { useBlock } from "../useBlock";
-import { delay } from "../util";
 import type { Hero as Content } from "./hero.block";
 import styles from "./hero.module.css";
 
@@ -21,29 +20,27 @@ export default function Hero({ content, lang, name, photos }: Props) {
     <section className={styles.hero} data-lang={lang}>
       <div className={`container ${styles.heroGrid}`}>
         <div>
-          <h1 className={styles.heroName} data-reveal>
-            {name}
-          </h1>
-          <p className={styles.heroLine} data-reveal style={delay(0.05)}>
+          <h1 className={styles.heroName}>{name}</h1>
+          <p className={styles.heroLine}>
             {line}
             <br />
             {doing}
             <em>{accent}</em>
             {t("。", ".")}
           </p>
-          <div className={styles.heroActions} data-reveal style={delay(0.1)}>
+          <div className={styles.heroActions}>
             <Link href={localize(lang, "/#works")} className={styles.btnPrimary}>
-              {t("看作品", "See the games")} <span aria-hidden="true">↓</span>
+              {t("看作品", "See my work")} <span aria-hidden="true">↓</span>
             </Link>
-            <Link href={localize(lang, "/#about")} className={styles.btnText}>
-              {t("認識我", "About me")}
+            <Link href={localize(lang, "/#learning")} className={styles.btnText}>
+              {t("看學習成果", "See what I've learned")}
             </Link>
           </div>
         </div>
 
-        <div className={styles.heroArt} aria-hidden="true">
+        <div className={styles.heroArt}>
           {photos.map((w, i) => (
-            <figure key={w.slug} className={`${styles.shot} ${shotClass[i]}`}>
+            <Link key={w.slug} href={localize(lang, `/works/${w.slug}/`)} className={`${styles.shot} ${shotClass[i]}`}>
               <Image
                 src={w.cover.src}
                 alt=""
@@ -51,10 +48,10 @@ export default function Hero({ content, lang, name, photos }: Props) {
                 priority={i === 0}
                 sizes="(max-width: 900px) 80vw, 520px"
               />
-              <figcaption>{w.title}</figcaption>
-            </figure>
+              <span className={styles.caption}>{w.title}</span>
+            </Link>
           ))}
-          <span className={styles.stamp}>
+          <span className={styles.stamp} aria-hidden="true">
             <Seal size={84} />
           </span>
         </div>

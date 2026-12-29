@@ -1,5 +1,5 @@
 .more {
-  margin-top: clamp(72px, 9vw, 120px);
+  margin-top: clamp(48px, 6vw, 80px);
 }
 .list {
   display: grid;
@@ -15,8 +15,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.list h5 {
-  margin: 0;
+.list h4 {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 20px;

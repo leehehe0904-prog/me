@@ -11,8 +11,7 @@ export default function Making({ content }: { content: Content }) {
   return (
     <section id="intro" className={`${section.section} ${section.sunken}`}>
       <div className="container">
-        <SectionHead title={title} lead={lead} />
-        <IntroAnimation />
+        <IntroAnimation head={<SectionHead title={title} lead={lead} />} />
       </div>
     </section>
   );

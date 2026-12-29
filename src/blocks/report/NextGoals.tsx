@@ -3,7 +3,6 @@
 import type { Status } from "@/content/report";
 import type { Future } from "../home/future.block";
 import { useBlock } from "../useBlock";
-import { delay, pad } from "../util";
 import styles from "./report.module.css";
 
 type Props = { content: Future; statusLabel: Record<Status, string> };
@@ -12,11 +11,10 @@ type Props = { content: Future; statusLabel: Record<Status, string> };
 export default function NextGoals({ content, statusLabel }: Props) {
   const { goals } = useBlock("home.future", content);
   return (
-    <ol className={styles.goalList}>
+    <ul className={styles.goalList}>
       {goals.map((g, i) => (
-        <li key={i} data-reveal style={delay(i * 0.05)}>
-          <span className={styles.goalNo}>{pad(i + 1)}</span>
-          <div className={styles.goalText}>
+        <li key={i}>
+          <div>
             <p className={styles.goal}>{g.goal}</p>
             {g.note ? <p className={styles.evidence}>{g.note}</p> : null}
           </div>
@@ -25,6 +23,6 @@ export default function NextGoals({ content, statusLabel }: Props) {
           </span>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }

@@ -1,36 +1,30 @@
-.cCourse {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px clamp(32px, 6vw, 96px);
-}
 .cCourse p {
-  max-width: 34em;
+  max-width: 38em;
   color: var(--ink-2);
 }
 .cCourse .small {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-3);
 }
 .lessons {
-  align-self: start;
-  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
 }
 .lessons a {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  display: block;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-3);
   font-weight: 500;
-  transition: color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 .lessons a:hover {
+  border-color: var(--cinnabar);
   color: var(--cinnabar);
-}
-
-@media (max-width: 760px) {
-  .cCourse {
-    grid-template-columns: 1fr;
-  }
 }

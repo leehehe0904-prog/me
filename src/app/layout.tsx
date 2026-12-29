@@ -3,7 +3,6 @@ import { IBM_Plex_Mono, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SkipLink from "@/components/SkipLink";
-import RevealObserver from "@/components/RevealObserver";
 import { getProfile } from "@/content/profile";
 import "./globals.css";
 
@@ -35,12 +34,12 @@ export const metadata: Metadata = {
   // 分享預覽圖需要完整網址；部署時由 GitHub Actions 帶入網站的網域
   metadataBase: new URL(process.env.PAGES_ORIGIN || "http://localhost:3000"),
   title: {
-    default: `${profile.name}｜作品集`,
+    default: `${profile.name}｜${profile.siteTitle}`,
     template: `%s｜${profile.name}`,
   },
   description: profile.description,
   openGraph: {
-    title: `${profile.name}｜作品集`,
+    title: `${profile.name}｜${profile.siteTitle}`,
     description: profile.description,
     type: "website",
     locale: "zh_TW",
@@ -58,7 +57,7 @@ export const viewport: Viewport = {
  * 畫面出現之前先決定主題和語言，才不會閃一下：
  * 選過主題就用選過的，沒選過就跟著系統；網址在 /en 底下就是英文。
  */
-const BOOT = `(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}
+const BOOT = `(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}
 d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(location.pathname.slice(${(process.env.PAGES_BASE_PATH ?? "").length}).match(/^\\/en(\\/|$)/))d.lang='en'})(document.documentElement)`;
 
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <RevealObserver />
       </body>
     </html>
   );
