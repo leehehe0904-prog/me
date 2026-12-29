@@ -23,6 +23,9 @@
 	@cms path /_emdash /_emdash/* /_astro/* /api/articles.json
 	handle @cms {
 		header X-Frame-Options "SAMEORIGIN"
+		# 後台預設繁體中文；自己在後台選過語言的人（emdash-locale）照他選的
+		@nolang not header_regexp Cookie "(^|;\s*)emdash-locale="
+		request_header @nolang Accept-Language "zh-TW,zh;q=0.9"
 		reverse_proxy 127.0.0.1:{$CMS_PORT:8081}
 	}
 

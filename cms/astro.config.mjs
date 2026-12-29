@@ -5,9 +5,13 @@ import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import { google } from "emdash/auth/providers/google";
 
+import { adminZhTW } from "./i18n/admin-zh-tw.mjs";
+
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	// 文章的語言；沒設定的話後台會標成 English
+	i18n: { defaultLocale: "zh-TW", locales: ["zh-TW"] },
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -21,5 +25,7 @@ export default defineConfig({
 			authProviders: [google()],
 		}),
 	],
+	// 補上後台還沒翻成繁體中文的句子
+	vite: { plugins: [adminZhTW()] },
 	devToolbar: { enabled: false },
 });
