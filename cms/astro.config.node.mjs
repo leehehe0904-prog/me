@@ -5,6 +5,8 @@ import emdash, { local } from "emdash/astro";
 import { google } from "emdash/auth/providers/google";
 import { sqlite } from "emdash/db";
 
+import { adminZhTW } from "./i18n/admin-zh-tw.mjs";
+
 /**
  * 自己的主機用的設定（leehehe.mingchen.dev，見根目錄 deploy/README.md）：Node＋SQLite＋本機資料夾。
  * Cloudflare 版在 astro.config.mjs，兩份的功能要保持一樣。
@@ -15,6 +17,8 @@ export default defineConfig({
 	adapter: node({ mode: "standalone" }),
 	// 登入狀態存在資料目錄，換版以後不用重新登入
 	session: { driver: sessionDrivers.fsLite({ base: "./sessions" }) },
+	// 文章的語言；沒設定的話後台會標成 English
+	i18n: { defaultLocale: "zh-TW", locales: ["zh-TW"] },
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -28,5 +32,7 @@ export default defineConfig({
 			authProviders: [google()],
 		}),
 	],
+	// 補上後台還沒翻成繁體中文的句子
+	vite: { plugins: [adminZhTW()] },
 	devToolbar: { enabled: false },
 });

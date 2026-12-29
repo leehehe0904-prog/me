@@ -28,6 +28,11 @@ for p in / /en/ /learning/ /works/zombie/reflect/ /works/slime/reflect/ /_emdash
 expect /not-a-page 404
 expect /_emdash/admin 302
 
+lang() { curl -s -H 'Accept-Language: en-US,en;q=0.9' "$@" $URL/_emdash/admin/login | grep -oE '<html lang="[^"]+"'; }
+[ "$(lang)" = '<html lang="zh-TW"' ] || fail "後台預設不是繁體中文"
+[ "$(lang -b 'theme=x; emdash-locale=en')" = '<html lang="en"' ] || fail "在後台選的語言沒有作用"
+echo "ok 後台預設繁體中文，也能改成別的語言"
+
 curl -s $URL/_emdash/api/setup/status | grep -q '"needsSetup":false' || fail "設定精靈還開著，任何人都能成為管理員"
 echo "ok 設定精靈已關閉"
 curl -s -o /dev/null -w '%{redirect_url}' $URL/_emdash/api/auth/oauth/google \

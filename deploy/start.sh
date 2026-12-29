@@ -17,6 +17,7 @@ if [ ! -f "$DATA/data.db" ]; then
   mv "$DATA/.new.db" "$DATA/data.db"
 fi
 node "$CMS/scripts/ensure-admin.mjs" "$DATA/data.db"
+node "$CMS/scripts/zh-tw-labels.mjs" "$DATA/data.db"
 mkdir -p "$DATA/sessions" "$DATA/uploads"
 
 set +e
