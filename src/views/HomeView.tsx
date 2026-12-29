@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AboutCard, AboutText } from "@/components/About";
 import IntroAnimation from "@/components/IntroAnimation";
 import Psychology from "@/components/Psychology";
 import Seal from "@/components/Seal";
@@ -81,20 +82,11 @@ export default function HomeView({ lang }: { lang: Lang }) {
                 <p className={styles.cardName}>{profile.name}</p>
               </div>
               <dl className={styles.cardList}>
-                {profile.card.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
+                <AboutCard rows={profile.card} custom={lang === "zh"} />
               </dl>
             </aside>
             <div className={styles.aboutText}>
-              {profile.about.map((p, i) => (
-                <p key={p} className={i === 0 ? styles.lead : undefined} data-reveal>
-                  {p}
-                </p>
-              ))}
+              <AboutText lines={profile.about} className={styles.lead} custom={lang === "zh"} />
             </div>
           </div>
         </div>

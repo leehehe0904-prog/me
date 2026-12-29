@@ -6,6 +6,7 @@ import { google } from "emdash/auth/providers/google";
 import { sqlite } from "emdash/db";
 
 import { adminZhTW } from "./i18n/admin-zh-tw.mjs";
+import { worksheetPlugin } from "./plugins/worksheet/index.mjs";
 
 /**
  * 自己的主機用的設定（leehehe.mingchen.dev，見根目錄 deploy/README.md）：Node＋SQLite＋本機資料夾。
@@ -30,6 +31,8 @@ export default defineConfig({
 			storage: local({ directory: "./uploads", baseUrl: "/_emdash/api/media/file" }),
 			// 金鑰在環境變數 EMDASH_OAUTH_GOOGLE_*；只有管理員和受邀的人能登入
 			authProviders: [google()],
+			// 在後台直接寫學習單
+			plugins: [worksheetPlugin()],
 		}),
 	],
 	// 補上後台還沒翻成繁體中文的句子

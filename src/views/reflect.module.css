@@ -79,6 +79,11 @@
   line-height: 2.1;
   color: var(--cinnabar);
 }
+.how a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .how b {
   font-weight: 500;
   color: var(--ink);

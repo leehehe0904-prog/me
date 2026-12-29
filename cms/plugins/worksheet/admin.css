@@ -1,0 +1,148 @@
+/* 顏色都從後台目前的文字顏色算出來，深色、淺色主題都看得清楚 */
+.ws {
+	--ws-line: color-mix(in srgb, currentColor 22%, transparent);
+	--ws-soft: color-mix(in srgb, currentColor 7%, transparent);
+	--ws-dim: color-mix(in srgb, currentColor 68%, transparent);
+	display: grid;
+	gap: 20px;
+	font-size: 15px;
+	line-height: 1.7;
+}
+/* 選項很長的下拉選單不能把版面撐寬 */
+.ws,
+.ws section,
+.ws-q,
+.ws-rows,
+.ws-field {
+	grid-template-columns: minmax(0, 1fr);
+}
+.ws section {
+	display: grid;
+	gap: 16px;
+	padding-top: 20px;
+	border-top: 1px solid var(--ws-line);
+}
+.ws h3,
+.ws-title {
+	font-size: 18px;
+	font-weight: 700;
+}
+.ws-hint {
+	font-size: 13px;
+	color: var(--ws-dim);
+}
+.ws a,
+.ws-link {
+	font-size: 13px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.ws-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+}
+.ws-top .ws-hint {
+	margin-left: auto;
+}
+.ws-who {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.ws-who label,
+.ws-field {
+	display: grid;
+	gap: 4px;
+	font-size: 13px;
+	color: var(--ws-dim);
+}
+.ws-q {
+	display: grid;
+	gap: 8px;
+}
+.ws-qtext {
+	font-weight: 600;
+}
+.ws input,
+.ws textarea,
+.ws select {
+	padding: 8px 12px;
+	font-size: 15px;
+	color: CanvasText;
+	background: Canvas;
+	border: 1px solid var(--ws-line);
+	border-radius: 8px;
+}
+.ws textarea {
+	width: 100%;
+	line-height: 1.7;
+	resize: vertical;
+	field-sizing: content;
+}
+.ws :is(input, textarea, select, button, a):focus-visible {
+	outline: 2px solid #3b82f6;
+	outline-offset: 1px;
+}
+.ws-sheets,
+.ws-starters,
+.ws-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.ws-sheets {
+	margin-top: 6px;
+}
+.ws :is(.ws-sheets, .ws-starters, .ws-options) button {
+	padding: 4px 12px;
+	font-size: 14px;
+	border: 1px solid var(--ws-line);
+	border-radius: 8px;
+	cursor: pointer;
+}
+.ws .ws-sheets button {
+	padding: 10px 16px;
+	font-size: 15px;
+}
+.ws :is(.ws-sheets, .ws-starters, .ws-options) button:hover {
+	background: var(--ws-soft);
+}
+.ws .ws-options button[aria-pressed="true"] {
+	color: #fff;
+	background: #2563eb;
+	border-color: #2563eb;
+}
+.ws-rows {
+	display: grid;
+	gap: 8px;
+}
+.ws-rows li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+}
+.ws-rows label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.ws-rows[data-kind="match"] label {
+	flex-wrap: wrap-reverse;
+}
+.ws-rows[data-kind="match"] select {
+	max-width: 100%;
+}
+.ws-rows[data-kind="pick"] li {
+	justify-content: space-between;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--ws-line);
+}
+.ws-dup {
+	font-size: 13px;
+	color: #d97706;
+}

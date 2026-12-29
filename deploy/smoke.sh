@@ -26,6 +26,9 @@ ready() { for _ in $(seq 1 60); do [ "$(code /api/articles.json)" = 200 ] && ret
 ready
 for p in / /en/ /learning/ /works/zombie/reflect/ /works/slime/reflect/ /_emdash/admin/login; do expect "$p" 200; done
 expect /not-a-page 404
+expect /api/worksheet 302
+[ "$(curl -s $URL/api/student.json)" = '{"worksheets":{},"about":null}' ] || fail "學習單的公開資料不對"
+echo "ok 學習單的公開資料"
 expect /_emdash/admin 302
 
 lang() { curl -s -H 'Accept-Language: en-US,en;q=0.9' "$@" $URL/_emdash/admin/login | grep -oE '<html lang="[^"]+"'; }
@@ -46,9 +49,18 @@ pattern() { docker exec $NAME node -e 'const {DatabaseSync}=require("node:sqlite
 [ "$(pattern)" = '/articles/?slug={slug}' ] || fail "新資料庫的文章網址格式不對"
 [ "$(pattern "UPDATE _emdash_collections SET url_pattern=NULL WHERE slug='articles'")" = null ] || fail "沒辦法模擬舊資料庫"
 expect /articles/ 200
+# 模擬還沒有學習單的舊資料庫：重新啟動後要自動補上，原本的內容類型還在
+types() { docker exec $NAME node -e 'const {DatabaseSync}=require("node:sqlite");const d=new DatabaseSync("/data/data.db");d.exec("PRAGMA busy_timeout=5000");if(process.argv[1])d.exec(process.argv[1]);console.log(d.prepare("SELECT slug FROM _emdash_collections ORDER BY slug").all().map(r=>r.slug).join())' "${1:-}" 2>/dev/null; }
+[ "$(types)" = about,articles,worksheets ] || fail "新資料庫的內容類型不對：$(types)"
+[ "$(types "PRAGMA foreign_keys=ON; DELETE FROM _emdash_collections WHERE slug='worksheets'; DROP TABLE ec_worksheets")" = about,articles ] || fail "沒辦法模擬還沒有學習單的資料庫"
 docker restart $NAME >/dev/null
 ready
 [ "$(pattern)" = '/articles/?slug={slug}' ] || fail "舊資料庫重新啟動後沒有補上文章網址格式"
 echo "ok 後台的即時檢視連到前台文章頁"
-docker logs $NAME 2>&1 | grep -q '已經有 1 個帳號' || fail "重新啟動後帳號不見了"
+[ "$(types)" = about,articles,worksheets ] || fail "舊資料庫重新啟動後沒有補上學習單"
+expect /api/student.json 200
+echo "ok 舊資料庫自動補上學習單"
+# 直接查資料庫：上面換過一次資料庫檔案，帳號要原封不動
+USERS=$(docker exec $NAME node -e 'const {DatabaseSync}=require("node:sqlite");console.log(new DatabaseSync("/data/data.db",{readOnly:true}).prepare("SELECT email, role FROM users").all().map(u=>u.email+":"+u.role).join())' 2>/dev/null)
+[ "$USERS" = ci@example.com:50 ] || fail "重新啟動後帳號不對：$USERS"
 echo "ok 重新啟動後資料還在"

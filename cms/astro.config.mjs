@@ -6,6 +6,7 @@ import emdash from "emdash/astro";
 import { google } from "emdash/auth/providers/google";
 
 import { adminZhTW } from "./i18n/admin-zh-tw.mjs";
+import { worksheetPlugin } from "./plugins/worksheet/index.mjs";
 
 export default defineConfig({
 	output: "server",
@@ -23,6 +24,8 @@ export default defineConfig({
 			storage: r2({ binding: "MEDIA" }),
 			// 後台用 Google 帳號登入；金鑰放在環境變數（見 README.md）
 			authProviders: [google()],
+			// 在後台直接寫學習單
+			plugins: [worksheetPlugin()],
 		}),
 	],
 	// 補上後台還沒翻成繁體中文的句子
