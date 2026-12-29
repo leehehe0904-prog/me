@@ -77,6 +77,10 @@ function Worksheet({ value, onChange, label, id }: Props) {
 				</label>
 			</div>
 
+			{all.some((it) => it.starters?.length) ? (
+				<p className="ws-hint">寫字的題目不用寫很長。卡住的時候點一下「句子開頭」，再接著寫下去。</p>
+			) : null}
+
 			{sheet.parts.map((part) => (
 				<section key={part.id}>
 					<h3>

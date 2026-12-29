@@ -1,107 +1,34 @@
-/* 心得單：像一張作業紙。作答欄是有橫線的筆記本，題號用朱色，提示與句子開頭用松綠 */
-.sheet {
-  --lh: 40px; /* 作答欄一行的高度，也是橫線的間距 */
-}
-
-/* ───────── 姓名、日期、範圍 ───────── */
-.who {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0 28px;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-.whoField,
-.whoLesson {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 14px 0;
-  margin: 0;
-  font-size: 15px;
-}
-.whoField span,
-.whoLesson span {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-}
-.whoField input {
-  flex: 1;
-  min-width: 0;
-  padding: 2px 0 4px;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 17px;
-}
-.whoField input:focus {
-  outline: none;
-  border-bottom-color: var(--pine);
-}
-.whoLesson {
-  color: var(--ink-2);
-}
-/* 已經填好的心得單：姓名、日期是文字，不是作答欄 */
-.whoValue {
-  flex: 1;
-  min-width: 0;
-  padding: 2px 0 4px;
-  border-bottom: 1px solid var(--line-strong);
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--ink);
-}
-
-/* ───────── 自動儲存的狀態列 ───────── */
-.status {
-  position: sticky;
-  top: calc(var(--header-h) + 8px);
-  z-index: 5;
+/* 學習單：題號用朱色，提示用松綠，寫好的答案左邊有一條線 */
+.meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
+  gap: 8px 40px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.meta > div {
+  display: flex;
+  gap: 12px;
+}
+.meta dt {
+  flex: none;
+  color: var(--ink-3);
+}
+.meta dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* 以前在這台電腦的網頁上寫的答案 */
+.draft {
   margin-top: 20px;
   padding: 10px 16px;
   border-radius: var(--radius);
   background: var(--pine-soft);
   color: var(--pine);
   font-size: 14px;
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-.dot[data-on="true"] {
-  background: var(--pine);
-}
-.progress {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-.clear {
-  padding: 4px 12px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.clear:hover {
-  background: var(--cinnabar);
-  border-color: var(--cinnabar);
-  color: var(--paper-3);
 }
 
 /* ───────── 大題 ───────── */
@@ -142,7 +69,6 @@
   gap: 0 8px;
   padding: 28px 0 22px;
   border-bottom: 1px solid var(--line);
-  break-inside: avoid;
 }
 .qNo {
   font-family: var(--font-mono);
@@ -205,278 +131,91 @@
   color: var(--ink-3);
 }
 
-.starters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-.startersLabel {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
-}
-.starter {
-  padding: 4px 14px;
-  border: 1px dashed var(--pine);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--pine);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  transition:
-    background 0.15s var(--ease),
-    color 0.15s var(--ease);
-}
-.starter:hover {
-  background: var(--pine);
-  border-style: solid;
-  color: var(--paper-3);
-}
-
-/* 作答欄：有橫線的筆記本，字寫在線上 */
-.answer,
-.printAnswer {
-  display: block;
-  width: 100%;
-  min-height: calc(var(--lh) * var(--lines, 3) + 2px);
-  margin-top: 14px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background-color: var(--paper-3);
-  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--line) calc(var(--lh) - 1px));
-  background-size: 100% var(--lh);
-  background-attachment: local;
-  color: var(--ink);
-  font: inherit;
-  font-size: 18px;
-  line-height: var(--lh);
-  letter-spacing: 0.04em;
-}
 .answer {
-  resize: none;
-  overflow: hidden;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-.answer::placeholder {
-  color: var(--line-strong);
-}
-.answer:focus {
-  outline: none;
-  border-color: var(--pine);
-  box-shadow: 0 0 0 3px rgba(34, 70, 58, 0.15);
-}
-.printAnswer {
-  display: none;
+  margin-top: 16px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--pine);
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--ink);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.count {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+.none {
   color: var(--ink-3);
-  text-align: right;
+  font-size: 15px;
+}
+.qBody > .none {
+  margin-top: 12px;
 }
 
-/* ───────── 自我檢核 ───────── */
-.checks {
-  width: 100%;
-  border-collapse: collapse;
+/* ───────── 選一個：連連看、選一選、自我檢核 ───────── */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.options .hintTag {
+  align-self: center;
+  margin-right: -6px;
+}
+.choices {
+  margin-top: 8px;
+}
+.choices li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
   font-size: 16px;
-}
-.checks thead th {
-  padding: 14px 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ink-3);
-  text-align: center;
-  white-space: nowrap;
-}
-.checks tbody tr {
-  border-top: 1px solid var(--line);
-}
-.checks tbody th {
-  padding: 14px 12px 14px 0;
-  font-weight: 400;
-  text-align: left;
   line-height: 1.6;
 }
-.checkNo {
-  margin-right: 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--cinnabar);
+.qBody .choices li:last-child {
+  border-bottom: 0;
 }
-.checks td {
-  width: 96px;
-  padding: 8px 4px;
-  text-align: center;
+.choices b {
+  flex: none;
+  max-width: 60%;
+  padding: 3px 14px;
+  border-radius: 14px;
+  background: var(--pine-soft);
+  color: var(--pine);
+  font-size: 15px;
+  font-weight: 500;
 }
-.level {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-3);
-  font: inherit;
-  cursor: pointer;
-}
-.levelMark {
-  width: 26px;
-  height: 26px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-.level:hover .levelMark {
-  border-color: var(--pine);
-}
-.level[data-on="true"] .levelMark {
-  border-color: var(--pine);
-  background: var(--pine);
-  box-shadow: inset 0 0 0 4px var(--paper-3);
-}
-.level[data-on="true"][data-warn] .levelMark {
-  border-color: var(--amber);
-  background: var(--amber);
-}
-.level[data-on="true"] {
-  color: var(--ink);
-}
-.levelText {
-  display: none;
-  font-size: 12px;
+.choices b[data-warn] {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
 }
 
 /* ───────── 排順序 ───────── */
 .order {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 16px;
 }
 .order li {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 14px;
-  padding: 8px 14px 8px 8px;
+  padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--paper-3);
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.6;
 }
-.order li[data-set] {
-  border-color: var(--pine);
-}
-.order li[data-dup] {
-  border-color: var(--amber);
-  background: var(--amber-soft);
-}
-.orderPick,
-.matchPick {
+.order b {
   flex: none;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--paper-3);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-.orderPick {
-  width: 64px;
-  height: 44px;
-  padding: 0 8px;
+  min-width: 1em;
   font-family: var(--font-mono);
-  font-size: 20px;
   font-weight: 500;
-  text-align: center;
-}
-.order li[data-set] .orderPick {
-  border-color: var(--pine);
-  background: var(--pine);
-  color: var(--paper-3);
-}
-.orderPick:focus-visible,
-.matchPick:focus-visible {
-  outline: 3px solid rgba(34, 70, 58, 0.3);
-  outline-offset: 1px;
-}
-.orderText {
-  flex: 1;
-  line-height: 1.6;
-}
-.dupTag {
-  flex: none;
-  font-size: 12px;
-  color: var(--amber-ink);
-}
-.orderPrint,
-.matchPrint,
-.matchOptions {
-  display: none;
-}
-
-/* ───────── 連連看 ───────── */
-.match {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  margin-top: 16px;
-}
-.match > div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 8px 16px;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--line);
-}
-.match dt {
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.6;
-}
-.match dd {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-}
-.arrow {
-  color: var(--ink-3);
-}
-.matchPick {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  text-overflow: ellipsis;
-  height: 44px;
-  padding: 0 10px;
-  font-size: 15px;
-}
-.matchPick:not([data-empty]) {
-  border-color: var(--pine);
-  background: var(--pine-soft);
   color: var(--pine);
-  font-weight: 500;
-}
-.matchPick[data-empty] {
-  color: var(--ink-3);
 }
 
 /* ───────── 老師的參考答案、範例卡（摺起來） ───────── */
@@ -580,10 +319,12 @@
   font-size: 15px;
   color: var(--pine);
 }
-.cardField .answer,
-.cardField .printAnswer {
-  margin-top: 0;
+.cardField > * {
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
   font-size: 16px;
+  line-height: 1.7;
 }
 
 /* ───────── 影片 ───────── */
@@ -621,12 +362,6 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 13px;
-  color: var(--night-muted);
-}
-.videoUrl {
-  margin-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 12px;
   color: var(--night-muted);
 }
 .marksLabel {
@@ -777,249 +512,30 @@
   font-size: 15px;
 }
 
-/* ───────── 已經填好的心得單：只顯示答案（列印時沿用下面的列印樣式） ───────── */
-.printAnswer[data-show] {
-  display: block;
-}
-@media screen {
-  .sheet[data-done] .orderPrint {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 6px;
-    background: var(--pine);
-    color: var(--paper-3);
-    font-family: var(--font-mono);
-    font-size: 20px;
-    font-weight: 500;
-  }
-  .sheet[data-done] .matchPrint {
-    display: block;
-    flex: 1;
-    min-width: 0;
-    padding: 9px 12px;
-    border: 1.5px solid var(--pine);
-    border-radius: 6px;
-    background: var(--pine-soft);
-    color: var(--pine);
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.6;
-  }
-}
-.sheet[data-done] .level {
-  cursor: default;
-}
-.sheet[data-done] .level:hover .levelMark {
-  border-color: var(--line-strong);
-}
-.sheet[data-done] .level[data-on="true"]:hover .levelMark {
-  border-color: var(--pine);
-}
-.sheet[data-done] .level[data-on="true"][data-warn]:hover .levelMark {
-  border-color: var(--amber);
-}
-
 @media (max-width: 760px) {
-  .who {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 16px;
-  }
-  .whoLesson {
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--line);
-  }
   .q {
     grid-template-columns: 40px minmax(0, 1fr);
   }
-  .shots {
-    grid-template-columns: 1fr;
-  }
-  /* 手機上狀態列會有三行，黏在上面會擋住題目：改成跟著頁面捲走 */
-  .status {
-    position: static;
-  }
-  .progress {
-    margin-left: 0;
-  }
-  /* 手機上表格太擠：每一句一列，三個選項排在下面 */
-  .checks thead {
-    display: none;
-  }
-  .checks tbody tr {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding-bottom: 8px;
-  }
-  .checks tbody th {
-    grid-column: 1 / -1;
-    padding-bottom: 4px;
-  }
-  .checks td {
-    width: auto;
-  }
-  .levelText {
-    display: block;
-  }
-}
-
-@media print {
-  .sheet {
-    --lh: 30px;
-  }
-  .who {
-    grid-template-columns: 1fr 1fr 2fr;
-  }
-  .whoField input,
-  .whoValue {
-    border-bottom-color: var(--ink-3);
-  }
-  .whoField input[data-empty] {
-    color: transparent;
-  }
-  .whoField input::-webkit-calendar-picker-indicator {
-    display: none;
-  }
-  .part {
-    margin-top: 28px;
-  }
-  .q {
-    padding: 16px 0 12px;
-  }
-  .shots {
-    grid-template-columns: repeat(2, 200px);
-  }
-  .qText {
-    font-size: 13pt;
-  }
-  .hint {
-    font-size: 10pt;
-  }
-  .answer {
-    display: none;
-  }
-  .printAnswer {
-    display: block;
-    font-size: 12pt;
-    background-color: transparent;
-    border-color: var(--line-strong);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .checks,
-  .partHead {
-    break-inside: avoid;
-  }
-  .checks thead {
-    display: table-header-group;
-  }
-  .level[data-on="true"] .levelMark {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
-@media (max-width: 760px) {
-  .video {
-    grid-template-columns: 1fr;
-    padding: 12px;
-  }
-  .match > div {
-    grid-template-columns: 1fr;
-  }
+  .shots,
+  .shots[data-count="1"],
+  .video,
   .cardRow {
     grid-template-columns: 1fr;
+  }
+  .video {
+    padding: 12px;
   }
   .cardLabel {
     padding-top: 0;
   }
-  .order li {
-    font-size: 16px;
+  .cardField > * {
+    padding-top: 0;
   }
-}
-
-@media print {
-  .orderPick,
-  .matchPick {
-    display: none;
+  .qBody .choices li {
+    flex-direction: column;
   }
-  .orderPrint {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1.5px solid var(--ink-3);
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-weight: 500;
-  }
-  .order li {
-    padding: 4px 8px;
-    font-size: 11pt;
-    border-color: var(--line-strong);
-    background: transparent;
-  }
-  .matchPrint {
-    display: block;
-    flex: 1;
-    min-height: 1.6em;
-    border-bottom: 1px solid var(--ink-3);
-    font-size: 10.5pt;
-  }
-  .matchOptions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 20px;
-    margin-top: 10px;
-    padding: 10px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    font-size: 10.5pt;
-    line-height: 1.6;
-  }
-  .matchOptions li {
-    display: flex;
-    gap: 8px;
-  }
-  .matchOptions b {
-    font-family: var(--font-mono);
-    color: var(--cinnabar);
-  }
-  .match dt {
-    font-size: 11pt;
-  }
-  .video {
-    display: block;
-    padding: 0;
-    background: transparent;
-    color: var(--ink);
-  }
-  .videoTitle span,
-  .videoUrl {
-    color: var(--ink-3);
-  }
-  .card {
-    background: transparent;
-  }
-  .cardTitle {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .branches {
-    break-inside: avoid;
-  }
-  .branches svg {
-    min-width: 0;
-  }
-  .order,
-  .match,
-  .card {
-    break-inside: avoid;
+  .choices b {
+    max-width: none;
   }
 }
 

@@ -52,7 +52,7 @@ const sheet = (s, group, path) => ({
   title: s.title,
   group,
   path,
-  // 前台存在瀏覽器裡的位置（localStorage），後台用來帶入這台電腦上寫過的答案
+  // 以前在網頁上寫的答案留在瀏覽器裡的位置（localStorage），後台用來帶入
   local: s.storageKey,
   levels: s.levels,
   parts: s.parts.map((p) => ({

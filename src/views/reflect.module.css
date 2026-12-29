@@ -25,18 +25,6 @@
   margin-top: clamp(36px, 5vw, 64px);
   padding-bottom: clamp(40px, 5vw, 64px);
 }
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-}
-.accent {
-  color: var(--cinnabar);
-}
 .title {
   margin-top: 14px;
   font-family: var(--font-serif);
@@ -53,64 +41,24 @@
   color: var(--ink-2);
 }
 
-.metaBox {
-  padding-top: 18px;
-  border-top: 1px solid var(--ink);
-}
 .how {
   display: grid;
-  gap: 10px;
-  counter-reset: how;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
   font-size: 15px;
   color: var(--ink-2);
 }
-.how li {
-  position: relative;
-  padding-left: 30px;
-  counter-increment: how;
-}
-.how li::before {
-  content: counter(how, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 2.1;
-  color: var(--cinnabar);
-}
 .how a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.how b {
-  font-weight: 500;
-  color: var(--ink);
-}
-.print {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 48px;
-  margin-top: 22px;
-  border: 1px solid var(--ink);
+  justify-self: start;
+  padding: 10px 20px;
   border-radius: var(--radius);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.2s var(--ease),
-    color 0.2s var(--ease);
-}
-.print:hover {
   background: var(--ink);
   color: var(--paper-3);
+  font-weight: 500;
+}
+.how a:hover {
+  background: var(--cinnabar);
 }
 
 .body {
@@ -121,29 +69,5 @@
   .headGrid {
     grid-template-columns: 1fr;
     align-items: start;
-  }
-}
-
-@media print {
-  .back {
-    display: none;
-  }
-  .headGrid {
-    display: block;
-    margin-top: 0;
-    padding-bottom: 16px;
-  }
-  .title {
-    font-size: 30pt;
-  }
-  .title br {
-    display: none;
-  }
-  .summary {
-    margin-top: 10px;
-    font-size: 11pt;
-  }
-  .body {
-    max-width: none;
   }
 }

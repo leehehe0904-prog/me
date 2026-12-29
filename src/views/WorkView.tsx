@@ -146,8 +146,8 @@ export default function WorkView({ slug, lang }: { slug: string; lang: Lang }) {
               <WhenFilled
                 id={sheetId(sheet)}
                 initial={!!sheet.answers}
-                yes={t("軒赫自己填好的答案，直接在網頁上看，也能列印或存成 PDF。", "Hsuan-He's own answers. Read them here, print them, or save as PDF.")}
-                no={t("直接在網頁上填，會自動存在這台電腦；寫完可以列印或存成 PDF。", "Fill it in on the page. It saves in this browser, and you can print it or save as PDF.")}
+                yes={t("看軒赫自己寫的答案。", "Read Hsuan-He's own answers.")}
+                no={t("可以先看題目。軒赫寫好以後，答案會出現在這裡。", "See the questions first. Hsuan-He's answers will appear here once he has written them.")}
               />
             </span>
           </Link>

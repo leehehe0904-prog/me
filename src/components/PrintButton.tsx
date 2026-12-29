@@ -3,7 +3,7 @@
 import { translator } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 
-/** 列印或另存成 PDF，方便附在紙本的學習報告書裡 */
+/** 學習報告頁用：列印或另存成 PDF，方便附在紙本的學習報告書裡 */
 export default function PrintButton({ className }: { className?: string }) {
   const t = translator(useLang());
   return (

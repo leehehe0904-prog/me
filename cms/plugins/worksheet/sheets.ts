@@ -51,7 +51,7 @@ const today = () => {
 	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-/** 選好學習單：帶入這台電腦在網頁上寫過的答案，沒有的話帶入網站上現有的答案 */
+/** 選好學習單：帶入以前在這台電腦的網頁上寫過的答案，沒有的話帶入網站上現有的答案 */
 export function start(sheet: Sheet): Saved {
 	let from: Saved = {};
 	try {
