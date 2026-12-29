@@ -13,7 +13,7 @@
 
 - **前台**（這個資料夾）：Next.js 靜態網站。英文版在 `/en/` 底下。
 - **後台**（`cms/`）：EmDash 文章系統，用 Google 帳號登入。
-  心理學老師在這裡寫文章，按發布後約一分鐘內就會出現在前台，不用重新部署。用法見 [cms/README.md](cms/README.md)。
+  心理學老師在這裡寫文章，軒赫在這裡改網站的各個區塊和寫學習單。按發佈後約一分鐘內就會出現在前台，不用重新部署。用法見 [cms/README.md](cms/README.md)。
 
 正式網站是 <https://leehehe.mingchen.dev>，前台和後台在同一個網址，部署方式見 [deploy/README.md](deploy/README.md)。
 GitHub Pages 也會同步更新一份前台。
@@ -27,6 +27,9 @@ npm run build    # 輸出靜態網站到 out/
 ```
 
 ## 要改內容的話
+
+軒赫自己的內容在後台的「編輯網站」就能改，不用動程式。下面的檔案是網站原本的內容：還沒在後台發佈過的區塊、
+後台留白的欄位，以及整個英文版，都用這裡的。
 
 - 關於我、個人資料、學習歷程：`src/content/profile.ts`（中英文都在裡面）
 - AI 協作的學習內容、C 語言課程、心理學四個單元：`src/content/learning.ts`
@@ -42,6 +45,28 @@ npm run build    # 輸出靜態網站到 out/
 - 首頁動畫：`src/components/IntroAnimation.tsx`
 - 截圖檔案：`src/assets/shots/`（建議 1600×1000 的 WebP）
 - 顏色與字型：`src/app/globals.css` 最上面的 `:root`（淺色）和 `[data-theme="dark"]`（深色）
+
+### 區塊
+
+網站由區塊組成。每個區塊有欄位定義（`*.block.ts`）和顯示用的元件（`.tsx`）：
+
+```
+src/blocks/
+  define.ts            區塊的型別與欄位種類
+  useBlock.ts          顯示哪一份內容：後台發佈過的，或網站原本的
+  index.ts             所有區塊的清單
+  home/                首頁：about.block.ts（欄位與原本的內容）＋ About.tsx（怎麼顯示）…
+  work/                作品頁，四款共用同一組元件
+  report/              學習報告
+```
+
+`src/views/` 只負責排區塊的順序。要新增一個可以在後台編輯的區塊：
+
+1. 在 `src/blocks/` 寫 `xxx.block.ts`：用 `defineBlock` 填名稱、網址、欄位和原本的內容
+2. 寫 `Xxx.tsx`（第一行是 `"use client"`），用 `useBlock(id, content)` 取得要顯示的內容。
+   從 `*.block.ts` 只能 `import type`，不然整份內容會被打包進瀏覽器
+3. 把區塊加進 `src/blocks/index.ts`，把元件放進 `src/views/` 的頁面
+4. 執行 `node scripts/export-cms.mjs`，後台的表單會自動產生（CI 會檢查有沒有更新）
 
 ## 部署（GitHub Pages）
 

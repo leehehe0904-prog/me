@@ -1,12 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { Work } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
+import { useBlock } from "../useBlock";
+import { workBlockId } from "../util";
+import type { WorkCard, WorkContent } from "./work.block";
 import styles from "./WorkEntry.module.css";
 
 /** 首頁作品列表的一項 */
-export default function WorkEntry({ work, lang, flip = false }: { work: Work; lang: Lang; flip?: boolean }) {
+type Props = {
+  work: WorkCard;
+  content: Pick<WorkContent, "genre" | "summary" | "tech">;
+  lang: Lang;
+  flip?: boolean;
+};
+
+export default function WorkEntry({ work, content, lang, flip = false }: Props) {
   const t = translator(lang);
+  const { genre, summary, tech } = useBlock(workBlockId(work.slug), content);
   const detail = localize(lang, `/works/${work.slug}/`);
 
   return (
@@ -24,7 +36,7 @@ export default function WorkEntry({ work, lang, flip = false }: { work: Work; la
 
       <div className={styles.body}>
         <p className={styles.meta}>
-          <span>{work.genre}</span>
+          <span>{genre}</span>
           <span aria-hidden="true">／</span>
           <span>{work.year}</span>
         </p>
@@ -34,10 +46,10 @@ export default function WorkEntry({ work, lang, flip = false }: { work: Work; la
             {work.subtitle ? <span className={styles.subtitle}>{work.subtitle}</span> : null}
           </Link>
         </h3>
-        <p className={styles.summary}>{work.summary}</p>
+        <p className={styles.summary}>{summary}</p>
         <ul className={styles.tech} aria-label={t("使用技術", "Built with")}>
-          {work.tech.map((t) => (
-            <li key={t}>{t}</li>
+          {tech.map((x, i) => (
+            <li key={i}>{x}</li>
           ))}
         </ul>
         <div className={styles.actions}>

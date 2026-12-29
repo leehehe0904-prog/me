@@ -1,15 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import PrintButton from "@/components/PrintButton";
+import { future } from "@/blocks/home/future.block";
+import Challenges from "@/blocks/report/Challenges";
+import Honors from "@/blocks/report/Honors";
+import Level from "@/blocks/report/Level";
+import NextGoals from "@/blocks/report/NextGoals";
+import OwnGoals from "@/blocks/report/OwnGoals";
+import { challenges, cover, honors, level, ownGoals, tools, weeks, words } from "@/blocks/report/report.block";
+import styles from "@/blocks/report/report.module.css";
+import ReportHead from "@/blocks/report/ReportHead";
+import Tools from "@/blocks/report/Tools";
+import Weeks, { WeekCount } from "@/blocks/report/Weeks";
+import Words from "@/blocks/report/Words";
+import { BlockText } from "@/blocks/useBlock";
+import { delay, pad, workBlockId } from "@/blocks/util";
 import ReportToc from "@/components/ReportToc";
-import { getJourney, getProfile, getToolbox } from "@/content/profile";
 import { getReport, type Status } from "@/content/report";
 import { getWorks } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
-import styles from "./learning.module.css";
-
-const pad = (n: number) => String(n).padStart(2, "0");
-const delay = (i: number) => ({ "--reveal-delay": `${i * 0.05}s` }) as React.CSSProperties;
 
 function PartHead({
   lang,
@@ -55,86 +63,18 @@ function SmartLink({ href, children, className }: { href: string; children: Reac
   );
 }
 
+/** 學習報告。軒赫自己寫的部分在 src/blocks/report/（可以在後台改），老師寫的部分留在這裡 */
 export default function LearningView({ lang }: { lang: Lang }) {
   const t = translator(lang);
-  const profile = getProfile(lang);
-  const journey = getJourney(lang);
-  const toolbox = getToolbox(lang);
   const works = getWorks(lang);
-  const {
-    assessments,
-    challenges,
-    courseGoals,
-    domains,
-    honors,
-    level,
-    methods,
-    nextCourse,
-    nextGoals,
-    observers,
-    ownGoals,
-    parts,
-    report,
-    roles,
-    statusLabel,
-    studentWords,
-    weekly,
-    workDates,
-  } = getReport(lang);
+  const { assessments, courseGoals, domains, methods, nextCourse, observers, parts, report, roles, statusLabel, workDates } =
+    getReport(lang);
   const ordered = [...works].sort((a, b) => workDates[a.slug].localeCompare(workDates[b.slug]));
   const online = works.filter((w) => w.play?.external).length;
 
   return (
     <article className={styles.page}>
-      {/* ───────── 封面 ───────── */}
-      <header className={`container ${styles.head}`}>
-        <Link href={localize(lang, "/")} className={styles.back}>
-          <span aria-hidden="true">←</span> {t("回到首頁", "Back to home")}
-        </Link>
-
-        <div className={styles.headGrid}>
-          <div>
-            <p className={styles.kicker}>
-              <span className={styles.accent}>{t("學習報告", "Learning report")}</span>
-              <span>{report.term}</span>
-            </p>
-            <h1 className={styles.title}>
-              {t("這一季的", "What I learned")}
-              <br />
-              {t("學習紀錄。", "this season.")}
-            </h1>
-            <p className={styles.summary}>
-              {t("依照自學學習報告的五個面向整理。這一階段的作品大多是和 AI 一起做的，所以這份紀錄也老實寫下：哪些已經懂了，哪些還在學。", "Organised into the five parts of a homeschool learning report. Most of this season's games were made with AI, so this record is honest about what I understand and what I am still learning.")}
-            </p>
-          </div>
-
-          <div className={styles.metaBox}>
-            <dl className={styles.meta}>
-              <div>
-                <dt>{t("學生", "Student")}</dt>
-                <dd>
-                  {t(`${profile.name}（${profile.age} 歲）`, `${profile.name} (age ${profile.age})`)}
-                </dd>
-              </div>
-              <div>
-                <dt>{t("期間", "Period")}</dt>
-                <dd>
-                  {report.from} – {report.to}
-                </dd>
-              </div>
-              <div>
-                <dt>{t("學習方式", "How I learn")}</dt>
-                <dd>{report.mode}</dd>
-              </div>
-              <div>
-                <dt>{t("最後更新", "Last updated")}</dt>
-                <dd>{report.updated}</dd>
-              </div>
-            </dl>
-            <PrintButton className={styles.print} />
-          </div>
-        </div>
-      </header>
+      <ReportHead content={cover.content(lang)} mode={report.mode} lang={lang} />
 
       <div className={`container ${styles.layout}`}>
         <ReportToc parts={parts} />
@@ -150,24 +90,13 @@ export default function LearningView({ lang }: { lang: Lang }) {
             />
 
             <h3 className={styles.subhead}>{t("自己訂的目標", "Goals I set myself")}</h3>
-            <ol className={styles.ownGoals}>
-              {ownGoals.map((g, i) => (
-                <li key={g.goal} data-status={g.status} data-reveal style={delay(i)}>
-                  <p className={styles.when}>{g.when}</p>
-                  <p className={styles.ownGoal}>{g.goal}</p>
-                  <p className={styles.ownNote}>
-                    <span className={styles.mark} aria-hidden="true" />
-                    {statusLabel[g.status]} · {g.note}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <OwnGoals content={ownGoals.content(lang)} statusLabel={statusLabel} />
             <p className={styles.source}>{t("原文出自他的第一個網站（2026.10.11）。", "From his first website (2026.10.11).")}</p>
 
             <h3 className={styles.subhead}>{t("這一階段的課程目標", "Course goals for this stage")}</h3>
             <ol className={styles.goalList}>
               {courseGoals.map((g, i) => (
-                <li key={g.goal} data-reveal style={delay(i)}>
+                <li key={g.goal} data-reveal style={delay(i * 0.05)}>
                   <span className={styles.goalNo}>{pad(i + 1)}</span>
                   <div className={styles.goalText}>
                     <p className={styles.goal}>{g.goal}</p>
@@ -197,7 +126,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             <h3 className={styles.subhead}>{t("分工", "Who does what")}</h3>
             <ul className={styles.roles}>
               {roles.map((r, i) => (
-                <li key={r.who} data-reveal style={delay(i)}>
+                <li key={r.who} data-reveal style={delay(i * 0.05)}>
                   <p className={styles.roleWho}>{r.who}</p>
                   <ul>
                     {r.items.map((it) => (
@@ -211,7 +140,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             <h3 className={styles.subhead}>{t("學習方式", "How I learn")}</h3>
             <ul className={styles.methods}>
               {methods.map((m, i) => (
-                <li key={m.title} data-reveal style={delay(i)}>
+                <li key={m.title} data-reveal style={delay(i * 0.05)}>
                   <span className={styles.methodNo}>{pad(i + 1)}</span>
                   <h4>{m.title}</h4>
                   <p>{m.body}</p>
@@ -220,25 +149,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             </ul>
 
             <h3 className={styles.subhead}>{t("課程進度", "Week by week")}</h3>
-            <ol className={styles.weeks}>
-              {journey.map((j, i) => (
-                <li key={j.date} data-reveal style={delay(i)}>
-                  <p className={styles.weekNo}>
-                    {t(`第 ${i + 1} 週`, `Week ${i + 1}`)}
-                    <time>{j.date}</time>
-                  </p>
-                  <div className={styles.weekBody}>
-                    <h4>{j.title}</h4>
-                    <p>{j.body}</p>
-                  </div>
-                  <ul className={styles.concepts} aria-label={t("這週接觸到的概念", "Ideas met this week")}>
-                    {weekly[j.date]?.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+            <Weeks content={weeks.content(lang)} lang={lang} />
 
             <h3 className={styles.subhead}>{t("作品裡出現的各科概念", "School subjects inside the games")}</h3>
             <p className={styles.note}>
@@ -246,7 +157,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             </p>
             <ul className={styles.domains}>
               {domains.map((d, i) => (
-                <li key={d.name} data-reveal style={delay(i % 3)}>
+                <li key={d.name} data-reveal style={delay((i % 3) * 0.05)}>
                   <p className={styles.domainHead}>
                     <span className={styles.domainMark} aria-hidden="true">
                       {d.mark}
@@ -266,14 +177,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             </ul>
 
             <h3 className={styles.subhead}>{t("用到的工具與資源", "Tools and resources")}</h3>
-            <ul className={styles.tools}>
-              {toolbox.map((t) => (
-                <li key={t.name}>
-                  <span className={styles.toolName}>{t.name}</span>
-                  <span className={styles.toolUse}>{t.usedIn}</span>
-                </li>
-              ))}
-            </ul>
+            <Tools content={tools.content(lang)} />
           </section>
 
           {/* ───────── 參、學習成果 ───────── */}
@@ -309,7 +213,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
               <div>
                 <dt>{t("里程碑", "Milestones")}</dt>
                 <dd>
-                  {journey.length}
+                  <WeekCount content={weeks.content(lang)} />
                   <small>{t("個", "")}</small>
                 </dd>
               </div>
@@ -324,7 +228,9 @@ export default function LearningView({ lang }: { lang: Lang }) {
                     <Link href={localize(lang, `/works/${w.slug}/`)} className={styles.recTitle}>
                       {w.title}
                     </Link>
-                    <span className={styles.recGenre}>{w.genre}</span>
+                    <span className={styles.recGenre}>
+                      <BlockText id={workBlockId(w.slug)} field="genre" initial={w.genre} />
+                    </span>
                   </div>
                   {!w.play ? (
                     <Link href={localize(lang, `/works/${w.slug}/`)} className={styles.recPlay}>
@@ -346,7 +252,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             <h3 className={styles.subhead}>{t("評量方式", "How we check learning")}</h3>
             <ul className={styles.methods} data-variant="plain">
               {assessments.map((a, i) => (
-                <li key={a.title} data-reveal style={delay(i)}>
+                <li key={a.title} data-reveal style={delay(i * 0.05)}>
                   <span className={styles.methodNo}>{pad(i + 1)}</span>
                   <h4>{a.title}</h4>
                   <p>{a.body}</p>
@@ -355,45 +261,9 @@ export default function LearningView({ lang }: { lang: Lang }) {
             </ul>
 
             <h3 className={styles.subhead}>{t("目前的程度", "Current level")}</h3>
-            <div className={styles.level}>
-              <div data-reveal>
-                <p className={styles.levelHead} data-kind="can">
-                  {t("做得到", "Can do")}
-                </p>
-                <ul>
-                  {level.can.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div data-reveal style={delay(1)}>
-                <p className={styles.levelHead} data-kind="practicing">
-                  {t("還在練習", "Still practising")}
-                </p>
-                <ul>
-                  {level.practicing.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <Level content={level.content(lang)} lang={lang} />
 
-            {honors.length > 0 ? (
-              <>
-                <h3 className={styles.subhead}>{t("獲獎與參賽", "Awards and competitions")}</h3>
-                <ul className={styles.tools}>
-                  {honors.map((h) => (
-                    <li key={h.title}>
-                      <span className={styles.toolName}>{h.date}</span>
-                      <span className={styles.toolUse}>
-                        {h.title}
-                        {h.note ? ` (${h.note})` : null}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
+            <Honors content={honors.content(lang)} lang={lang} />
           </section>
 
           {/* ───────── 肆、心得與挑戰 ───────── */}
@@ -406,48 +276,10 @@ export default function LearningView({ lang }: { lang: Lang }) {
             />
 
             <h3 className={styles.subhead}>{t("軒赫說", "In Hsuan-He's words")}</h3>
-            <div className={styles.quotes}>
-              {studentWords.map((q, i) => (
-                <figure key={q.quote} className={styles.quote} data-size={i === 0 ? "lg" : "sm"} data-reveal>
-                  <blockquote>
-                    <p>{q.quote}</p>
-                  </blockquote>
-                  <figcaption>{q.source}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <Words content={words.content(lang)} />
 
             <h3 className={styles.subhead}>{t("用 AI 寫程式的困境", "Challenges of coding with AI")}</h3>
-            <ol className={styles.challenges}>
-              {challenges.map((c, i) => (
-                <li key={c.title} data-reveal style={delay(i)}>
-                  <p className={styles.chMeta}>
-                    <span>{pad(i + 1)}</span>
-                    {c.title}
-                    {c.example ? (
-                      <small>
-                        {t("例：", "Example: ")}
-                        {c.example.work} · {c.example.date}
-                      </small>
-                    ) : null}
-                  </p>
-                  <dl className={styles.chGrid}>
-                    <div>
-                      <dt>{t("遇到的困境", "The problem")}</dt>
-                      <dd>{c.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>{t("怎麼面對", "What we do")}</dt>
-                      <dd>{c.approach}</dd>
-                    </div>
-                    <div className={styles.chLearned}>
-                      <dt>{t("想養成的習慣", "The habit to build")}</dt>
-                      <dd>{c.habit}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ol>
+            <Challenges content={challenges.content(lang)} lang={lang} />
 
             {observers.length > 0 ? (
               <>
@@ -499,18 +331,7 @@ export default function LearningView({ lang }: { lang: Lang }) {
             </div>
 
             <h3 className={styles.subhead}>{t("接下來的目標", "Next goals")}</h3>
-            <ol className={styles.goalList}>
-              {nextGoals.map((g, i) => (
-                <li key={g.goal} data-reveal style={delay(i)}>
-                  <span className={styles.goalNo}>{pad(i + 1)}</span>
-                  <div className={styles.goalText}>
-                    <p className={styles.goal}>{g.goal}</p>
-                    <p className={styles.evidence}>{g.note}</p>
-                  </div>
-                  <Pill lang={lang} status={g.status} />
-                </li>
-              ))}
-            </ol>
+            <NextGoals content={future.content(lang)} statusLabel={statusLabel} />
 
             <p className={styles.closing} data-reveal>
               {t("這份報告會跟著新作品一起更新。", "This report will be updated along with new work.")}

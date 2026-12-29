@@ -32,7 +32,7 @@ const parts: { id: string; no: string; label: string }[] = [
 ];
 
 export type Status = "done" | "doing" | "next";
-const statusLabel: Record<Status, string> = { done: "已完成", doing: "進行中", next: "下一步" };
+export const STATUS: Record<Status, string> = { done: "已完成", doing: "進行中", next: "下一步" };
 
 /* ───────── 壹、學習目標 ───────── */
 
@@ -42,6 +42,9 @@ const ownGoals: { goal: string; when: string; status: Status; note: string }[] =
   { goal: "做出一款自己的小遊戲", when: "不久的將來", status: "done", note: "2026.10，和 AI 一起完成" },
   { goal: "成為厲害的工程師，改變世界", when: "長大以後", status: "doing", note: "先從看懂程式開始" },
 ];
+
+/** 首頁「未來規劃」最上面的一句話 */
+const dream = "長大以後，成為厲害的工程師，改變世界。";
 
 /** 草稿：本階段的課程目標，請老師確認。大多還在進行中，照實標示 */
 const courseGoals: { goal: string; status: Status; evidence: string; href?: string }[] = [
@@ -296,7 +299,8 @@ const nextGoals: { goal: string; note: string; status: Status }[] = [
 const all = {
   report,
   parts,
-  statusLabel,
+  statusLabel: STATUS,
+  dream,
   ownGoals,
   courseGoals,
   roles,

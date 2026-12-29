@@ -1,7 +1,6 @@
+import { parse as record } from "../../plugins/shared/json";
 import data from "../../plugins/worksheet/sheets.json";
 
-const record = (v: unknown): Record<string, unknown> =>
-	v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 const pick = <T>(v: unknown, ok: (x: unknown) => x is T): Record<string, T> =>
 	Object.fromEntries(Object.entries(record(v)).filter((e): e is [string, T] => ok(e[1])));
 const isText = (x: unknown): x is string => typeof x === "string";

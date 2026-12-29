@@ -1,0 +1,41 @@
+.dream {
+  max-width: 22em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.goals {
+  margin-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+.goals li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+.goals h3 {
+  font-weight: 700;
+  font-size: 18px;
+}
+.goals p {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.goals span {
+  flex: none;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.goals span[data-status="doing"] {
+  border-color: var(--pine);
+  background: var(--pine-soft);
+  color: var(--pine);
+}

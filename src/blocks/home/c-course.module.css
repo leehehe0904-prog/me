@@ -1,0 +1,36 @@
+.cCourse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+}
+.cCourse p {
+  max-width: 34em;
+  color: var(--ink-2);
+}
+.cCourse .small {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.lessons {
+  align-self: start;
+  border-top: 1px solid var(--line-strong);
+}
+.lessons a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.lessons a:hover {
+  color: var(--cinnabar);
+}
+
+@media (max-width: 760px) {
+  .cCourse {
+    grid-template-columns: 1fr;
+  }
+}

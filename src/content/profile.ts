@@ -9,18 +9,29 @@ const zh = {
   siteTitle: "作品集",
   description: "李軒赫，11 歲，自學生。和 AI 一起做遊戲，也在學 C 語言和心理學。這裡收錄他的四款作品和學習成果。",
   /** 關於我：軒赫自己寫的內容，2026-12-29 潤飾過語句，意思不變 */
-  about: [
-    "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。",
-    "我在程式課學習怎麼製作網站。一開始，我把想法寫成 Spec Card 交給 AI，讓它做出遊戲的大部分內容；現在我開始學 C 語言，已經用它做出一個小計算機。",
-    "我覺得 AI 很方便，對學習也很有幫助，像是了解電腦該怎麼組裝。不過，自己做得到的事，我還是會自己做。",
-    "另外，我也在上心理學課，學習怎麼理解別人的想法。看懂一個人的表情和心情，就更能明白對方在想什麼。",
-  ],
-  card: [
-    ["年齡", "11 歲"],
-    ["身分", "自學生"],
-    ["運動", "合籃"],
-    ["正在學", "網站與遊戲製作、C 語言、心理學"],
-  ],
+  about: {
+    lead: "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。",
+    topics: [
+      {
+        title: "程式課",
+        body: "我在程式課學習怎麼製作網站。一開始，我把想法寫成 Spec Card 交給 AI，讓它做出遊戲的大部分內容；現在我開始學 C 語言，已經用它做出一個小計算機。",
+      },
+      {
+        title: "我怎麼用 AI",
+        body: "我覺得 AI 很方便，對學習也很有幫助，像是了解電腦該怎麼組裝。不過，自己做得到的事，我還是會自己做。",
+      },
+      {
+        title: "心理學課",
+        body: "我也在上心理學課，學習怎麼理解別人的想法。看懂一個人的表情和心情，就更能明白對方在想什麼。",
+      },
+    ],
+    card: [
+      { label: "年齡", value: "11 歲" },
+      { label: "身分", value: "自學生" },
+      { label: "運動", value: "合籃" },
+      { label: "正在學", value: "網站與遊戲製作、C 語言、心理學" },
+    ],
+  },
 };
 
 const en: typeof zh = {
@@ -30,18 +41,29 @@ const en: typeof zh = {
   siteTitle: "Portfolio",
   description:
     "Hsuan-He Lee is an 11-year-old homeschooler who makes games with AI and is learning C and psychology. Here are his four games and what he has learned.",
-  about: [
-    "Hi, I'm Hsuan-He. I'm 11, and my favorite sport is 合籃 (hé lán). I'm homeschooled and study at home every day. I plan my own time and set goals for the day, so that I live a self-disciplined life.",
-    "In my programming course I'm learning how to make websites. At first I wrote my ideas on a Spec Card, gave it to AI, and let it build most of the game. Now I've started learning C, and I've already used it to make a small calculator.",
-    "I think AI is convenient, and it helps a lot with learning, for example how to put a computer together. Still, when I can do something myself, I do it myself.",
-    "I also take a psychology course, where I'm learning to understand what other people think. When I can read someone's expression and mood, I understand better what is on their mind.",
-  ],
-  card: [
-    ["Age", "11"],
-    ["School", "Homeschooled"],
-    ["Sport", "合籃 (hé lán)"],
-    ["Learning", "Websites and games, C, psychology"],
-  ],
+  about: {
+    lead: "Hi, I'm Hsuan-He. I'm 11, and my favorite sport is 合籃 (hé lán). I'm homeschooled and study at home every day. I plan my own time and set goals for the day, so that I live a self-disciplined life.",
+    topics: [
+      {
+        title: "Programming class",
+        body: "In my programming course I'm learning how to make websites. At first I wrote my ideas on a Spec Card, gave it to AI, and let it build most of the game. Now I've started learning C, and I've already used it to make a small calculator.",
+      },
+      {
+        title: "How I use AI",
+        body: "I think AI is convenient, and it helps a lot with learning, for example how to put a computer together. Still, when I can do something myself, I do it myself.",
+      },
+      {
+        title: "Psychology class",
+        body: "I also take a psychology course, where I'm learning to understand what other people think. When I can read someone's expression and mood, I understand better what is on their mind.",
+      },
+    ],
+    card: [
+      { label: "Age", value: "11" },
+      { label: "School", value: "Homeschooled" },
+      { label: "Sport", value: "合籃 (hé lán)" },
+      { label: "Learning", value: "Websites and games, C, psychology" },
+    ],
+  },
 };
 
 export const getProfile = (lang: Lang) => (lang === "en" ? en : zh);

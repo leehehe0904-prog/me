@@ -8,9 +8,9 @@ export default function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-visible])"));
+    const find = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-visible])");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => (el.dataset.visible = "true"));
+      find().forEach((el) => (el.dataset.visible = "true"));
       return;
     }
     const io = new IntersectionObserver(
@@ -23,8 +23,15 @@ export default function RevealObserver() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const watch = () => find().forEach((el) => io.observe(el));
+    watch();
+    // 讀到後台的內容以後才出現的項目，也要能淡入
+    const mo = new MutationObserver(watch);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
 
   return null;

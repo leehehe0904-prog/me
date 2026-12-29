@@ -1,82 +1,10 @@
 import { useId, type ReactNode } from "react";
 
-import data from "./sheets.json";
-import "./admin.css";
+import "../shared/form.css";
+import { anything, filled, has, parse, SHEETS, start, type Item, type Saved } from "./sheets";
 
-/** 填好的內容，格式和前台的 src/lib/sheet.ts 一樣，多一個 sheet：是哪一張學習單 */
-type Saved = {
-	sheet?: string;
-	name?: string;
-	date?: string;
-	a?: Record<string, string>;
-	m?: Record<string, Record<string, number>>;
-	c?: Record<string, number>;
-};
-type Field = { id: string; label: string; placeholder?: string; lines?: number };
-type Item = {
-	kind: string;
-	id: string;
-	q: string;
-	hint?: string;
-	starters?: string[];
-	lines?: number;
-	look?: boolean;
-	items?: string[];
-	rows?: string[];
-	options?: string[];
-	fields?: Field[];
-};
-type Part = { id: string; no: string; title: string; lead?: string; look?: boolean; items?: Item[]; checks?: string[] };
-type Sheet = {
-	id: string;
-	title: string;
-	group: string;
-	path: string;
-	local: string;
-	levels: string[];
-	parts: Part[];
-	answers?: Saved;
-};
-const SHEETS = data.sheets as Sheet[];
 const GROUPS = [...new Set(SHEETS.map((s) => s.group))];
 const LETTERS = "ABCDEFGH";
-
-const has = (v: number | undefined): v is number => v != null && v >= 0;
-const filled = (s: string | undefined) => !!s?.trim();
-const anything = (d: Saved) =>
-	Object.values(d.a ?? {}).some(filled) ||
-	Object.values(d.m ?? {}).some((r) => Object.values(r).some(has)) ||
-	Object.values(d.c ?? {}).some(has);
-
-function parse(value: unknown): Saved {
-	let v = value;
-	if (typeof v === "string") {
-		try {
-			v = JSON.parse(v);
-		} catch {
-			return {};
-		}
-	}
-	return v && typeof v === "object" && !Array.isArray(v) ? (v as Saved) : {};
-}
-
-const today = () => {
-	const d = new Date();
-	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
-
-/** 選好學習單：帶入這台電腦在網頁上寫過的答案，沒有的話帶入網站上現有的答案 */
-function start(sheet: Sheet): Saved {
-	let from: Saved = {};
-	try {
-		from = parse(localStorage.getItem(sheet.local));
-	} catch {
-		// 瀏覽器不給讀的話就從空白開始
-	}
-	if (!anything(from)) from = sheet.answers ?? {};
-	const { name, date, a, m, c } = from;
-	return { sheet: sheet.id, name: name || data.name, date: date || today(), a: a ?? {}, m: m ?? {}, c: c ?? {} };
-}
 
 function isAnswered(it: Item, d: Saved) {
 	if (it.kind === "text") return filled(d.a?.[it.id]);
