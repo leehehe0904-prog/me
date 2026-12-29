@@ -8,12 +8,12 @@ const zh = {
   shortName: "軒赫",
   siteTitle: "作品集",
   description: "李軒赫，11 歲，自學生。和 AI 一起做遊戲，也在學 C 語言和心理學。這裡收錄他的四款作品和學習成果。",
-  /** 關於我：照軒赫自己寫的放上來，只補標點、改錯字 */
+  /** 關於我：軒赫自己寫的內容，2026-12-29 潤飾過語句，意思不變 */
   about: [
-    "大家好，我是「軒赫」，現在 11 歲，最喜歡的運動是合籃。現在是自學生，每天待在家裡學習，每天會規劃學習時間和每日要達成的目標，讓自己有自律的生活。",
-    "關於我在學什麼：程式課程學習如何製作網站，一開始先給 AI 想法（Spec Card），讓它去製作大部分的遊戲內容，然後現在開始學習 C 語言，有用過 C 語言做過一個小計算機。",
-    "對於用 AI 學習的想法：AI 很方便，但是自己可以做到的事情還是自己做。學習這方面很有幫助，比如說該如何組裝電腦。",
-    "還有另外學習心理學課程，主要內容是學習如何理解人的想法，像是看懂別人的表情和心情，就可以更好的理解別人的想法。",
+    "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。",
+    "我在程式課學習怎麼製作網站。一開始，我把想法寫成 Spec Card 交給 AI，讓它做出遊戲的大部分內容；現在我開始學 C 語言，已經用它做出一個小計算機。",
+    "我覺得 AI 很方便，對學習也很有幫助，像是了解電腦該怎麼組裝。不過，自己做得到的事，我還是會自己做。",
+    "另外，我也在上心理學課，學習怎麼理解別人的想法。看懂一個人的表情和心情，就更能明白對方在想什麼。",
   ],
   card: [
     ["年齡", "11 歲"],
@@ -31,10 +31,10 @@ const en: typeof zh = {
   description:
     "Hsuan-He Lee is an 11-year-old homeschooler who makes games with AI and is learning C and psychology. Here are his four games and what he has learned.",
   about: [
-    "Hi, I'm Hsuan-He. I'm 11, and my favorite sport is 合籃 (hé lán). I'm homeschooled, so I study at home every day. Each day I plan my study time and set goals to reach, so I can live a self-disciplined life.",
-    "What I'm learning: in my programming course I learn how to make websites. At first I gave AI my ideas (a Spec Card) and let it build most of the game. Now I've started learning C, and I've used it to make a small calculator.",
-    "What I think about learning with AI: AI is convenient, but I should still do the things I can do myself. It helps a lot with learning, for example how to put a computer together.",
-    "I also take a psychology course. It's mostly about understanding what people think. If I can read someone's expression and mood, I can understand their thoughts better.",
+    "Hi, I'm Hsuan-He. I'm 11, and my favorite sport is 合籃 (hé lán). I'm homeschooled and study at home every day. I plan my own time and set goals for the day, so that I live a self-disciplined life.",
+    "In my programming course I'm learning how to make websites. At first I wrote my ideas on a Spec Card, gave it to AI, and let it build most of the game. Now I've started learning C, and I've already used it to make a small calculator.",
+    "I think AI is convenient, and it helps a lot with learning, for example how to put a computer together. Still, when I can do something myself, I do it myself.",
+    "I also take a psychology course, where I'm learning to understand what other people think. When I can read someone's expression and mood, I understand better what is on their mind.",
   ],
   card: [
     ["Age", "11"],
