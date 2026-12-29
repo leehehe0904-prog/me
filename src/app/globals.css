@@ -39,6 +39,9 @@
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --gutter: clamp(16px, 4vw, 48px);
+  /* 左邊那一欄（目錄、課程名稱）的寬度，和它到內容的距離 */
+  --rail: 200px;
+  --rail-gap: clamp(32px, 5vw, 72px);
   --maxw: 1240px;
   --radius: 6px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -93,6 +96,8 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   background: var(--paper);
@@ -105,6 +110,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+/* 內容很短的時候，頁尾也要在最下面 */
+main {
+  flex: 1 0 auto;
 }
 
 /* 紙張顆粒：非常淡的雜訊，讓大面積底色不會太「數位」 */
@@ -123,6 +133,7 @@ h1,
 h2,
 h3,
 h4,
+h5,
 p,
 ul,
 ol,
@@ -172,13 +183,16 @@ button {
   padding-inline: var(--gutter);
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+/* 左邊目錄或課程名稱、右邊內容。首頁的課程、作品頁、學習報告、學習單都用這個 */
+.split {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: var(--rail-gap);
+}
+@media (max-width: 1000px) {
+  .split {
+    display: block;
+  }
 }
 
 .visually-hidden {
@@ -206,20 +220,6 @@ button {
   top: 12px;
 }
 
-/* 捲動時淡入：只有在 JS 可用時才先隱藏，避免沒有 JS 時看不到內容 */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
-  transition-delay: var(--reveal-delay, 0s);
-}
-.js [data-reveal][data-visible="true"] {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -231,10 +231,6 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* 列印（學習報告頁可以直接列印或存成 PDF） */
@@ -243,6 +239,7 @@ button {
     margin: 16mm 14mm;
   }
   body {
+    display: block;
     background: #fff;
     font-size: 11pt;
   }
@@ -250,11 +247,6 @@ button {
   .skip-link,
   [data-print="hide"] {
     display: none !important;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   a {
     text-decoration: none;

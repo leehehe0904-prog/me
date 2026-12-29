@@ -26,7 +26,7 @@ import { translate } from "@/content/translate";
 import { getWorks } from "@/content/works";
 import { localize, translator, type Lang } from "@/lib/i18n";
 
-/** 首頁：由上到下排好各個區塊。每個區塊的內容、欄位和畫面都在 src/blocks/home/ */
+/** 首頁：由上到下排好各個區塊，順序和選單一樣。每個區塊的內容、欄位和畫面都在 src/blocks/home/ */
 export default function HomeView({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const { name } = getProfile(lang);
@@ -39,7 +39,32 @@ export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <Hero content={hero.content(lang)} lang={lang} name={name} photos={photos} />
-      <About content={about.content(lang)} lang={lang} name={name} />
+      <About content={about.content(lang)} lang={lang} />
+
+      {/* ───────── 作品 ───────── */}
+      <section id="works" className={section.section}>
+        <div className="container">
+          <SectionHead
+            title={t("作品", "Work")}
+            lead={t(
+              "點進去可以看介紹、製作過程和學習單，有的能直接玩。",
+              "Open one to read about it, see how it was made and find its worksheet. Some can be played right away.",
+            )}
+          />
+          <div className={section.workList}>
+            {works.map((w) => (
+              <WorkEntry
+                key={w.slug}
+                work={workCard(w)}
+                content={{ genre: w.genre, summary: w.summary }}
+                lang={lang}
+              />
+            ))}
+          </div>
+          <MoreWorks content={more.content(lang)} lang={lang} />
+        </div>
+      </section>
+
       <Making content={making.content(lang)} />
 
       {/* ───────── 學習成果 ───────── */}
@@ -48,43 +73,29 @@ export default function HomeView({ lang }: { lang: Lang }) {
           <SectionHead
             title={t("學習成果", "What I've learned")}
             lead={t("分成程式和心理學兩門課。", "Two courses: programming and psychology.")}
+            action={
+              <Link href={localize(lang, "/learning/")} className={section.button}>
+                {t("看完整的學習報告", "Read the full learning report")}
+              </Link>
+            }
           />
 
-          <h3 className={section.course}>{t("程式課程", "Programming")}</h3>
-          <h4 className={section.unit}>{t("AI 協作開發", "Building with AI")}</h4>
-          <Skills content={skills.content(lang)} />
-          <div id="works" className={section.workList}>
-            {works.map((w, i) => {
-              const { genre, summary, tech } = w;
-              return (
-                <WorkEntry
-                  key={w.slug}
-                  work={workCard(w)}
-                  content={{ genre, summary, tech }}
-                  lang={lang}
-                  flip={i % 2 === 1}
-                />
-              );
-            })}
+          <div className={`split ${section.course}`}>
+            <h3 className={section.courseName}>{t("程式課程", "Programming")}</h3>
+            <div>
+              <h4 className={section.unit}>{t("AI 協作開發", "Building with AI")}</h4>
+              <Skills content={skills.content(lang)} />
+              <h4 id="c" className={section.unit}>
+                {t("計算機概論與 C 語言基礎", "Introduction to computers and C basics")}
+              </h4>
+              <CCourse content={cCourse.content(lang)} lang={lang} tutor={TUTOR_URL} lessons={lessonNumbers} />
+            </div>
           </div>
-          <MoreWorks content={more.content(lang)} lang={lang} />
 
-          <h4 id="c" className={`${section.unit} ${section.later}`}>
-            {t("計算機概論與 C 語言基礎", "Introduction to computers and C basics")}
-          </h4>
-          <CCourse content={cCourse.content(lang)} lang={lang} tutor={TUTOR_URL} lessons={lessonNumbers} />
-
-          <h3 id="psychology" className={section.course}>
-            {t("心理學課程", "Psychology")}
-          </h3>
-          <Psychology />
-
-          <p className={section.reportLine}>
-            <Link href={localize(lang, "/learning/")} className={section.textLink}>
-              {t("閱讀 2026 秋季的完整學習報告", "Read the full learning report for autumn 2026")}{" "}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </p>
+          <div id="psychology" className={`split ${section.course}`}>
+            <h3 className={section.courseName}>{t("心理學課程", "Psychology")}</h3>
+            <Psychology />
+          </div>
         </div>
       </section>
 

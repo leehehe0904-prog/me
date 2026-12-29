@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import slimeCover from "@/assets/shots/slime-1.webp";
 import { translator } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
@@ -35,7 +35,8 @@ const CODE: [number, ...[number, string][]][] = [
   [0, [40, "#c586c0"], [60, "#4ec9b0"]],
 ];
 
-export default function IntroAnimation() {
+/** head：標題和說明，桌機放在動畫左邊 */
+export default function IntroAnimation({ head }: { head: ReactNode }) {
   const t = translator(useLang());
   const ask = t("生成一個史萊姆捏捏遊戲", "Make a squishy slime game");
   const total = ask.length + GAME_URL.length;
@@ -100,6 +101,7 @@ export default function IntroAnimation() {
 
   return (
     <div className={styles.wrap}>
+      <div className={styles.intro}>{head}</div>
       <div ref={stage} className={styles.stage} data-phase={phase}>
         <svg
           viewBox="0 0 1600 900"

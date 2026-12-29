@@ -16,20 +16,20 @@ export default function Future({ content, lang, statusLabel }: Props) {
     <section id="future" className={`${section.section} ${section.sunken}`}>
       <div className="container">
         <SectionHead title={translator(lang)("未來規劃", "What's next")} />
-        <p className={styles.dream} data-reveal>
-          {dream}
-        </p>
-        <ul className={styles.goals}>
-          {goals.map((g, i) => (
-            <li key={i} data-reveal>
-              <div>
-                <h3>{g.goal}</h3>
-                {g.note ? <p>{g.note}</p> : null}
-              </div>
-              <span data-status={g.status}>{statusLabel[g.status]}</span>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.grid}>
+          <p className={styles.dream}>{dream}</p>
+          <ul className={styles.goals}>
+            {goals.map((g, i) => (
+              <li key={i}>
+                <div>
+                  <h3>{g.goal}</h3>
+                  {g.note ? <p>{g.note}</p> : null}
+                </div>
+                <span data-status={g.status}>{statusLabel[g.status]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -87,10 +87,10 @@ export default function ReflectSheet({ sheet }: { sheet: Reflect }) {
       ) : null}
 
       {sheet.parts.map((part) => (
-        <section key={part.id} className={styles.part} aria-labelledby={`part-${part.id}`}>
+        <section key={part.id} id={`part-${part.id}`} className={styles.part} aria-labelledby={`part-${part.id}-title`}>
           <header className={styles.partHead}>
             <span className={styles.partNo}>{part.no}</span>
-            <h2 id={`part-${part.id}`} className={styles.partTitle}>
+            <h2 id={`part-${part.id}-title`} className={styles.partTitle}>
               {part.title}
             </h2>
             {part.lead ? <p className={styles.partLead}>{part.lead}</p> : null}

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getProfile } from "@/content/profile";
 import { langOf, localize, switchPath, translator } from "@/lib/i18n";
+import { useActiveSection } from "@/lib/useActiveSection";
 import Seal from "./Seal";
 import styles from "./SiteHeader.module.css";
 import ThemeToggle from "./ThemeToggle";
@@ -18,11 +19,16 @@ export default function SiteHeader() {
   const t = translator(lang);
   const profile = getProfile(lang);
 
+  // 順序和首頁一樣。id 是首頁那一段的名稱，path 是屬於這一段的內頁
   const links = [
-    { href: "/#about", label: t("關於我", "About me") },
-    { href: "/#works", label: t("作品", "Games") },
-    { href: "/#learning", label: t("學習成果", "Learning") },
+    { id: "about", label: t("關於我", "About me") },
+    { id: "works", label: t("作品", "Work"), path: /^(\/en)?\/works\// },
+    { id: "learning", label: t("學習成果", "Learning"), path: /^(\/en)?\/(learning|articles)\// },
+    { id: "future", label: t("未來規劃", "What's next") },
   ];
+  const reading = useActiveSection(links.map((l) => l.id), pathname);
+  const isHome = switchPath(pathname) === "/" || pathname === "/";
+  const isCurrent = (l: (typeof links)[number]) => (isHome ? l.id === reading : l.path?.test(pathname));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -66,7 +72,12 @@ export default function SiteHeader() {
 
         <nav className={styles.nav} aria-label={t("主要導覽", "Main")}>
           {links.map((l) => (
-            <Link key={l.href} href={localize(lang, l.href)} className={styles.link}>
+            <Link
+              key={l.id}
+              href={localize(lang, `/#${l.id}`)}
+              className={styles.link}
+              aria-current={isCurrent(l) ? "true" : undefined}
+            >
               {l.label}
             </Link>
           ))}
@@ -106,8 +117,13 @@ export default function SiteHeader() {
         <nav className="container" aria-label={t("手機導覽", "Mobile")}>
           <ul>
             {links.map((l) => (
-              <li key={l.href}>
-                <Link href={localize(lang, l.href)} className={styles.sheetLink} onClick={() => setOpen(false)}>
+              <li key={l.id}>
+                <Link
+                  href={localize(lang, `/#${l.id}`)}
+                  className={styles.sheetLink}
+                  aria-current={isCurrent(l) ? "true" : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {l.label}
                 </Link>
               </li>

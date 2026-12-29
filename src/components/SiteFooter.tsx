@@ -8,42 +8,39 @@ import { useLang } from "@/lib/useLang";
 import Seal from "./Seal";
 import styles from "./SiteFooter.module.css";
 
+/** 頁尾：矮矮一列，左邊是名字，右邊是常用的連結 */
 export default function SiteFooter() {
   const lang = useLang();
   const t = translator(lang);
   const profile = getProfile(lang);
+  const links = [
+    { href: "/#works", label: t("作品", "Work") },
+    { href: "/learning/", label: t("學習報告", "Learning report") },
+    { href: "/#c", label: t("C 語言學習單", "C worksheets") },
+    { href: "/#psychology", label: t("心理學文章", "Psychology articles") },
+    { href: profile.github, label: "GitHub" },
+    ...(ADMIN_URL ? [{ href: ADMIN_URL, label: t("後台登入", "Admin sign-in") }] : []),
+  ];
+
   return (
     <footer className={styles.footer} data-print="hide">
-      <div className="container">
-        <p className={styles.big} data-reveal>
-          {t("下一款遊戲，", "The next game")}
-          <br />
-          {t("製作中", "is in the making")}
-          <span className={styles.cursor} aria-hidden="true" />
+      <div className={`container ${styles.row}`}>
+        <p className={styles.sign}>
+          <Seal size={22} />© 2026 {profile.name}
         </p>
-
-        <div className={styles.base}>
-          <span className={styles.sign}>
-            <Seal size={22} />© 2026 {profile.name}
-          </span>
-          <ul className={styles.links}>
-            <li>
-              <Link href={localize(lang, "/learning/")}>{t("學習報告", "Learning report")}</Link>
-            </li>
-            <li>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-            </li>
-            {ADMIN_URL ? (
-              <li>
-                <a href={ADMIN_URL} target="_blank" rel="noopener noreferrer">
-                  {t("後台登入", "Admin sign-in")} ↗
+        <ul className={styles.links}>
+          {links.map((l) => (
+            <li key={l.href}>
+              {l.href.startsWith("http") ? (
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span aria-hidden="true">↗</span>
                 </a>
-              </li>
-            ) : null}
-          </ul>
-        </div>
+              ) : (
+                <Link href={localize(lang, l.href)}>{l.label}</Link>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

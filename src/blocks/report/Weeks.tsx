@@ -2,7 +2,6 @@
 
 import { translator, type Lang } from "@/lib/i18n";
 import { useBlock } from "../useBlock";
-import { delay } from "../util";
 import type { Weeks as Content } from "./report.block";
 import styles from "./report.module.css";
 
@@ -12,7 +11,7 @@ export default function Weeks({ content, lang }: { content: Content; lang: Lang 
   return (
     <ol className={styles.weeks}>
       {weeks.map((w, i) => (
-        <li key={i} data-reveal style={delay(i * 0.05)}>
+        <li key={i}>
           <p className={styles.weekNo}>
             {t(`第 ${i + 1} 週`, `Week ${i + 1}`)}
             <time>{w.date}</time>

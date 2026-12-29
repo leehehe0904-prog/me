@@ -1,10 +1,18 @@
+.wrap {
+  display: grid;
+  grid-template: "head stage" auto "steps stage" 1fr / minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: var(--rail-gap);
+}
+.intro {
+  grid-area: head;
+}
 .stage {
+  grid-area: stage;
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius);
   background: #2f5d5a;
-  box-shadow: 0 30px 60px -36px rgba(26, 24, 20, 0.55);
 }
 .svg {
   display: block;
@@ -200,48 +208,57 @@
 
 /* 目前演到哪一步 */
 .steps {
+  grid-area: steps;
+  align-self: start;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
+  border-left: 1px solid var(--line-strong);
 }
 .steps li {
+  position: relative;
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 2px solid var(--line);
-  font-size: 15px;
+  gap: 12px;
+  padding: 8px 0 8px 18px;
+  font-size: 17px;
   color: var(--ink-3);
-  transition:
-    color 0.3s,
-    border-color 0.3s;
+  transition: color 0.3s;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 3px;
+  background: var(--cinnabar);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--ease);
 }
 .steps li[data-on="true"] {
-  border-color: var(--cinnabar);
   color: var(--ink);
   font-weight: 500;
 }
+.steps li[data-on="true"]::before {
+  transform: none;
+}
 .steps span {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-serif);
+  font-weight: 700;
   color: var(--cinnabar);
 }
 
 .prompt {
+  grid-area: prompt;
   display: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1000px) {
+  .wrap {
+    grid-template: "head" "stage" "prompt" "steps" / minmax(0, 1fr);
+  }
   .steps {
-    gap: 8px;
+    margin-top: 18px;
   }
-  .steps li {
-    flex-direction: column;
-    gap: 0;
-    font-size: 13px;
-    line-height: 1.5;
-  }
+}
+@media (max-width: 640px) {
   .prompt {
     display: block;
     min-height: 5.2em;

@@ -14,12 +14,12 @@ export default function MoreWorks({ content, lang }: { content: Content; lang: L
   if (!items.length) return <div id="more" />;
   return (
     <div id="more" className={styles.more}>
-      <h4 className={section.unit}>{t("更多作品", "More work")}</h4>
+      <h3 className={section.unit}>{t("更多作品", "More work")}</h3>
       <ul className={styles.list}>
         {items.map((x, i) => (
-          <li key={i} data-reveal>
+          <li key={i}>
             <BlockPicture picture={x.picture} alt={x.title} />
-            <h5>{x.title}</h5>
+            <h4>{x.title}</h4>
             {x.body ? <p>{x.body}</p> : null}
             {x.link ? (
               <a href={x.link} target="_blank" rel="noopener noreferrer" className={section.textLink}>

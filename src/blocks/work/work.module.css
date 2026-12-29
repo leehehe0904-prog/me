@@ -1,114 +1,60 @@
-.page {
-  padding-bottom: clamp(64px, 8vw, 120px);
-}
-
-.head {
-  padding-top: clamp(28px, 4vw, 48px);
-}
-.back {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 14px;
-  color: var(--ink-2);
-  transition: color 0.2s;
-}
-.back:hover {
-  color: var(--cinnabar);
-}
-
-.headGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: end;
-  margin-top: clamp(36px, 5vw, 64px);
-  padding-bottom: clamp(32px, 4vw, 48px);
-}
-
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-}
-.idx {
-  color: var(--cinnabar);
-}
-
-.title {
-  margin-top: 14px;
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(48px, 8vw, 104px);
-  line-height: 1.05;
-  letter-spacing: 0.03em;
-  text-wrap: balance;
-}
 .subtitle {
-  display: block;
-  margin-top: 10px;
-  font-size: 0.32em;
+  display: inline-block;
+  margin-left: 0.5em;
+  font-size: 0.45em;
   font-weight: 700;
-  letter-spacing: 0.12em;
   color: color-mix(in srgb, var(--tone) var(--tone-mix), var(--ink));
 }
-
-.summary {
-  margin-top: 22px;
-  max-width: 32em;
-  font-size: 18px;
-  color: var(--ink-2);
+.genre {
+  margin-top: 8px;
+  color: var(--ink-3);
 }
-
-.metaBox {
-  padding-top: 18px;
-  border-top: 1px solid var(--ink);
+.playRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 24px;
 }
-.meta > div {
-  display: grid;
-  grid-template-columns: 4em 1fr;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+.playRow p {
   font-size: 15px;
-}
-.meta dt {
   color: var(--ink-3);
 }
 .play {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  width: 100%;
   height: 52px;
-  margin-top: 22px;
+  padding: 0 28px;
   background: var(--cinnabar);
   color: var(--paper-3);
   border-radius: var(--radius);
   font-weight: 500;
-  font-size: 16px;
   transition: background 0.2s var(--ease);
 }
 .play:hover {
   background: var(--cinnabar-deep);
 }
-.note {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--ink-3);
-  text-align: center;
+
+.layout {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+.body {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .layout {
+    padding-top: 0;
+  }
+  .body {
+    padding-top: 36px;
+  }
 }
 
 .cover {
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--paper-2);
-  box-shadow: 0 30px 60px -36px rgba(26, 24, 20, 0.55);
 }
 .cover img {
   width: 100%;
@@ -117,27 +63,10 @@
   object-fit: cover;
 }
 
-.block {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-  gap: 24px clamp(32px, 5vw, 80px);
-  margin-top: clamp(72px, 9vw, 128px);
-}
-.blockLabel {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--ink-3);
-  padding-top: 14px;
-  border-top: 1px solid var(--ink);
-  max-width: 760px;
-}
-
 .intro {
   display: grid;
-  gap: 20px;
-  padding-top: 8px;
+  gap: 16px;
+  margin-top: 16px;
 }
 .intro p {
   max-width: 36em;
@@ -155,32 +84,15 @@
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-}
-.features li {
-  padding: 22px 22px 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-.features li:not(:nth-child(3n + 1)) {
-  padding-left: 22px;
-  border-left: 1px solid var(--line);
-}
-.fNo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--cinnabar);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 4vw, 48px);
 }
 .features h4 {
-  margin-top: 8px;
-  font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.04em;
+  font-size: 18px;
 }
 .features p {
-  margin-top: 8px;
-  font-size: 15px;
+  margin-top: 2px;
   color: var(--ink-2);
 }
 
@@ -205,23 +117,21 @@
 }
 .gallery figcaption {
   padding: 10px 2px 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
 .controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
-  border-top: 1px solid var(--ink);
+  gap: 0 clamp(24px, 4vw, 48px);
 }
 .controls > div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
 }
 .controls dt {
   display: flex;
@@ -231,8 +141,6 @@
 }
 .controls dd {
   color: var(--ink-2);
-  font-size: 15px;
-  text-align: right;
 }
 .controls kbd {
   display: inline-flex;
@@ -260,25 +168,18 @@
   color: var(--ink-3);
 }
 
+/* 能在本站玩的作品：遊戲接在名稱下面 */
 .playHere {
-  margin-top: clamp(72px, 9vw, 128px);
-  padding: clamp(56px, 7vw, 96px) 0;
+  padding: clamp(20px, 3vw, 36px) 0;
   background: var(--night);
   color: var(--night-text);
-}
-.playTitle {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(28px, 4vw, 44px);
-  letter-spacing: 0.04em;
-  margin-bottom: 28px;
 }
 
 .pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: clamp(72px, 9vw, 128px);
+  margin-top: clamp(56px, 7vw, 96px);
   border-top: 1px solid var(--ink);
 }
 .pagerLink {
@@ -290,9 +191,7 @@
   text-align: right;
 }
 .pagerDir {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 15px;
   color: var(--ink-3);
 }
 .pagerTitle {
@@ -306,46 +205,11 @@
   color: var(--cinnabar);
 }
 
-@media (max-width: 900px) {
-  .headGrid {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-  .block {
-    grid-template-columns: 1fr;
-  }
-  .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .features li:not(:nth-child(3n + 1)) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .features li:nth-child(2n) {
-    padding-left: 20px;
-    border-left: 1px solid var(--line);
-  }
-}
-
 @media (max-width: 640px) {
-  .features {
-    grid-template-columns: 1fr;
-  }
-  .features li:nth-child(2n) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .features li {
-    padding-right: 0;
-  }
-  .gallery {
-    grid-template-columns: 1fr;
-  }
+  .features,
+  .gallery,
   .controls {
     grid-template-columns: 1fr;
-  }
-  .intro p {
-    font-size: 17px;
   }
 }
 
@@ -357,16 +221,14 @@
   padding-bottom: 8px;
 }
 .teachSource {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 15px;
   color: var(--pine);
 }
 .teachTitle {
   margin-top: 8px;
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(19px, 1.9vw, 22px);
   line-height: 1.4;
   letter-spacing: 0.03em;
   text-wrap: balance;
@@ -407,9 +269,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .stepNo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--cinnabar);
 }
 .stepTitle {
@@ -439,7 +300,7 @@
   border-radius: 3px;
   background: var(--pine-soft);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.08em;
   vertical-align: 2px;
@@ -457,19 +318,18 @@
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--night-2);
-  box-shadow: 0 18px 40px -28px rgba(26, 24, 20, 0.6);
 }
 .stepShots figcaption {
   padding: 10px 2px 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
 .reflect {
   display: grid;
-  gap: 8px;
-  max-width: 760px;
-  padding: 24px 28px;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 22px 26px;
   border: 1px solid var(--pine);
   border-radius: var(--radius);
   background: var(--pine-soft);
@@ -482,32 +342,11 @@
   background: var(--pine);
   color: var(--paper-3);
 }
-.reflectKicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
 .reflectTitle {
   font-family: var(--font-serif);
   font-weight: 900;
   font-size: clamp(22px, 2.6vw, 28px);
   letter-spacing: 0.04em;
-}
-.reflectTopics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 2px;
-}
-.reflectTopics span {
-  padding: 2px 10px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 13px;
-}
-.reflectNote {
-  font-size: 15px;
-  opacity: 0.85;
 }
 
 @media (max-width: 900px) {
@@ -521,45 +360,57 @@
   }
 }
 
-/* ───────── 四個段落：簡介、製作過程、學到什麼、學習單 ───────── */
-.chapter {
-  margin-top: clamp(80px, 10vw, 140px);
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(28px, 4vw, 46px);
-  line-height: 1.3;
-}
-.chapter span {
-  margin-right: 0.35em;
-  color: var(--cinnabar);
-}
-.chapter + .block {
-  margin-top: 32px;
-}
+/* 製作過程：真的有先後順序，所以編號 */
 .process {
-  border-top: 1px solid var(--ink);
+  counter-reset: step;
+  margin-top: 20px;
 }
 .process li {
-  display: grid;
-  grid-template-columns: 2.4em minmax(0, 1fr);
-  padding: 18px 0 20px;
-  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 26px 56px;
 }
-.process h4 {
+.process li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--cinnabar);
+  border-radius: 50%;
   font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--cinnabar);
+}
+/* 把每一步連起來 */
+.process li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.process h3 {
   font-weight: 700;
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 18px;
 }
 .process p {
   max-width: 40em;
-  margin-top: 4px;
   color: var(--ink-2);
 }
 .learned {
-  border-top: 1px solid var(--ink);
+  margin-top: 12px;
 }
 .learned li {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+.learned li + li {
+  border-top: 1px solid var(--line);
 }

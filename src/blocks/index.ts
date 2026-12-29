@@ -9,4 +9,4 @@ import { reportBlocks } from "./report/report.block";
 import { workBlocks } from "./work/work.block";
 
 /** 後台「編輯網站」列出的所有區塊，順序就是畫面上的順序 */
-export const blocks = [hero, about, making, skills, more, cCourse, future, ...workBlocks, ...reportBlocks];
+export const blocks = [hero, about, more, making, skills, cCourse, future, ...workBlocks, ...reportBlocks];

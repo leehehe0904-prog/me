@@ -8,6 +8,8 @@ import WorkHead from "@/blocks/work/WorkHead";
 import WorkLearned from "@/blocks/work/WorkLearned";
 import WorkProcess from "@/blocks/work/WorkProcess";
 import ArenaEmbed from "@/components/ArenaEmbed";
+import page from "@/components/page.module.css";
+import PageToc from "@/components/PageToc";
 import StarCatcher from "@/components/StarCatcher";
 import WhenFilled from "@/components/WhenFilled";
 import { getReflect } from "@/content/reflect";
@@ -27,141 +29,140 @@ export default function WorkView({ slug, lang }: { slug: string; lang: Lang }) {
   const next = works[(i + 1) % works.length];
   const sheet = getReflect(slug, lang);
   const content = workBlock(slug).content(lang);
-  const playable = work.slug === "arena" || work.slug === "stars";
+  // 能在本站玩的，遊戲直接放在最上面；其他的放封面
+  const Game = { arena: ArenaEmbed, stars: StarCatcher }[slug];
+  const parts = [
+    { id: "about", label: t("遊戲簡介", "About the game") },
+    { id: "making", label: t("製作過程", "How it was made") },
+    { id: "learned", label: t("學習到什麼", "What I learned") },
+    ...(sheet ? [{ id: "reflect", label: t("學習單", "Worksheet") }] : []),
+  ];
 
   return (
-    <article className={styles.page} style={{ "--tone": work.tone } as React.CSSProperties}>
-      <WorkHead work={workCard(work)} content={content} lang={lang} total={works.length} />
+    <article className={page.page} style={{ "--tone": work.tone } as React.CSSProperties}>
+      <WorkHead work={workCard(work)} content={content} lang={lang} />
 
-      <div className="container">
-        <figure className={styles.cover} data-reveal>
-          <Image
-            src={work.cover.src}
-            alt={work.cover.alt}
-            placeholder="blur"
-            priority
-            sizes="(max-width: 1240px) 100vw, 1240px"
-          />
-        </figure>
-      </div>
-
-      <h2 id="about" className={`container ${styles.chapter}`}>
-        <span>1</span>
-        {t("遊戲簡介", "About the game")}
-      </h2>
-
-      <WorkAbout slug={slug} content={content} shots={workShots(work)} lang={lang} />
-
-      {playable ? (
+      {Game ? (
         <section id="play-here" className={styles.playHere}>
           <div className="container">
-            <h2 className={styles.playTitle}>{t("現在就玩", "Play now")}</h2>
-            {work.slug === "arena" ? <ArenaEmbed /> : <StarCatcher />}
+            <h2 className="visually-hidden">{t("現在就玩", "Play now")}</h2>
+            <Game />
           </div>
         </section>
-      ) : null}
+      ) : (
+        <div className="container">
+          <figure className={styles.cover}>
+            <Image
+              src={work.cover.src}
+              alt={work.cover.alt}
+              placeholder="blur"
+              priority
+              sizes="(max-width: 1240px) 100vw, 1240px"
+            />
+          </figure>
+        </div>
+      )}
 
-      <h2 id="making" className={`container ${styles.chapter}`}>
-        <span>2</span>
-        {t("製作過程", "How it was made")}
-      </h2>
+      <div className={`container split ${styles.layout}`}>
+        <PageToc parts={parts} />
 
-      <WorkProcess slug={slug} content={content} lang={lang} />
+        <div className={styles.body}>
+          <section id="about" className={page.part}>
+            <h2 className={page.partTitle}>{t("遊戲簡介", "About the game")}</h2>
+            <WorkAbout slug={slug} content={content} shots={workShots(work)} lang={lang} />
+          </section>
 
-      {work.teaching ? (
-        <section id="teaching" className={`container ${styles.block}`}>
-          <h3 className={styles.blockLabel}>{t("怎麼教的", "How it was taught")}</h3>
-          <div className={styles.teach}>
-            <header className={styles.teachHead} data-reveal>
-              <p className={styles.teachSource}>{work.teaching.source}</p>
-              <h4 className={styles.teachTitle}>{work.teaching.title}</h4>
-              {work.teaching.lead.map((p, n) => (
-                <p key={n} className={styles.teachLead}>
-                  {p}
-                </p>
-              ))}
-            </header>
+          <section id="making" className={page.part}>
+            <h2 className={page.partTitle}>{t("製作過程", "How it was made")}</h2>
+            <WorkProcess slug={slug} content={content} />
 
-            <ol className={styles.steps}>
-              {work.teaching.steps.map((s, n) => (
-                <li key={s.title} className={styles.step} data-shots={s.shots?.length ?? 0} data-reveal>
-                  <div className={styles.stepText}>
-                    <p className={styles.stepNo}>{t("步驟", "Step")} {String(n + 1).padStart(2, "0")}</p>
-                    <h5 className={styles.stepTitle}>{s.title}</h5>
-                    <p className={styles.stepBody}>{s.body}</p>
-                    {s.ask ? (
-                      <p className={styles.ask}>
-                        <span className={styles.askTag}>{t("老師問", "Teacher asks")}</span>{t(`「${s.ask}」`, `“${s.ask}”`)}
+            {work.teaching ? (
+              <>
+                <h3 id="teaching" className={page.subhead}>
+                  {t("怎麼教的", "How it was taught")}
+                </h3>
+                <div className={styles.teach}>
+                  <header className={styles.teachHead}>
+                    <p className={styles.teachSource}>{work.teaching.source}</p>
+                    <h4 className={styles.teachTitle}>{work.teaching.title}</h4>
+                    {work.teaching.lead.map((p, n) => (
+                      <p key={n} className={styles.teachLead}>
+                        {p}
                       </p>
-                    ) : null}
-                  </div>
-                  {s.shots?.length ? (
-                    <div className={styles.stepShots}>
-                      {s.shots.map((g) => (
-                        <figure key={g.alt}>
-                          <Image
-                            src={g.src}
-                            alt={g.alt}
-                            placeholder="blur"
-                            sizes={s.shots!.length > 1 ? "(max-width: 900px) 100vw, 440px" : "(max-width: 900px) 100vw, 560px"}
-                          />
-                          {g.caption ? <figcaption>{g.caption}</figcaption> : null}
-                        </figure>
-                      ))}
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
+                    ))}
+                  </header>
 
-      <h2 id="learned" className={`container ${styles.chapter}`}>
-        <span>3</span>
-        {t("學習到什麼", "What I learned")}
-      </h2>
+                  <ol className={styles.steps}>
+                    {work.teaching.steps.map((s, n) => (
+                      <li key={s.title} className={styles.step} data-shots={s.shots?.length ?? 0}>
+                        <div className={styles.stepText}>
+                          <p className={styles.stepNo}>{t(`第 ${n + 1} 步`, `Step ${n + 1}`)}</p>
+                          <h5 className={styles.stepTitle}>{s.title}</h5>
+                          <p className={styles.stepBody}>{s.body}</p>
+                          {s.ask ? (
+                            <p className={styles.ask}>
+                              <span className={styles.askTag}>{t("老師問", "Teacher asks")}</span>{t(`「${s.ask}」`, `“${s.ask}”`)}
+                            </p>
+                          ) : null}
+                        </div>
+                        {s.shots?.length ? (
+                          <div className={styles.stepShots}>
+                            {s.shots.map((g) => (
+                              <figure key={g.alt}>
+                                <Image
+                                  src={g.src}
+                                  alt={g.alt}
+                                  placeholder="blur"
+                                  sizes={s.shots!.length > 1 ? "(max-width: 900px) 100vw, 440px" : "(max-width: 900px) 100vw, 560px"}
+                                />
+                                {g.caption ? <figcaption>{g.caption}</figcaption> : null}
+                              </figure>
+                            ))}
+                          </div>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </>
+            ) : null}
+          </section>
 
-      <WorkLearned slug={slug} content={content} lang={lang} />
+          <section id="learned" className={page.part}>
+            <h2 className={page.partTitle}>{t("學習到什麼", "What I learned")}</h2>
+            <WorkLearned slug={slug} content={content} />
+          </section>
 
-      <h2 id="reflect" className={`container ${styles.chapter}`}>
-        <span>4</span>
-        {t("心得（學習單）", "My thoughts (worksheet)")}
-      </h2>
-
-      {sheet ? (
-        <section className={`container ${styles.block}`}>
-          <h3 className={styles.blockLabel}>{t("學習單", "Worksheet")}</h3>
-          <Link href={localize(lang, `/works/${work.slug}/reflect/`)} className={styles.reflect} data-reveal>
-            <span className={styles.reflectKicker}><WhenFilled id={sheetId(sheet)} initial={!!sheet.answers} yes={t("已經填好", "Filled in")} no={t("還沒填", "Not filled in yet")} /></span>
-            <span className={styles.reflectTitle}>
-              {sheet.title} <span aria-hidden="true">→</span>
-            </span>
-            <span className={styles.reflectTopics}>
-              {sheet.topics.map((x) => (
-                <span key={x}>{x}</span>
-              ))}
-            </span>
-            <span className={styles.reflectNote}>
-              <WhenFilled
-                id={sheetId(sheet)}
-                initial={!!sheet.answers}
-                yes={t("看軒赫自己寫的答案。", "Read Hsuan-He's own answers.")}
-                no={t("可以先看題目。軒赫寫好以後，答案會出現在這裡。", "See the questions first. Hsuan-He's answers will appear here once he has written them.")}
-              />
-            </span>
-          </Link>
-        </section>
-      ) : null}
+          {sheet ? (
+            <section id="reflect" className={page.part}>
+              <h2 className={page.partTitle}>{t("學習單", "Worksheet")}</h2>
+              <Link href={localize(lang, `/works/${work.slug}/reflect/`)} className={styles.reflect}>
+                <span className={styles.reflectTitle}>
+                  {sheet.title} <span aria-hidden="true">→</span>
+                </span>
+                <span>{sheet.topics.join(t("、", ", "))}</span>
+                <span>
+                  <WhenFilled
+                    id={sheetId(sheet)}
+                    initial={!!sheet.answers}
+                    yes={t("已經寫好了，看軒赫自己寫的答案。", "Finished. Read Hsuan-He's own answers.")}
+                    no={t("還沒寫。可以先看題目，寫好以後答案會出現在這裡。", "Not written yet. See the questions first; the answers will appear here once they are done.")}
+                  />
+                </span>
+              </Link>
+            </section>
+          ) : null}
+        </div>
+      </div>
 
       <nav className="container" aria-label={t("其他作品", "Other games")}>
         <div className={styles.pager}>
           <Link href={localize(lang, `/works/${prev.slug}/`)} className={styles.pagerLink}>
-            <span className={styles.pagerDir}>{t("← 上一個", "← Previous")}</span>
+            <span className={styles.pagerDir}>{t("← 上一款", "← Previous")}</span>
             <span className={styles.pagerTitle}>{prev.title}</span>
           </Link>
           <Link href={localize(lang, `/works/${next.slug}/`)} className={`${styles.pagerLink} ${styles.pagerNext}`}>
-            <span className={styles.pagerDir}>{t("下一個 →", "Next →")}</span>
+            <span className={styles.pagerDir}>{t("下一款 →", "Next →")}</span>
             <span className={styles.pagerTitle}>{next.title}</span>
           </Link>
         </div>

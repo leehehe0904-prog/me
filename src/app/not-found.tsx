@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="container" style={{ padding: "clamp(96px, 14vw, 180px) var(--gutter)" }}>
-      <p className="eyebrow">404</p>
+      <p style={{ color: "var(--ink-3)" }}>404</p>
       <h1
         style={{
           marginTop: 16,

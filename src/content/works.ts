@@ -35,7 +35,6 @@ export type Teaching = {
 
 export type Work = {
   slug: string;
-  index: string;
   title: string;
   subtitle?: string;
   genre: string;
@@ -65,7 +64,6 @@ export type Work = {
 const works: Work[] = [
   {
     slug: "arena",
-    index: "01",
     title: "方塊鬥技場",
     genre: "2D 等角視角 · 對戰",
     year: "2026",
@@ -110,7 +108,6 @@ const works: Work[] = [
   },
   {
     slug: "stars",
-    index: "02",
     title: "太空接星星",
     genre: "2D 街機 · 小遊戲",
     year: "2026",
@@ -151,7 +148,6 @@ const works: Work[] = [
   },
   {
     slug: "zombie",
-    index: "03",
     title: "等天光",
     subtitle: "第七暝",
     genre: "3D 第一人稱 · 生存射擊",
@@ -218,7 +214,6 @@ const works: Work[] = [
   },
   {
     slug: "slime",
-    index: "04",
     title: "史萊姆捏捏工坊",
     subtitle: "Squish Lab",
     genre: "3D 開放世界 · 經營",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import page from "@/components/page.module.css";
 import PortableText from "@/components/PortableText";
 import { getPsychology } from "@/content/learning";
 import { CMS_URL, fetchArticles, type Article } from "@/lib/cms";
@@ -32,8 +33,8 @@ export default function ArticleView({ lang }: { lang: Lang }) {
   const unit = getPsychology(lang).find((u) => u.id === article?.topic);
 
   return (
-    <article className={`container ${styles.page}`}>
-      <Link href={localize(lang, "/#psychology")} className={styles.back}>
+    <article className={`container ${page.page} ${page.head}`}>
+      <Link href={localize(lang, "/#psychology")} className={page.back}>
         <span aria-hidden="true">←</span> {t("心理學課程", "Psychology course")}
       </Link>
       {article ? (

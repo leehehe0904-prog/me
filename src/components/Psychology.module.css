@@ -1,5 +1,7 @@
 .units {
   display: grid;
+  /* 第一列和左邊的課程名稱對齊 */
+  margin-top: -20px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(28px, 4vw, 56px);
 }
@@ -7,8 +9,10 @@
   display: grid;
   grid-template-columns: 2.2em minmax(0, 1fr);
   align-content: start;
-  padding: 24px 0 28px;
-  border-top: 1px solid var(--line-strong);
+  padding: 20px 0 24px;
+}
+.unit:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
 }
 .unit > * {
   grid-column: 2;
@@ -33,7 +37,7 @@
 }
 .empty {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-3);
 }
 .articles {
@@ -57,5 +61,8 @@
 @media (max-width: 760px) {
   .units {
     grid-template-columns: 1fr;
+  }
+  .unit + .unit {
+    border-top: 1px solid var(--line);
   }
 }

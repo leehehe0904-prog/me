@@ -6,8 +6,8 @@ const zh = {
   ...shared,
   name: "李軒赫",
   shortName: "軒赫",
-  siteTitle: "作品集",
-  description: "李軒赫，11 歲，自學生。和 AI 一起做遊戲，也在學 C 語言和心理學。這裡收錄他的四款作品和學習成果。",
+  siteTitle: "學習歷程",
+  description: "李軒赫，11 歲，自學生。這裡記錄他在程式課和心理學課學到的東西，也收錄他做的作品。",
   /** 關於我：軒赫自己寫的內容，2026-12-29 潤飾過語句，意思不變 */
   about: {
     lead: "大家好，我是軒赫，今年 11 歲，最喜歡的運動是合籃。我是自學生，每天在家學習，會自己規劃時間、訂下當天要達成的目標，讓生活過得自律。",
@@ -38,9 +38,9 @@ const en: typeof zh = {
   ...shared,
   name: "Hsuan-He Lee",
   shortName: "Hsuan-He",
-  siteTitle: "Portfolio",
+  siteTitle: "Learning journey",
   description:
-    "Hsuan-He Lee is an 11-year-old homeschooler who makes games with AI and is learning C and psychology. Here are his four games and what he has learned.",
+    "Hsuan-He Lee is an 11-year-old homeschooler. This site records what he learns in his programming and psychology courses, along with the things he has made.",
   about: {
     lead: "Hi, I'm Hsuan-He. I'm 11, and my favorite sport is 合籃 (hé lán). I'm homeschooled and study at home every day. I plan my own time and set goals for the day, so that I live a self-disciplined life.",
     topics: [

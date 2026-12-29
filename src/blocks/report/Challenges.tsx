@@ -2,7 +2,6 @@
 
 import { translator, type Lang } from "@/lib/i18n";
 import { useBlock } from "../useBlock";
-import { delay, pad } from "../util";
 import type { Challenges as Content } from "./report.block";
 import styles from "./report.module.css";
 
@@ -10,11 +9,10 @@ export default function Challenges({ content, lang }: { content: Content; lang: 
   const t = translator(lang);
   const { challenges } = useBlock("report.challenges", content);
   return (
-    <ol className={styles.challenges}>
+    <ul className={styles.challenges}>
       {challenges.map((c, i) => (
-        <li key={i} data-reveal style={delay(i * 0.05)}>
+        <li key={i}>
           <p className={styles.chMeta}>
-            <span>{pad(i + 1)}</span>
             {c.title}
             {c.example ? (
               <small>
@@ -39,6 +37,6 @@ export default function Challenges({ content, lang }: { content: Content; lang: 
           </dl>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }

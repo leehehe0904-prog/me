@@ -23,8 +23,8 @@
 			},
 			"content": {
 				"line": "十一歲的自學生，",
-				"doing": "正在把點子做成",
-				"accent": "遊戲"
+				"doing": "每天自己安排",
+				"accent": "要學的事"
 			}
 		},
 		{
@@ -109,6 +109,44 @@
 			}
 		},
 		{
+			"id": "home.more",
+			"title": "更多作品",
+			"group": "首頁",
+			"path": "/#more",
+			"fields": {
+				"items": {
+					"kind": "list",
+					"label": "新的作品",
+					"item": "作品",
+					"optional": true,
+					"fields": {
+						"title": {
+							"kind": "line",
+							"label": "名稱"
+						},
+						"body": {
+							"kind": "text",
+							"label": "介紹"
+						},
+						"picture": {
+							"kind": "picture",
+							"label": "圖片",
+							"optional": true
+						},
+						"link": {
+							"kind": "link",
+							"label": "連結",
+							"hint": "可以玩或觀看的網址，沒有就留白",
+							"optional": true
+						}
+					}
+				}
+			},
+			"content": {
+				"items": []
+			}
+		},
+		{
 			"id": "home.making",
 			"title": "我怎麼做遊戲",
 			"group": "首頁",
@@ -121,7 +159,7 @@
 				"lead": {
 					"kind": "text",
 					"label": "說明",
-					"hint": "顯示在動畫上面"
+					"hint": "顯示在動畫旁邊"
 				}
 			},
 			"content": {
@@ -182,44 +220,6 @@
 						"body": "例如鏡子怎麼渲染、用教學模式拆解遊戲"
 					}
 				]
-			}
-		},
-		{
-			"id": "home.more",
-			"title": "更多作品",
-			"group": "首頁",
-			"path": "/#more",
-			"fields": {
-				"items": {
-					"kind": "list",
-					"label": "新的作品",
-					"item": "作品",
-					"optional": true,
-					"fields": {
-						"title": {
-							"kind": "line",
-							"label": "名稱"
-						},
-						"body": {
-							"kind": "text",
-							"label": "介紹"
-						},
-						"picture": {
-							"kind": "picture",
-							"label": "圖片",
-							"optional": true
-						},
-						"link": {
-							"kind": "link",
-							"label": "連結",
-							"hint": "可以玩或觀看的網址，沒有就留白",
-							"optional": true
-						}
-					}
-				}
-			},
-			"content": {
-				"items": []
 			}
 		},
 		{

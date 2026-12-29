@@ -1,5 +1,8 @@
 .wrap {
   width: 100%;
+  /* 整個遊戲畫面和下面的說明，剛好放進一個螢幕 */
+  max-width: max(640px, calc((100svh - var(--header-h) - 110px) * 1.6));
+  margin-inline: auto;
 }
 
 .frame {
@@ -84,15 +87,6 @@
   font-size: 14px;
 }
 
-@media (hover: none) and (pointer: coarse) {
-  .play {
-    display: none;
-  }
-  .touchNote {
-    display: block;
-  }
-}
-
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -100,12 +94,10 @@
   justify-content: space-between;
   gap: 8px 24px;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--night-muted);
 }
 .full {
-  font-family: var(--font-mono);
-  font-size: 13px;
   color: var(--night-text);
   border-bottom: 1px solid var(--night-line);
   padding-bottom: 2px;
@@ -116,4 +108,17 @@
 .full:hover {
   color: var(--amber);
   border-color: var(--amber);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .play {
+    display: none;
+  }
+  .touchNote {
+    display: block;
+  }
+  /* 不能玩的時候，鍵盤說明也不用出現 */
+  .bar {
+    display: none;
+  }
 }

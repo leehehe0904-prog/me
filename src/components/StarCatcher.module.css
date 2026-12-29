@@ -25,7 +25,7 @@
 .hud em {
   font-style: normal;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--night-muted);
 }
 .hud b {
@@ -112,7 +112,7 @@
 
 .help {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--night-muted);
   text-align: center;
 }

@@ -2,7 +2,6 @@
 
 import { translator, type Lang } from "@/lib/i18n";
 import { useBlock } from "../useBlock";
-import { delay } from "../util";
 import type { Level as Content } from "./report.block";
 import styles from "./report.module.css";
 
@@ -15,8 +14,8 @@ export default function Level({ content, lang }: { content: Content; lang: Lang 
   ];
   return (
     <div className={styles.level}>
-      {columns.map((c, i) => (
-        <div key={c.kind} data-reveal style={delay(i * 0.05)}>
+      {columns.map((c) => (
+        <div key={c.kind}>
           <p className={styles.levelHead} data-kind={c.kind}>
             {c.title}
           </p>
